@@ -1,0 +1,1 @@
+来源：从原始hyrox_china_final.xlsx / TOTAL提取的record_calculations.json，含逐条Run1–8用时。香港2026三个赛日编号LR3MS4JI157E、157F、1580。Open male/female。全8段正有限值并按来源结果标识去重；男子2095、女子992。柱为各段分钟中位数（标签四舍五入秒）；线为每条本段/自身Run1-1的百分数取中位数。Run1固定0%。右轴0–100%；左轴0–10分钟，两轴0对齐，男女刻度一致。

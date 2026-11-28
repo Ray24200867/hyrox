@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b09"><meta name="description" content="从结伴上场，到后程跑动。用香港与内地 HYROX 赛事数据，读懂一项运动如何被重新定义。"><title>四年参赛人数增长约 110 倍，HYROX 在中国成为一项“组队”运动</title><link rel="stylesheet" href="style.css?v=stations-reveal"></head>
+<body>
+<aside class="race-progress sled-progress" aria-label="拉雪橇式阅读进度"><svg id="sled-progress-scene" viewBox="0 0 1000 94" role="img" aria-label="左侧雪橇通过绿色绳索连接右侧的人，随阅读向右移动"><line id="sled-rope-shadow" x1="56" y1="80" x2="942" y2="35" stroke="#b9ef5c" stroke-width="5.3" opacity=".12"/><line id="sled-reading-rope" x1="56" y1="80" x2="942" y2="35" stroke="#b9ef5c" stroke-width="1.9" stroke-linecap="round"/><image id="reading-sled" href="assets/progress-sled/sled.webp" x="0" y="16" width="80" height="73"/><image id="reading-puller" href="assets/progress-sled/puller-1.webp" x="908" y="0" width="92" height="92"/></svg><div class="race-status"><span id="race-distance">阅读进度 · 0%</span></div><span id="race-announcement" class="sr-only" role="status" aria-live="polite"></span></aside>
+<main>
+<div class="cover-scene">
+<section class="hero hero-unified" id="top">
+<svg class="cover-effect-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="cover-white-opacity" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="red-channel"/>
+      <feComponentTransfer in="red-channel" result="bright-red"><feFuncA type="table" tableValues="0 0 0 0 0 0 1 1 1"/></feComponentTransfer>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="blue-channel"/>
+      <feComponentTransfer in="blue-channel" result="bright-blue"><feFuncA type="table" tableValues="0 0 0 0 0 0 1 1 1"/></feComponentTransfer>
+      <feComposite in="bright-red" in2="bright-blue" operator="in" result="white-highlights"/>
+      <feComponentTransfer in="white-highlights" result="white-reduction"><feFuncA type="linear" slope=".404762"/></feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="white-reduction" operator="out"/>
+    </filter>
+  </defs>
+</svg>
+<picture class="hero-artwork">
+  <source media="(max-width: 700px)" srcset="assets/hyrox-cover-hand-drawn.webp" width="1122" height="1402">
+  <img src="assets/hyrox-cover-panorama.webp" alt="黑绿赛道俯视插画：六名参赛者在 HYROX 赛道上跑步、推雪橇、提壶铃、伏地、扛沙袋和划船" width="1672" height="941" fetchpriority="high">
+</picture>
+<div class="hero-title"><p class="eyebrow">DATA STORY / 中国·香港与内地</p><h1><span class="hero-title-line">四年参赛人数增长约 110 倍，</span><br><span class="hero-title-line">HYROX 在中国成为一项<span class="lime">“组队”</span>运动</span></h1><p class="hero-deck">HYROX 在中国，如何被重新定义</p>
+  <dl class="hero-credits">
+    <div><dt>文字</dt><dd>周昕莹</dd></div>
+    <div><dt>數據</dt><dd>邱淑冰</dd></div>
+    <div><dt>設計</dt><dd>於夏涵</dd></div>
+    <div><dt>工程</dt><dd>於夏涵</dd></div>
+  </dl>
+</div><div class="hero-bottom"><span>数据 · 采访 · 八站挑战</span><a href="#opening">向下滑动，进入比赛<span class="scroll-mark" aria-hidden="true"></span></a><span>2022—2026</span></div></section>
+</div>
+<section class="opening scroll-scene" id="opening">
+  <div class="opening-sticky">
+    <div class="opening-media" aria-hidden="true">
+      <video id="opening-video" poster="assets/hyrox-opening-poster.webp" muted playsinline loop preload="metadata">
+        <source src="assets/hyrox-opening-loop.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="opening-copy">
+      <p>HYROX 创立于2017年，是一项源自德国的标准化室内混合体能竞速赛。</p>
+      <p>它將耐力和功能性健身世界結合在一起，以複製普通健身愛好者在訓練中進行的活動形式，常被称为“<strong>健身界的马拉松</strong>”。</p>
+    </div>
+    <div class="opening-blackout" aria-hidden="true"></div>
+    <div class="opening-data-scene">
+<figure class="opening-trend">
+  <h3>HYROX 的全球搜索热度上升</h3>
+  <p class="opening-trend-summary">2025 年 1–10 月月均指数 29.8 → 2026 年同期 60.8，约为两倍</p>
+  <svg class="opening-trend-svg" viewBox="0 0 620 229" role="img" aria-labelledby="opening-trend-title opening-trend-desc">
+    <title id="opening-trend-title">2021 年 11 月至 2026 年 11 月 HYROX 全球月度搜索热度</title>
+    <desc id="opening-trend-desc">全球月度搜索热度在 2024 年下半年开始上升。2026 年 9 月达到峰值 100。2026 年 1 至 10 月平均为 60.8，2025 年同期为 29.8。最末数据段为不完整月份，以虚线标记。</desc>
+    <defs><clipPath id="opening-trend-reveal"><rect id="opening-trend-clip" x="45" y="0" width="568" height="229"/></clipPath></defs>
+    <text class="search-axis" x="47" y="12">热度指数</text>
+    <line class="search-grid" x1="47" y1="198" x2="609" y2="198"/>
+    <text class="search-axis" x="37" y="202" text-anchor="end">0</text>
+    <line class="search-grid" x1="47" y1="153.25" x2="609" y2="153.25"/>
+    <text class="search-axis" x="37" y="157.25" text-anchor="end">25</text>
+    <line class="search-grid" x1="47" y1="108.5" x2="609" y2="108.5"/>
+    <text class="search-axis" x="37" y="112.5" text-anchor="end">50</text>
+    <line class="search-grid" x1="47" y1="63.75" x2="609" y2="63.75"/>
+    <text class="search-axis" x="37" y="67.75" text-anchor="end">75</text>
+    <line class="search-grid" x1="47" y1="19" x2="609" y2="19"/>
+    <text class="search-axis" x="37" y="23" text-anchor="end">100</text>
+    <text class="search-axis" x="65.77" y="217" text-anchor="middle">2022</text>
+    <text class="search-axis" x="178.11" y="217" text-anchor="middle">2023</text>
+    <text class="search-axis" x="290.45" y="217" text-anchor="middle">2024</text>
+    <text class="search-axis" x="403.1" y="217" text-anchor="middle">2025</text>
+    <text class="search-axis" x="515.44" y="217" text-anchor="middle">2026</text>
+    <g clip-path="url(#opening-trend-reveal)">
+      <path class="search-area" d="M 47 198 L 56.23 198 L 65.77 198 L 75.32 198 L 83.93 198 L 93.47 198 L 102.71 198 L 112.25 198 L 121.48 198 L 131.02 198 L 140.56 198 L 149.8 198 L 159.34 198 L 168.57 198 L 178.11 198 L 187.65 198 L 196.27 198 L 205.81 198 L 215.05 198 L 224.59 198 L 233.82 198 L 243.36 198 L 252.9 198 L 262.14 198 L 271.68 198 L 280.91 198 L 290.45 198 L 299.99 198 L 308.92 198 L 318.46 198 L 327.69 198 L 337.23 198 L 346.47 198 L 356.01 187.26 L 365.55 180.1 L 374.78 169.36 L 384.32 162.2 L 393.56 165.78 L 403.1 160.41 L 412.64 149.67 L 421.26 142.51 L 430.8 142.51 L 440.03 137.14 L 449.57 144.3 L 458.81 151.46 L 468.35 153.25 L 477.89 137.14 L 487.12 128.19 L 496.66 115.66 L 505.89 101.34 L 515.44 108.5 L 524.98 108.5 L 533.59 94.18 L 543.14 81.65 L 552.37 78.07 L 561.91 106.71 L 571.14 112.08 L 580.68 104.92 L 590.23 19 L 599.46 78.07 L 609 61.96 L 609 198 L 47 198 Z"/>
+      <path class="search-series" fill="none" d="M 47 198 L 56.23 198 L 65.77 198 L 75.32 198 L 83.93 198 L 93.47 198 L 102.71 198 L 112.25 198 L 121.48 198 L 131.02 198 L 140.56 198 L 149.8 198 L 159.34 198 L 168.57 198 L 178.11 198 L 187.65 198 L 196.27 198 L 205.81 198 L 215.05 198 L 224.59 198 L 233.82 198 L 243.36 198 L 252.9 198 L 262.14 198 L 271.68 198 L 280.91 198 L 290.45 198 L 299.99 198 L 308.92 198 L 318.46 198 L 327.69 198 L 337.23 198 L 346.47 198 L 356.01 187.26 L 365.55 180.1 L 374.78 169.36 L 384.32 162.2 L 393.56 165.78 L 403.1 160.41 L 412.64 149.67 L 421.26 142.51 L 430.8 142.51 L 440.03 137.14 L 449.57 144.3 L 458.81 151.46 L 468.35 153.25 L 477.89 137.14 L 487.12 128.19 L 496.66 115.66 L 505.89 101.34 L 515.44 108.5 L 524.98 108.5 L 533.59 94.18 L 543.14 81.65 L 552.37 78.07 L 561.91 106.71 L 571.14 112.08 L 580.68 104.92 L 590.23 19 L 599.46 78.07"/>
+      <path class="search-series search-partial" fill="none" stroke-dasharray="5 4" d="M 599.46 78.07 L 609 61.96"/>
+      <circle class="search-peak" cx="590.23" cy="19" r="3"/>
+      <text class="search-peak" x="580.23" y="23" text-anchor="end">2026 年 9 月 · 100</text>
+    </g>
+  </svg>
+  <figcaption>来源：Google Trends 导出 CSV。指数为相对搜索热度（0–100），0 可能表示搜索量不足。2026 年 11 月数据截至 27 日，末段以虚线标出。</figcaption>
+</figure>
+    <aside class="opening-data-card" aria-label="HYROX 全球搜索热度">
+      <p>Google Trends 显示，2026 年 1 至 10 月，「HYROX」的全球月均搜索热度指数为 <strong class="opening-trend-value">61</strong>，约是上年同期 <strong class="opening-trend-value">30</strong> 的两倍。</p>
+    </aside>
+    </div>
+    <figure class="opening-map">
+      <img src="assets/hyrox-world-search-map-places.svg?v=europe-labels" width="1280" height="582" decoding="async" alt="HYROX 搜索热度地图。前五名依次为新加坡、爱尔兰、荷兰、香港和英国。香港第 4 名以亮绿色标出。">
+      <figcaption class="opening-map-key">
+        <strong>HYROX 全球搜索热度</strong>
+        <p class="opening-map-hk">香港 · 第 4 名</p>
+        <ol class="opening-map-ranks" aria-label="搜索热度前五名">
+          <li><span>1</span> 新加坡</li>
+          <li><span>2</span> 爱尔兰</li>
+          <li><span>3</span> 荷兰</li>
+          <li class="map-rank-hk"><span>4</span> 香港</li>
+          <li><span>5</span> 英国</li>
+        </ol>
+        <ul aria-label="相对搜索热度图例">
+          <li style="--map-swatch:#18271e">未列入</li>
+          <li style="--map-swatch:#2b5a3c">1–9</li>
+          <li style="--map-swatch:#39704a">10–24</li>
+          <li style="--map-swatch:#559b55">25–49</li>
+          <li style="--map-swatch:#82c75d">50–74</li>
+          <li style="--map-swatch:#b9ef5c">75–100</li>
+        </ul>
+        <span>Google Trends · 2021.11–2026.11 · 相对指数</span>
+      </figcaption>
+    </figure>
+    <div class="opening-race-scene">
+      <aside class="opening-data-card opening-race-card" aria-label="香港和内地赛事规模">
+        <p class="opening-data-lede">參賽人數也在不斷增加</p>
+        <p>据主办方公布，2022 年香港首场 HYROX 不到 1,000 名选手参赛，到 2026 年 5 月，香港站已吸引近 2 万人。内地赛场也在扩张，从 2024 年北京首站近 2,000 名选手，到 2026 年 5 月上海站突破万人。</p>
+        <p class="race-card-sources">资料来源 <a href="https://www.prnewswire.com/apac/news-releases/hong-kong-brings-the-puma-hyrox-world-championships-to-the-apac-region-for-the-first-time-in-2027-302805682.html" target="_blank" rel="noopener noreferrer">HYROX</a>、<a href="https://www.wanda.cn/2024/2024latest_1118/47207.html" target="_blank" rel="noopener noreferrer">万达体育</a>、<a href="https://www.jfdaily.com/wx/detail.do?id=1113595" target="_blank" rel="noopener noreferrer">HYROX 中国区负责人采访</a></p>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="format-story" id="format"><div class="section-pad format-intro-heading">
+  <div class="format-intro-copy">
+    <h2>HYROX 是什么？</h2>
+    <p>比赛采用<strong>“1 公里跑步 + 1 个功能性训练站”</strong>的固定模式，循环 8 次，累计完成 8 公里跑步和 8 个功能站。选手按组别以总完赛时间进行全球排名。</p>
+  </div>
+</div><div class="format-scroll"><div class="format-visual"><div class="format-visual-heading"><span id="intro-counter">01 / 08</span><span id="intro-station-name">滑雪机 / SkiErg</span></div><div class="intro-stage-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><img id="intro-race-image" src="assets/intro/solo-stage-1.webp" alt="第一站滑雪机动作，所在轨道亮起绿色" width="840" height="720"><p class="intro-running-note">每站前跑 1 km · 共 8 km + 8 站器械</p><p class="intro-scroll-hint">继续向下滑动，进入下一站</p></div><div class="format-steps"><article class="format-step" data-intro-stage="0"><div class="format-card"><p class="eyebrow">PART 01 / 08 · 先跑 1 公里</p><h3>滑雪机<span>SkiErg</span></h3><p class="format-distance">1,000 米</p><p>選手雙手反覆向下拉動手柄，模擬滑雪動作，完成1,000米。器械設有10個阻力檔位，可自行調節。檔位越高，拉動時越費力，但不代表滑行速度越快。</p></div></article><article class="format-step" data-intro-stage="1"><div class="format-card"><p class="eyebrow">PART 02 / 08 · 先跑 1 公里</p><h3>推雪橇<span>Sled Push</span></h3><p class="format-distance">50 米</p><p>分為四段，每段 12.5 米。整個雪橇必須越過指定線後才能轉向。</p></div></article><article class="format-step" data-intro-stage="2"><div class="format-card"><p class="eyebrow">PART 03 / 08 · 先跑 1 公里</p><h3>拉雪橇<span>Sled Pull</span></h3><p class="format-distance">50 米</p><h4>抓住长绳，把雪橇拉过来。</h4><p>与上一站的“推”相反，这一站利用绳索，把负重雪橇拉向自己。</p></div></article><article class="format-step" data-intro-stage="3"><div class="format-card"><p class="eyebrow">PART 04 / 08 · 先跑 1 公里</p><h3>波比跳远<span>Burpee Broad Jump</span></h3><p class="format-distance">80 米</p><h4>伏地、起身，再向前跳。</h4><p>累计完成 80 米。</p></div></article><article class="format-step" data-intro-stage="4"><div class="format-card"><p class="eyebrow">PART 05 / 08 · 先跑 1 公里</p><h3>划船机<span>Rowing</span></h3><p class="format-distance">1,000 米</p><p>双脚固定在踏板上，配合蹬腿、身体后移与拉动把手，让机器累计记录 1,000 米距离。</p></div></article><article class="format-step" data-intro-stage="5"><div class="format-card"><p class="eyebrow">PART 06 / 08 · 先跑 1 公里</p><h3>农夫行走<span>Farmers Carry</span></h3><p class="format-distance">200 米</p><p>双手分别提起一只壶铃，带着重量沿规定路线行走，累计完成 200 米。</p></div></article><article class="format-step" data-intro-stage="6"><div class="format-card"><p class="eyebrow">PART 07 / 08 · 先跑 1 公里</p><h3>沙袋弓步<span>Sandbag Lunges</span></h3><p class="format-distance">100 米</p><p>沙袋放在肩背部，交替向前迈步并下沉身体，以弓步走的方式沿赛道前进，累计完成 100 米。</p></div></article><article class="format-step" data-intro-stage="7"><div class="format-card"><p class="eyebrow">PART 08 / 08 · 先跑 1 公里</p><h3>墙球<span>Wall Balls</span></h3><p class="format-distance">100 次</p><p>双手持药球下蹲，起身时将球向上抛向墙上的目标，再接回继续。累计完成 100 次。</p></div></article></div></div></section>
+<section class="news-chapter" id="together" aria-labelledby="together-heading">
+<header class="news-heading news-enter"><h2 id="together-heading">越来越多人<span class="news-heading-accent">不是独自参赛</span></h2></header>
+<div class="news-copy news-enter">
+<p>按成绩记录折算，香港站样本的参赛人次从 2022 年的 764 人次增加到 2026 年的 13,567 人次。增长的不只是赛事规模，参赛方式也在变化。</p>
+</div>
+<div class="news-story news-story-wide" id="figure-1">
+  <figure class="news-figure chapter-chart" data-chapter-chart="hong-kong" aria-labelledby="figure-title-1">
+    <h3 id="figure-title-1">香港各场赛事的参赛人次</h3>
+    <div class="news-graphic"><style>
+    .chapter-hk-events { container-type: inline-size; }
+    .chapter-hk-events .chapter-hk-event-svg { display: block; width: 100%; height: auto; }
+    @container (max-width: 500px) {
+      .chapter-hk-events [data-layout="wide"] { display: none; }
+      .chapter-hk-events [data-layout="compact"] { display: block !important; }
+    }
+  </style><div class="chapter-hk-events"><svg class="chapter-chart-svg chapter-hk-event-svg" data-layout="wide" viewBox="0 0 732 326" width="732" height="326" role="img"><title>香港 HYROX 各场比赛折算人次</title><desc>2022.11.19–20，样本总人次 764 人次，双人赛 454 人次，单人赛 310 人次。2023.05.13–14，样本总人次 1,184 人次，双人赛 688 人次，单人赛 496 人次。2023.11.25–26，样本总人次 1,470 人次，双人赛 930 人次，单人赛 540 人次。2024.11.23–24，样本总人次 4,442 人次，双人赛 2,906 人次，单人赛 1,536 人次。2025.07.26–27，样本总人次 6,323 人次，双人赛 4,368 人次，单人赛 1,955 人次。2026.05.08–10，样本总人次 13,567 人次，双人赛 10,066 人次，单人赛 3,501 人次</desc><path d="M69,14h17" stroke="#eef4e8" stroke-width="2.5" stroke-linecap="round"/><circle cx="77.5" cy="14" r="2.5" fill="#eef4e8"/><text x="93" y="19" text-anchor="start" font-size="15" font-weight="500" fill="#eef4e8" class="">样本总人次</text><path d="M205,14h17" stroke="#b9ef5c" stroke-width="2.5" stroke-linecap="round"/><circle cx="213.5" cy="14" r="2.5" fill="#b9ef5c"/><text x="229" y="19" text-anchor="start" font-size="15" font-weight="500" fill="#b9ef5c" class="">双人赛</text><path d="M331,14h17" stroke="#8fcfbb" stroke-width="2.5" stroke-linecap="round"/><circle cx="339.5" cy="14" r="2.5" fill="#8fcfbb"/><text x="355" y="19" text-anchor="start" font-size="15" font-weight="500" fill="#8fcfbb" class="">单人赛</text><text x="53" y="37" text-anchor="end" font-size="14" font-weight="500" fill="#a9b9a4" class="">人次</text><line x1="62" y1="268" x2="653" y2="268" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="54" y="272" text-anchor="end" font-size="13" font-weight="500" fill="#a9b9a4" class="">0</text><line x1="62" y1="214.5" x2="653" y2="214.5" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="54" y="218.5" text-anchor="end" font-size="13" font-weight="500" fill="#a9b9a4" class="">3,500</text><line x1="62" y1="161" x2="653" y2="161" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="54" y="165" text-anchor="end" font-size="13" font-weight="500" fill="#a9b9a4" class="">7,000</text><line x1="62" y1="107.5" x2="653" y2="107.5" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="54" y="111.5" text-anchor="end" font-size="13" font-weight="500" fill="#a9b9a4" class="">10,500</text><line x1="62" y1="54" x2="653" y2="54" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="54" y="58" text-anchor="end" font-size="13" font-weight="500" fill="#a9b9a4" class="">14,000</text><path class="chapter-line" style="--mark-delay:0ms" pathLength="1" d="M70,256.3217142857143 L149.4826224328594,249.9017142857143 L238.50315955766195,245.53 L403.82701421800954,200.10085714285714 L515.1026856240127,171.34842857142857 L645,60.618714285714276" stroke="#eef4e8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="chapter-value" cx="70" cy="256.3217142857143" r="4.4" fill="#eef4e8" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="149.4826224328594" cy="249.9017142857143" r="4.4" fill="#eef4e8" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="238.50315955766195" cy="245.53" r="4.4" fill="#eef4e8" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="403.82701421800954" cy="200.10085714285714" r="4.4" fill="#eef4e8" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="515.1026856240127" cy="171.34842857142857" r="4.4" fill="#eef4e8" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="645" cy="60.618714285714276" r="4.4" fill="#eef4e8" stroke="#0d130f" stroke-width="1.3"/><text x="654" y="64.61871428571428" text-anchor="start" font-size="16" font-weight="650" fill="#eef4e8" class="chapter-value">13,567</text><path class="chapter-line" style="--mark-delay:65ms" pathLength="1" d="M70,261.0602857142857 L149.4826224328594,257.4834285714286 L238.50315955766195,253.78428571428572 L403.82701421800954,223.5797142857143 L515.1026856240127,201.232 L645,114.13399999999999" stroke="#b9ef5c" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle class="chapter-value" cx="70" cy="261.0602857142857" r="4.4" fill="#b9ef5c" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="149.4826224328594" cy="257.4834285714286" r="4.4" fill="#b9ef5c" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="238.50315955766195" cy="253.78428571428572" r="4.4" fill="#b9ef5c" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="403.82701421800954" cy="223.5797142857143" r="4.4" fill="#b9ef5c" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="515.1026856240127" cy="201.232" r="4.4" fill="#b9ef5c" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="645" cy="114.13399999999999" r="4.4" fill="#b9ef5c" stroke="#0d130f" stroke-width="1.3"/><text x="654" y="118.13399999999999" text-anchor="start" font-size="16" font-weight="650" fill="#b9ef5c" class="chapter-value">10,066</text><path class="chapter-line" style="--mark-delay:130ms" pathLength="1" d="M70,263.26142857142855 L149.4826224328594,260.41828571428573 L238.50315955766195,259.74571428571426 L403.82701421800954,244.52114285714285 L515.1026856240127,238.11642857142857 L645,214.4847142857143" stroke="#8fcfbb" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="chapter-value" cx="70" cy="263.26142857142855" r="4.4" fill="#8fcfbb" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="149.4826224328594" cy="260.41828571428573" r="4.4" fill="#8fcfbb" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="238.50315955766195" cy="259.74571428571426" r="4.4" fill="#8fcfbb" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="403.82701421800954" cy="244.52114285714285" r="4.4" fill="#8fcfbb" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="515.1026856240127" cy="238.11642857142857" r="4.4" fill="#8fcfbb" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="645" cy="214.4847142857143" r="4.4" fill="#8fcfbb" stroke="#0d130f" stroke-width="1.3"/><text x="654" y="218.4847142857143" text-anchor="start" font-size="16" font-weight="650" fill="#8fcfbb" class="chapter-value">3,501</text><line x1="70" y1="268" x2="70" y2="272" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="70" y="285" text-anchor="middle" font-size="14" font-weight="500" fill="#eef4e8" class="">2022</text><text x="70" y="301" text-anchor="middle" font-size="13" font-weight="500" fill="#a9b9a4" class="">11.19–20</text><rect x="62" y="54" width="47.74131121642969" height="214" fill="transparent"><title>2022.11.19–20，样本总人次 764 人次，双人赛 454 人次，单人赛 310 人次</title></rect><line x1="149.4826224328594" y1="268" x2="149.4826224328594" y2="272" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="149.4826224328594" y="285" text-anchor="middle" font-size="14" font-weight="500" fill="#eef4e8" class="">2023</text><text x="149.4826224328594" y="301" text-anchor="middle" font-size="13" font-weight="500" fill="#a9b9a4" class="">05.13–14</text><rect x="109.7413112164297" y="54" width="84.25157977883097" height="214" fill="transparent"><title>2023.05.13–14，样本总人次 1,184 人次，双人赛 688 人次，单人赛 496 人次</title></rect><line x1="238.50315955766195" y1="268" x2="238.50315955766195" y2="272" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="238.50315955766195" y="285" text-anchor="middle" font-size="14" font-weight="500" fill="#eef4e8" class="">2023</text><text x="238.50315955766195" y="301" text-anchor="middle" font-size="13" font-weight="500" fill="#a9b9a4" class="">11.25–26</text><rect x="193.99289099526067" y="54" width="127.17219589257508" height="214" fill="transparent"><title>2023.11.25–26，样本总人次 1,470 人次，双人赛 930 人次，单人赛 540 人次</title></rect><line x1="403.82701421800954" y1="268" x2="403.82701421800954" y2="272" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="403.82701421800954" y="285" text-anchor="middle" font-size="14" font-weight="500" fill="#eef4e8" class="">2024</text><text x="403.82701421800954" y="301" text-anchor="middle" font-size="13" font-weight="500" fill="#a9b9a4" class="">11.23–24</text><rect x="321.16508688783574" y="54" width="138.2997630331754" height="214" fill="transparent"><title>2024.11.23–24，样本总人次 4,442 人次，双人赛 2,906 人次，单人赛 1,536 人次</title></rect><line x1="515.1026856240127" y1="268" x2="515.1026856240127" y2="272" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="515.1026856240127" y="285" text-anchor="middle" font-size="14" font-weight="500" fill="#eef4e8" class="">2025</text><text x="515.1026856240127" y="301" text-anchor="middle" font-size="13" font-weight="500" fill="#a9b9a4" class="">07.26–27</text><rect x="459.46484992101114" y="54" width="120.58649289099526" height="214" fill="transparent"><title>2025.07.26–27，样本总人次 6,323 人次，双人赛 4,368 人次，单人赛 1,955 人次</title></rect><line x1="645" y1="268" x2="645" y2="272" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="645" y="285" text-anchor="middle" font-size="14" font-weight="500" fill="#eef4e8" class="">2026</text><text x="645" y="301" text-anchor="middle" font-size="13" font-weight="500" fill="#a9b9a4" class="">05.08–10</text><rect x="580.0513428120064" y="54" width="72.9486571879936" height="214" fill="transparent"><title>2026.05.08–10，样本总人次 13,567 人次，双人赛 10,066 人次，单人赛 3,501 人次</title></rect></svg><svg class="chapter-chart-svg chapter-hk-event-svg" data-layout="compact" viewBox="0 0 385 326" width="385" height="326" role="img" style="display:none"><title>香港 HYROX 各场比赛折算人次</title><desc>2022.11.19–20，样本总人次 764 人次，双人赛 454 人次，单人赛 310 人次。2023.05.13–14，样本总人次 1,184 人次，双人赛 688 人次，单人赛 496 人次。2023.11.25–26，样本总人次 1,470 人次，双人赛 930 人次，单人赛 540 人次。2024.11.23–24，样本总人次 4,442 人次，双人赛 2,906 人次，单人赛 1,536 人次。2025.07.26–27，样本总人次 6,323 人次，双人赛 4,368 人次，单人赛 1,955 人次。2026.05.08–10，样本总人次 13,567 人次，双人赛 10,066 人次，单人赛 3,501 人次</desc><path d="M49,14h17" stroke="#eef4e8" stroke-width="2.5" stroke-linecap="round"/><circle cx="57.5" cy="14" r="2.5" fill="#eef4e8"/><text x="73" y="19" text-anchor="start" font-size="13" font-weight="500" fill="#eef4e8" class="">样本总人次</text><path d="M157,14h17" stroke="#b9ef5c" stroke-width="2.5" stroke-linecap="round"/><circle cx="165.5" cy="14" r="2.5" fill="#b9ef5c"/><text x="181" y="19" text-anchor="start" font-size="13" font-weight="500" fill="#b9ef5c" class="">双人赛</text><path d="M252,14h17" stroke="#8fcfbb" stroke-width="2.5" stroke-linecap="round"/><circle cx="260.5" cy="14" r="2.5" fill="#8fcfbb"/><text x="276" y="19" text-anchor="start" font-size="13" font-weight="500" fill="#8fcfbb" class="">单人赛</text><text x="39" y="37" text-anchor="end" font-size="12" font-weight="500" fill="#a9b9a4" class="">人次</text><line x1="48" y1="237" x2="335" y2="237" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="40" y="241" text-anchor="end" font-size="11" font-weight="500" fill="#a9b9a4" class="">0</text><line x1="48" y1="191.25" x2="335" y2="191.25" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="40" y="195.25" text-anchor="end" font-size="11" font-weight="500" fill="#a9b9a4" class="">3,500</text><line x1="48" y1="145.5" x2="335" y2="145.5" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="40" y="149.5" text-anchor="end" font-size="11" font-weight="500" fill="#a9b9a4" class="">7,000</text><line x1="48" y1="99.75" x2="335" y2="99.75" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="40" y="103.75" text-anchor="end" font-size="11" font-weight="500" fill="#a9b9a4" class="">10,500</text><line x1="48" y1="54" x2="335" y2="54" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="40" y="58" text-anchor="end" font-size="11" font-weight="500" fill="#a9b9a4" class="">14,000</text><path class="chapter-line" style="--mark-delay:0ms" pathLength="1" d="M56,227.01342857142856 L93.46050552922591,221.52342857142858 L135.41627172195894,217.785 L213.33412322274884,178.9367142857143 L265.7788309636651,154.34935714285714 L327,59.659928571428566" stroke="#eef4e8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="chapter-value" cx="56" cy="227.01342857142856" r="3.5" fill="#eef4e8" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="93.46050552922591" cy="221.52342857142858" r="3.5" fill="#eef4e8" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="135.41627172195894" cy="217.785" r="3.5" fill="#eef4e8" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="213.33412322274884" cy="178.9367142857143" r="3.5" fill="#eef4e8" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="265.7788309636651" cy="154.34935714285714" r="3.5" fill="#eef4e8" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="327" cy="59.659928571428566" r="3.5" fill="#eef4e8" stroke="#0d130f" stroke-width="1.3"/><text x="336" y="63.659928571428566" text-anchor="start" font-size="12" font-weight="650" fill="#eef4e8" class="chapter-value">13,567</text><path class="chapter-line" style="--mark-delay:65ms" pathLength="1" d="M56,231.06557142857142 L93.46050552922591,228.00685714285714 L135.41627172195894,224.84357142857144 L213.33412322274884,199.01442857142857 L265.7788309636651,179.904 L327,105.423" stroke="#b9ef5c" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle class="chapter-value" cx="56" cy="231.06557142857142" r="3.5" fill="#b9ef5c" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="93.46050552922591" cy="228.00685714285714" r="3.5" fill="#b9ef5c" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="135.41627172195894" cy="224.84357142857144" r="3.5" fill="#b9ef5c" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="213.33412322274884" cy="199.01442857142857" r="3.5" fill="#b9ef5c" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="265.7788309636651" cy="179.904" r="3.5" fill="#b9ef5c" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="327" cy="105.423" r="3.5" fill="#b9ef5c" stroke="#0d130f" stroke-width="1.3"/><text x="336" y="109.423" text-anchor="start" font-size="12" font-weight="650" fill="#b9ef5c" class="chapter-value">10,066</text><path class="chapter-line" style="--mark-delay:130ms" pathLength="1" d="M56,232.94785714285715 L93.46050552922591,230.51657142857144 L135.41627172195894,229.94142857142856 L213.33412322274884,216.92228571428572 L265.7788309636651,211.44535714285715 L327,191.23692857142856" stroke="#8fcfbb" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="chapter-value" cx="56" cy="232.94785714285715" r="3.5" fill="#8fcfbb" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="93.46050552922591" cy="230.51657142857144" r="3.5" fill="#8fcfbb" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="135.41627172195894" cy="229.94142857142856" r="3.5" fill="#8fcfbb" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="213.33412322274884" cy="216.92228571428572" r="3.5" fill="#8fcfbb" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="265.7788309636651" cy="211.44535714285715" r="3.5" fill="#8fcfbb" stroke="#0d130f" stroke-width="1.3"/><circle class="chapter-value" cx="327" cy="191.23692857142856" r="3.5" fill="#8fcfbb" stroke="#0d130f" stroke-width="1.3"/><text x="336" y="195.23692857142856" text-anchor="start" font-size="12" font-weight="650" fill="#8fcfbb" class="chapter-value">3,501</text><line x1="56" y1="237" x2="56" y2="241" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="56" y="254" text-anchor="middle" font-size="12" font-weight="500" fill="#eef4e8" class="">2022</text><text x="56" y="270" text-anchor="middle" font-size="11" font-weight="500" fill="#a9b9a4" class="">11.19–20</text><rect x="48" y="54" width="26.730252764612956" height="183" fill="transparent"><title>2022.11.19–20，样本总人次 764 人次，双人赛 454 人次，单人赛 310 人次</title></rect><line x1="93.46050552922591" y1="237" x2="93.46050552922591" y2="267" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="93.46050552922591" y="280" text-anchor="middle" font-size="12" font-weight="500" fill="#eef4e8" class="">2023</text><text x="93.46050552922591" y="296" text-anchor="middle" font-size="11" font-weight="500" fill="#a9b9a4" class="">05.13–14</text><rect x="74.73025276461296" y="54" width="39.70813586097947" height="183" fill="transparent"><title>2023.05.13–14，样本总人次 1,184 人次，双人赛 688 人次，单人赛 496 人次</title></rect><line x1="135.41627172195894" y1="237" x2="135.41627172195894" y2="241" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="135.41627172195894" y="254" text-anchor="middle" font-size="12" font-weight="500" fill="#eef4e8" class="">2023</text><text x="135.41627172195894" y="270" text-anchor="middle" font-size="11" font-weight="500" fill="#a9b9a4" class="">11.25–26</text><rect x="114.43838862559242" y="54" width="59.93680884676145" height="183" fill="transparent"><title>2023.11.25–26，样本总人次 1,470 人次，双人赛 930 人次，单人赛 540 人次</title></rect><line x1="213.33412322274884" y1="237" x2="213.33412322274884" y2="267" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="213.33412322274884" y="280" text-anchor="middle" font-size="12" font-weight="500" fill="#eef4e8" class="">2024</text><text x="213.33412322274884" y="296" text-anchor="middle" font-size="11" font-weight="500" fill="#a9b9a4" class="">11.23–24</text><rect x="174.37519747235388" y="54" width="65.1812796208531" height="183" fill="transparent"><title>2024.11.23–24，样本总人次 4,442 人次，双人赛 2,906 人次，单人赛 1,536 人次</title></rect><line x1="265.7788309636651" y1="237" x2="265.7788309636651" y2="241" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="265.7788309636651" y="254" text-anchor="middle" font-size="12" font-weight="500" fill="#eef4e8" class="">2025</text><text x="265.7788309636651" y="270" text-anchor="middle" font-size="11" font-weight="500" fill="#a9b9a4" class="">07.26–27</text><rect x="239.55647709320698" y="54" width="56.832938388625564" height="183" fill="transparent"><title>2025.07.26–27，样本总人次 6,323 人次，双人赛 4,368 人次，单人赛 1,955 人次</title></rect><line x1="327" y1="237" x2="327" y2="267" stroke="#2e4032" vector-effect="non-scaling-stroke"/><text x="327" y="280" text-anchor="middle" font-size="12" font-weight="500" fill="#eef4e8" class="">2026</text><text x="327" y="296" text-anchor="middle" font-size="11" font-weight="500" fill="#a9b9a4" class="">05.08–10</text><rect x="296.38941548183254" y="54" width="38.61058451816746" height="183" fill="transparent"><title>2026.05.08–10，样本总人次 13,567 人次，双人赛 10,066 人次，单人赛 3,501 人次</title></rect></svg></div></div>
+    <figcaption>原始成绩工作簿按赛事开赛日期排列。单人赛含 Open 和 Pro，每条记录计 1 人次；双人赛含 Doubles 和 Pro Doubles，每条计 2 人次。样本总人次为这两类之和。2022 年和 2026 年分别收录 537 条和 8,534 条成绩记录。</figcaption>
+  </figure>
+  <div class="news-steps">
+<div class="news-step"><div class="news-card news-enter">
+<p>2022 年，Doubles 与 Pro Doubles 合计占香港站成绩记录的 42.3%；到 2026 年，这一比例升至 59.0%，并在 2025 年首次超过单人赛（singles）记录。按组别人数折算后，双人赛（doubles）参赛人次从 59.4% 上升到 74.2%。</p>
+</div></div>
+  </div>
+</div>
+<div class="news-story news-story-wide" id="figure-2">
+  <figure class="news-figure chapter-chart" data-chapter-chart="mainland" aria-labelledby="figure-title-2">
+    <p class="mainland-chart-kicker">HYROX / 内地赛事 · 2026</p>
+    <h3 id="figure-title-2">团体参赛，如何在不同赛场展开？</h3>
+    <p class="mainland-chart-subtitle">按比赛时间排序 · 双人赛与接力占比相加，得到团体参赛人次占比</p>
+    <div class="news-graphic">
+    <ul class="mainland-chart-legend" aria-label="图例">
+      <li class="mainland-legend-doubles">双人赛（Doubles＋Pro Doubles）</li>
+      <li class="mainland-legend-relay">接力（Relay）</li>
+      <li class="mainland-legend-single">单人赛（余下占比）</li>
+    </ul>
+    <p class="mainland-chart-total-label">团体类合计 / 全部折算参赛人次</p>
+    <ol class="mainland-event-list">
+      <li class="mainland-event">
+        <div class="mainland-event-heading">
+          <strong>北京</strong>
+          <span>2026.03.21–22 · n = 7,652</span>
+          <strong class="mainland-event-total" aria-label="团体类合计 70.4%">70.4%</strong>
+        </div>
+        <div class="mainland-event-track" role="img" aria-label="双人赛 43.3%，接力 27.1%，单人赛 29.6%">
+          <div class="mainland-event-team chapter-bar chapter-bar-horizontal" style="width:70.41296393099843%;--mark-delay:0ms" aria-hidden="true">
+            <span class="mainland-event-doubles" style="width:61.46993318485523%">43.3%</span>
+            <span class="mainland-event-relay">27.1%</span>
+          </div>
+        </div>
+      </li>
+      <li class="mainland-event">
+        <div class="mainland-event-heading">
+          <strong>武汉</strong>
+          <span>2026.04.11 · n = 3,761</span>
+          <strong class="mainland-event-total" aria-label="团体类合计 75.5%">75.5%</strong>
+        </div>
+        <div class="mainland-event-track" role="img" aria-label="双人赛 44.4%，接力 31.1%，单人赛 24.5%">
+          <div class="mainland-event-team chapter-bar chapter-bar-horizontal" style="width:75.45865461313481%;--mark-delay:45ms" aria-hidden="true">
+            <span class="mainland-event-doubles" style="width:58.84425651867511%">44.4%</span>
+            <span class="mainland-event-relay">31.1%</span>
+          </div>
+        </div>
+      </li>
+      <li class="mainland-event">
+        <div class="mainland-event-heading">
+          <strong>上海</strong>
+          <span>2026.05.16–17 · n = 9,389</span>
+          <strong class="mainland-event-total" aria-label="团体类合计 74.2%">74.2%</strong>
+        </div>
+        <div class="mainland-event-track" role="img" aria-label="双人赛 45.1%，接力 29.1%，单人赛 25.8%">
+          <div class="mainland-event-team chapter-bar chapter-bar-horizontal" style="width:74.2145063372031%;--mark-delay:90ms" aria-hidden="true">
+            <span class="mainland-event-doubles" style="width:60.79219288174512%">45.1%</span>
+            <span class="mainland-event-relay">29.1%</span>
+          </div>
+        </div>
+      </li>
+      <li class="mainland-event">
+        <div class="mainland-event-heading">
+          <strong>杭州</strong>
+          <span>2026.07.04–05 · n = 6,289</span>
+          <strong class="mainland-event-total" aria-label="团体类合计 77.1%">77.1%</strong>
+        </div>
+        <div class="mainland-event-track" role="img" aria-label="双人赛 49.7%，接力 27.3%，单人赛 22.9%">
+          <div class="mainland-event-team chapter-bar chapter-bar-horizontal" style="width:77.05517570360948%;--mark-delay:135ms" aria-hidden="true">
+            <span class="mainland-event-doubles" style="width:64.50680973999174%">49.7%</span>
+            <span class="mainland-event-relay">27.3%</span>
+          </div>
+        </div>
+      </li>
+      <li class="mainland-event">
+        <div class="mainland-event-heading">
+          <strong>成都</strong>
+          <span>2026.08.01–02 · n = 7,671</span>
+          <strong class="mainland-event-total" aria-label="团体类合计 78.7%">78.7%</strong>
+        </div>
+        <div class="mainland-event-track" role="img" aria-label="双人赛 48.0%，接力 30.7%，单人赛 21.3%">
+          <div class="mainland-event-team chapter-bar chapter-bar-horizontal" style="width:78.65988788945378%;--mark-delay:180ms" aria-hidden="true">
+            <span class="mainland-event-doubles" style="width:61.02088167053365%">48.0%</span>
+            <span class="mainland-event-relay">30.7%</span>
+          </div>
+        </div>
+      </li>
+      <li class="mainland-event">
+        <div class="mainland-event-heading">
+          <strong>深圳</strong>
+          <span>2026.08.15–16 · n = 11,035</span>
+          <strong class="mainland-event-total" aria-label="团体类合计 77.9%">77.9%</strong>
+        </div>
+        <div class="mainland-event-track" role="img" aria-label="双人赛 45.7%，接力 32.2%，单人赛 22.1%">
+          <div class="mainland-event-team chapter-bar chapter-bar-horizontal" style="width:77.87947439963752%;--mark-delay:225ms" aria-hidden="true">
+            <span class="mainland-event-doubles" style="width:58.66883872469164%">45.7%</span>
+            <span class="mainland-event-relay">32.2%</span>
+          </div>
+        </div>
+      </li>
+      <li class="mainland-event">
+        <div class="mainland-event-heading">
+          <strong>北京</strong>
+          <span>2026.09.10–13 · n = 11,252</span>
+          <strong class="mainland-event-total" aria-label="团体类合计 76.5%">76.5%</strong>
+        </div>
+        <div class="mainland-event-track" role="img" aria-label="双人赛 50.7%，接力 25.8%，单人赛 23.5%">
+          <div class="mainland-event-team chapter-bar chapter-bar-horizontal" style="width:76.53750444365446%;--mark-delay:270ms" aria-hidden="true">
+            <span class="mainland-event-doubles" style="width:66.2796098467255%">50.7%</span>
+            <span class="mainland-event-relay">25.8%</span>
+          </div>
+        </div>
+      </li>
+      <li class="mainland-event">
+        <div class="mainland-event-heading">
+          <strong>广州</strong>
+          <span>2026.11.20–22 · n = 8,111</span>
+          <strong class="mainland-event-total" aria-label="团体类合计 75.4%">75.4%</strong>
+        </div>
+        <div class="mainland-event-track" role="img" aria-label="双人赛 54.1%，接力 21.3%，单人赛 24.6%">
+          <div class="mainland-event-team chapter-bar chapter-bar-horizontal" style="width:75.35445691036864%;--mark-delay:315ms" aria-hidden="true">
+            <span class="mainland-event-doubles" style="width:71.79319371727748%">54.1%</span>
+            <span class="mainland-event-relay">21.3%</span>
+          </div>
+        </div>
+      </li></ol>
+    <p class="mainland-chart-total-label">每条完整底条 = 100%</p></div>
+    <figcaption>来源为 HYRanking 第三方成绩库，涵盖 2026 年内地 8 场赛事、96 个组别。单人、双人和接力分别按每条成绩 1、2、4 人次折算。团体合计按未四舍五入的数值计算。下文五城比较采用原始工作簿的另一组样本，其中 55.3% 为团体成绩记录占比，折算人次占比为 74.3%。</figcaption>
+  </figure>
+  <div class="news-steps">
+<div class="news-step"><div class="news-card news-enter">
+<p>内地城市也呈现出类似结构。2026 年，北京、成都、杭州和深圳的团体类折算参赛人次占比分别为 72.4%、78.6%、77.2% 和 79.2%；上海为 62.8%。内地五城的双人赛记录占比为 45.9%，加入接力后，团体类参赛人次占比达到 55.3%。对不少第一次参赛的人来说，组队不是參加比賽的战术选择，而是他们愿意报名参加比赛的原因。</p>
+</div></div>
+<div class="news-step"><div class="news-card news-enter">
+<p>健身教练李先生是在给会员上课时听说 HYROX 的。后来，他通过短视频了解赛事，并被“参与门槛低、社交属性强”吸引。第一次参赛时，他和朋友一起报名了双人组。</p>
+</div></div>
+  </div>
+</div>
+</section>
+<section class="news-chapter" id="share" aria-labelledby="share-heading">
+<header class="news-heading news-enter"><h2 id="share-heading">双人赛可以分担功能性训练站，<br>但<span class="news-heading-accent">比赛用时并未出现明显减少。</span></h2></header>
+<div class="news-copy news-enter">
+<p>在 29 组同赛事、同性别的 Open 与 Doubles 比较中，男子双人赛总用时减少 14.2%，女子减少 8.9%。</p>
+<p>由于功能性训练站间的1公里跑步是所有参赛选手必须完成的，因此参赛成绩的变化主要发生在功能性训练站。功能性训练站内，男子双人组用时减少 30.9%，女子减少 25.1%。</p>
+</div>
+<div class="news-story news-story-wide" id="figure-3">
+  <div class="news-card news-enter"><p>其中，不同功能性训练站的完成时间也存在显著差异。</p></div>
+  <figure class="news-figure chapter-chart news-enter" data-chapter-chart="station-reduction" aria-labelledby="figure-title-3">
+    <h3 id="figure-title-3">八个功能性训练站的双人用时减少比例</h3>
+    <div class="news-graphic"><svg class="chapter-chart-svg chapter-stations-svg" viewBox="0 0 480 396" width="480" height="396" style="display:block;width:100%;height:auto" role="img"><title>内地与香港赛事，男子和女子双人组相比单人 Open 的八项器械用时减少比例</title><rect x="96" y="10" width="12" height="8" rx="1" fill="#b9ef5c" aria-hidden="true"/><text x="114" y="19" text-anchor="start" fill="#a9b9a4" font-size="13" class="">男子</text><rect x="161" y="10" width="12" height="8" rx="1" fill="#55b994" aria-hidden="true"/><text x="179" y="19" text-anchor="start" fill="#a9b9a4" font-size="13" class="">女子</text><text x="422" y="19" text-anchor="end" fill="#a9b9a4" font-size="13" class="">用时减少比例</text><line x1="96" y1="50" x2="96" y2="386" stroke="#2b3d2e" stroke-opacity="1" vector-effect="non-scaling-stroke"/><text x="96" y="42" text-anchor="middle" fill="#a9b9a4" font-size="12" class="">0%</text><line x1="161.2" y1="50" x2="161.2" y2="386" stroke="#2b3d2e" stroke-opacity="0.75" vector-effect="non-scaling-stroke"/><text x="161.2" y="42" text-anchor="middle" fill="#a9b9a4" font-size="12" class="">10%</text><line x1="226.4" y1="50" x2="226.4" y2="386" stroke="#2b3d2e" stroke-opacity="0.75" vector-effect="non-scaling-stroke"/><text x="226.4" y="42" text-anchor="middle" fill="#a9b9a4" font-size="12" class="">20%</text><line x1="291.6" y1="50" x2="291.6" y2="386" stroke="#2b3d2e" stroke-opacity="0.75" vector-effect="non-scaling-stroke"/><text x="291.6" y="42" text-anchor="middle" fill="#a9b9a4" font-size="12" class="">30%</text><line x1="356.8" y1="50" x2="356.8" y2="386" stroke="#2b3d2e" stroke-opacity="0.75" vector-effect="non-scaling-stroke"/><text x="356.8" y="42" text-anchor="middle" fill="#a9b9a4" font-size="12" class="">40%</text><line x1="422" y1="50" x2="422" y2="386" stroke="#2b3d2e" stroke-opacity="0.75" vector-effect="non-scaling-stroke"/><text x="422" y="42" text-anchor="middle" fill="#a9b9a4" font-size="12" class="">50%</text><text x="86" y="75" text-anchor="end" fill="#eaf0e5" font-size="14" class="">滑雪机</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:0ms" x="96" y="58" width="72.69686411149826" height="10" rx="1.5" fill="#b9ef5c"><title>滑雪机 · 男子 · 用时减少 11.1%。Open 4.78 分钟，Doubles 4.25 分钟，19 场赛事等权汇总。</title></rect><text x="174.69686411149826" y="67" text-anchor="start" fill="#b9ef5c" font-size="12" class="chapter-value">11.1%</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:30ms" x="96" y="72" width="53.507598784194556" height="10" rx="1.5" fill="#55b994"><title>滑雪机 · 女子 · 用时减少 8.2%。Open 5.48 分钟，Doubles 5.03 分钟，19 场赛事等权汇总。</title></rect><text x="155.50759878419456" y="81" text-anchor="start" fill="#55b994" font-size="12" class="chapter-value">8.2%</text><text x="86" y="117" text-anchor="end" fill="#eaf0e5" font-size="14" class="">推雪橇</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:60ms" x="96" y="100" width="268.8341232227488" height="10" rx="1.5" fill="#b9ef5c"><title>推雪橇 · 男子 · 用时减少 41.2%。Open 3.52 分钟，Doubles 2.07 分钟，19 场赛事等权汇总。</title></rect><text x="370.8341232227488" y="109" text-anchor="start" fill="#b9ef5c" font-size="12" class="chapter-value">41.2%</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:90ms" x="96" y="114" width="236.32904884318748" height="10" rx="1.5" fill="#55b994"><title>推雪橇 · 女子 · 用时减少 36.2%。Open 3.24 分钟，Doubles 2.07 分钟，19 场赛事等权汇总。</title></rect><text x="338.3290488431875" y="123" text-anchor="start" fill="#55b994" font-size="12" class="chapter-value">36.2%</text><text x="86" y="159" text-anchor="end" fill="#eaf0e5" font-size="14" class="">拉雪橇</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:120ms" x="96" y="142" width="210.32258064516134" height="10" rx="1.5" fill="#b9ef5c"><title>拉雪橇 · 男子 · 用时减少 32.3%。Open 5.68 分钟，Doubles 3.85 分钟，19 场赛事等权汇总。</title></rect><text x="312.32258064516134" y="151" text-anchor="start" fill="#b9ef5c" font-size="12" class="chapter-value">32.3%</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:150ms" x="96" y="156" width="169.03703703703707" height="10" rx="1.5" fill="#55b994"><title>拉雪橇 · 女子 · 用时减少 25.9%。Open 6.53 分钟，Doubles 4.83 分钟，19 场赛事等权汇总。</title></rect><text x="271.03703703703707" y="165" text-anchor="start" fill="#55b994" font-size="12" class="chapter-value">25.9%</text><text x="86" y="201" text-anchor="end" fill="#eaf0e5" font-size="14" class="">波比跳远</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:180ms" x="96" y="184" width="276.4327485380117" height="10" rx="1.5" fill="#b9ef5c"><title>波比跳远 · 男子 · 用时减少 42.4%。Open 5.70 分钟，Doubles 3.28 分钟，19 场赛事等权汇总。</title></rect><text x="378.4327485380117" y="193" text-anchor="start" fill="#b9ef5c" font-size="12" class="chapter-value">42.4%</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:210ms" x="96" y="198" width="221.79717586649565" height="10" rx="1.5" fill="#55b994"><title>波比跳远 · 女子 · 用时减少 34.0%。Open 6.49 分钟，Doubles 4.28 分钟，19 场赛事等权汇总。</title></rect><text x="323.79717586649565" y="207" text-anchor="start" fill="#55b994" font-size="12" class="chapter-value">34.0%</text><text x="86" y="243" text-anchor="end" fill="#eaf0e5" font-size="14" class="">划船机</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:240ms" x="96" y="226" width="49.16721311475408" height="10" rx="1.5" fill="#b9ef5c"><title>划船机 · 男子 · 用时减少 7.5%。Open 5.08 分钟，Doubles 4.70 分钟，19 场赛事等权汇总。</title></rect><text x="151.16721311475408" y="235" text-anchor="start" fill="#b9ef5c" font-size="12" class="chapter-value">7.5%</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:270ms" x="96" y="240" width="34.31578947368416" height="10" rx="1.5" fill="#55b994"><title>划船机 · 女子 · 用时减少 5.3%。Open 5.70 分钟，Doubles 5.40 分钟，19 场赛事等权汇总。</title></rect><text x="136.31578947368416" y="249" text-anchor="start" fill="#55b994" font-size="12" class="chapter-value">5.3%</text><text x="86" y="285" text-anchor="end" fill="#eaf0e5" font-size="14" class="">农夫行走</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:300ms" x="96" y="268" width="165.2638888888889" height="10" rx="1.5" fill="#b9ef5c"><title>农夫行走 · 男子 · 用时减少 25.3%。Open 2.40 分钟，Doubles 1.79 分钟，19 场赛事等权汇总。</title></rect><text x="267.2638888888889" y="277" text-anchor="start" fill="#b9ef5c" font-size="12" class="chapter-value">25.3%</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:330ms" x="96" y="282" width="142.69360269360277" height="10" rx="1.5" fill="#55b994"><title>农夫行走 · 女子 · 用时减少 21.9%。Open 2.47 分钟，Doubles 1.93 分钟，19 场赛事等权汇总。</title></rect><text x="244.69360269360277" y="291" text-anchor="start" fill="#55b994" font-size="12" class="chapter-value">21.9%</text><text x="86" y="327" text-anchor="end" fill="#eaf0e5" font-size="14" class="">沙袋弓步</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:360ms" x="96" y="310" width="210.38372093023247" height="10" rx="1.5" fill="#b9ef5c"><title>沙袋弓步 · 男子 · 用时减少 32.3%。Open 5.73 分钟，Doubles 3.88 分钟，19 场赛事等权汇总。</title></rect><text x="312.38372093023247" y="319" text-anchor="start" fill="#b9ef5c" font-size="12" class="chapter-value">32.3%</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:390ms" x="96" y="324" width="175.22499999999997" height="10" rx="1.5" fill="#55b994"><title>沙袋弓步 · 女子 · 用时减少 26.9%。Open 5.33 分钟，Doubles 3.90 分钟，19 场赛事等权汇总。</title></rect><text x="277.22499999999997" y="333" text-anchor="start" fill="#55b994" font-size="12" class="chapter-value">26.9%</text><text x="86" y="369" text-anchor="end" fill="#eaf0e5" font-size="14" class="">墙球</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:420ms" x="96" y="352" width="277.4468085106383" height="10" rx="1.5" fill="#b9ef5c"><title>墙球 · 男子 · 用时减少 42.6%。Open 7.83 分钟，Doubles 4.50 分钟，19 场赛事等权汇总。</title></rect><text x="379.4468085106383" y="361" text-anchor="start" fill="#b9ef5c" font-size="12" class="chapter-value">42.6%</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:450ms" x="96" y="366" width="247.1050228310503" height="10" rx="1.5" fill="#55b994"><title>墙球 · 女子 · 用时减少 37.9%。Open 7.30 分钟，Doubles 4.53 分钟，19 场赛事等权汇总。</title></rect><text x="349.1050228310503" y="375" text-anchor="start" fill="#55b994" font-size="12" class="chapter-value">37.9%</text></svg></div>
+    <figcaption>19 场内地及香港赛事。按同场、同性别计算用时中位数，再对各场该项目的中位数等权汇总。正值表示双人组用时更短。</figcaption>
+  </figure>
+</div>
+<div class="news-story" id="figure-4">
+  <figure class="news-figure chapter-chart" data-chapter-chart="hong-kong-components" aria-labelledby="figure-title-4">
+    <h3 id="figure-title-4">Open 组与 Doubles 组的跑步、功能性训练站和 Roxzone 用时比较</h3>
+    <div class="news-graphic"><div class="chapter-chart-pairs"><svg class="chapter-chart-svg chapter-components-svg" viewBox="0 0 400 255" width="400" height="255" style="display:block;width:100%;height:auto" role="img"><title>2026 年香港站，男子 Open 与 Doubles 的器械、Roxzone 及跑步中位用时</title><text x="38" y="22" text-anchor="start" fill="#eaf0e5" font-size="19" class="">男子</text><rect x="106" y="12" width="12" height="8" rx="1" fill="#748870" aria-hidden="true"/><text x="124" y="21" text-anchor="start" fill="#a9b9a4" font-size="13" class="">Open</text><rect x="183" y="12" width="12" height="8" rx="1" fill="#b9ef5c" aria-hidden="true"/><text x="201" y="21" text-anchor="start" fill="#a9b9a4" font-size="13" class="">Doubles</text><text x="38" y="43" text-anchor="start" fill="#a9b9a4" font-size="11" class="">用时（分钟）</text><line x1="38" y1="224" x2="388" y2="224" stroke="#2b3d2e" stroke-opacity="1" vector-effect="non-scaling-stroke"/><text x="30" y="228" text-anchor="end" fill="#a9b9a4" font-size="12" class="">0</text><line x1="38" y1="190" x2="388" y2="190" stroke="#2b3d2e" stroke-opacity="0.75" vector-effect="non-scaling-stroke"/><text x="30" y="194" text-anchor="end" fill="#a9b9a4" font-size="12" class="">10</text><line x1="38" y1="156" x2="388" y2="156" stroke="#2b3d2e" stroke-opacity="0.75" vector-effect="non-scaling-stroke"/><text x="30" y="160" text-anchor="end" fill="#a9b9a4" font-size="12" class="">20</text><line x1="38" y1="122" x2="388" y2="122" stroke="#2b3d2e" stroke-opacity="0.75" vector-effect="non-scaling-stroke"/><text x="30" y="126" text-anchor="end" fill="#a9b9a4" font-size="12" class="">30</text><line x1="38" y1="88" x2="388" y2="88" stroke="#2b3d2e" stroke-opacity="0.75" vector-effect="non-scaling-stroke"/><text x="30" y="92" text-anchor="end" fill="#a9b9a4" font-size="12" class="">40</text><line x1="38" y1="54" x2="388" y2="54" stroke="#2b3d2e" stroke-opacity="0.75" vector-effect="non-scaling-stroke"/><text x="30" y="58" text-anchor="end" fill="#a9b9a4" font-size="12" class="">50</text><text x="96.33333333333334" y="246" text-anchor="middle" fill="#eaf0e5" font-size="14" class="">器械</text><rect class="chapter-mark chapter-bar chapter-bar-vertical" style="--mark-delay:0ms" x="58.83333333333334" y="78.99000000000001" width="35" height="145.01" rx="1.5" fill="#748870"><title>男子 Open · 器械 · 中位数 42.65 分钟 · 2,094 条有效记录</title></rect><text x="76.33333333333334" y="71.99000000000001" text-anchor="middle" fill="#eaf0e5" font-size="12" class="chapter-value">42.65</text><rect class="chapter-mark chapter-bar chapter-bar-vertical" style="--mark-delay:45ms" x="98.83333333333334" y="121.94333333333334" width="35" height="102.05666666666666" rx="1.5" fill="#b9ef5c"><title>男子 Doubles · 器械 · 中位数 30.02 分钟 · 1,840 条有效记录</title></rect><text x="116.33333333333334" y="114.94333333333334" text-anchor="middle" fill="#b9ef5c" font-size="12" class="chapter-value">30.02</text><text x="213" y="246" text-anchor="middle" fill="#eaf0e5" font-size="14" class="">Roxzone</text><rect class="chapter-mark chapter-bar chapter-bar-vertical" style="--mark-delay:90ms" x="175.5" y="180.99" width="35" height="43.00999999999999" rx="1.5" fill="#748870"><title>男子 Open · Roxzone · 中位数 12.65 分钟 · 2,094 条有效记录</title></rect><text x="193" y="173.99" text-anchor="middle" fill="#eaf0e5" font-size="12" class="chapter-value">12.65</text><rect class="chapter-mark chapter-bar chapter-bar-vertical" style="--mark-delay:135ms" x="215.5" y="182.29333333333332" width="35" height="41.70666666666668" rx="1.5" fill="#b9ef5c"><title>男子 Doubles · Roxzone · 中位数 12.27 分钟 · 1,840 条有效记录</title></rect><text x="233" y="175.29333333333332" text-anchor="middle" fill="#b9ef5c" font-size="12" class="chapter-value">12.27</text><text x="329.6666666666667" y="246" text-anchor="middle" fill="#eaf0e5" font-size="14" class="">跑步</text><rect class="chapter-mark chapter-bar chapter-bar-vertical" style="--mark-delay:180ms" x="292.1666666666667" y="87.37666666666667" width="35" height="136.62333333333333" rx="1.5" fill="#748870"><title>男子 Open · 跑步 · 中位数 40.18 分钟 · 2,094 条有效记录</title></rect><text x="309.6666666666667" y="80.37666666666667" text-anchor="middle" fill="#eaf0e5" font-size="12" class="chapter-value">40.18</text><rect class="chapter-mark chapter-bar chapter-bar-vertical" style="--mark-delay:225ms" x="332.1666666666667" y="81.42666666666668" width="35" height="142.57333333333332" rx="1.5" fill="#b9ef5c"><title>男子 Doubles · 跑步 · 中位数 41.93 分钟 · 1,840 条有效记录</title></rect><text x="349.6666666666667" y="74.42666666666668" text-anchor="middle" fill="#b9ef5c" font-size="12" class="chapter-value">41.93</text></svg><svg class="chapter-chart-svg chapter-components-svg" viewBox="0 0 400 255" width="400" height="255" style="display:block;width:100%;height:auto" role="img"><title>2026 年香港站，女子 Open 与 Doubles 的器械、Roxzone 及跑步中位用时</title><text x="38" y="22" text-anchor="start" fill="#eaf0e5" font-size="19" class="">女子</text><rect x="106" y="12" width="12" height="8" rx="1" fill="#748870" aria-hidden="true"/><text x="124" y="21" text-anchor="start" fill="#a9b9a4" font-size="13" class="">Open</text><rect x="183" y="12" width="12" height="8" rx="1" fill="#b9ef5c" aria-hidden="true"/><text x="201" y="21" text-anchor="start" fill="#a9b9a4" font-size="13" class="">Doubles</text><text x="38" y="43" text-anchor="start" fill="#a9b9a4" font-size="11" class="">用时（分钟）</text><line x1="38" y1="224" x2="388" y2="224" stroke="#2b3d2e" stroke-opacity="1" vector-effect="non-scaling-stroke"/><text x="30" y="228" text-anchor="end" fill="#a9b9a4" font-size="12" class="">0</text><line x1="38" y1="190" x2="388" y2="190" stroke="#2b3d2e" stroke-opacity="0.75" vector-effect="non-scaling-stroke"/><text x="30" y="194" text-anchor="end" fill="#a9b9a4" font-size="12" class="">10</text><line x1="38" y1="156" x2="388" y2="156" stroke="#2b3d2e" stroke-opacity="0.75" vector-effect="non-scaling-stroke"/><text x="30" y="160" text-anchor="end" fill="#a9b9a4" font-size="12" class="">20</text><line x1="38" y1="122" x2="388" y2="122" stroke="#2b3d2e" stroke-opacity="0.75" vector-effect="non-scaling-stroke"/><text x="30" y="126" text-anchor="end" fill="#a9b9a4" font-size="12" class="">30</text><line x1="38" y1="88" x2="388" y2="88" stroke="#2b3d2e" stroke-opacity="0.75" vector-effect="non-scaling-stroke"/><text x="30" y="92" text-anchor="end" fill="#a9b9a4" font-size="12" class="">40</text><line x1="38" y1="54" x2="388" y2="54" stroke="#2b3d2e" stroke-opacity="0.75" vector-effect="non-scaling-stroke"/><text x="30" y="58" text-anchor="end" fill="#a9b9a4" font-size="12" class="">50</text><text x="96.33333333333334" y="246" text-anchor="middle" fill="#eaf0e5" font-size="14" class="">器械</text><rect class="chapter-mark chapter-bar chapter-bar-vertical" style="--mark-delay:0ms" x="58.83333333333334" y="69.81" width="35" height="154.19" rx="1.5" fill="#748870"><title>女子 Open · 器械 · 中位数 45.35 分钟 · 987 条有效记录</title></rect><text x="76.33333333333334" y="62.81" text-anchor="middle" fill="#eaf0e5" font-size="12" class="chapter-value">45.35</text><rect class="chapter-mark chapter-bar chapter-bar-vertical" style="--mark-delay:45ms" x="98.83333333333334" y="108.71166666666669" width="35" height="115.28833333333331" rx="1.5" fill="#b9ef5c"><title>女子 Doubles · 器械 · 中位数 33.91 分钟 · 1,314 条有效记录</title></rect><text x="116.33333333333334" y="101.71166666666669" text-anchor="middle" fill="#b9ef5c" font-size="12" class="chapter-value">33.91</text><text x="213" y="246" text-anchor="middle" fill="#eaf0e5" font-size="14" class="">Roxzone</text><rect class="chapter-mark chapter-bar chapter-bar-vertical" style="--mark-delay:90ms" x="175.5" y="178.2133333333333" width="35" height="45.78666666666669" rx="1.5" fill="#748870"><title>女子 Open · Roxzone · 中位数 13.47 分钟 · 987 条有效记录</title></rect><text x="193" y="171.2133333333333" text-anchor="middle" fill="#eaf0e5" font-size="12" class="chapter-value">13.47</text><rect class="chapter-mark chapter-bar chapter-bar-vertical" style="--mark-delay:135ms" x="215.5" y="178.24166666666667" width="35" height="45.758333333333326" rx="1.5" fill="#b9ef5c"><title>女子 Doubles · Roxzone · 中位数 13.46 分钟 · 1,314 条有效记录</title></rect><text x="233" y="171.24166666666667" text-anchor="middle" fill="#b9ef5c" font-size="12" class="chapter-value">13.46</text><text x="329.6666666666667" y="246" text-anchor="middle" fill="#eaf0e5" font-size="14" class="">跑步</text><rect class="chapter-mark chapter-bar chapter-bar-vertical" style="--mark-delay:180ms" x="292.1666666666667" y="71.9066666666667" width="35" height="152.0933333333333" rx="1.5" fill="#748870"><title>女子 Open · 跑步 · 中位数 44.73 分钟 · 987 条有效记录</title></rect><text x="309.6666666666667" y="64.9066666666667" text-anchor="middle" fill="#eaf0e5" font-size="12" class="chapter-value">44.73</text><rect class="chapter-mark chapter-bar chapter-bar-vertical" style="--mark-delay:225ms" x="332.1666666666667" y="65.41833333333335" width="35" height="158.58166666666665" rx="1.5" fill="#b9ef5c"><title>女子 Doubles · 跑步 · 中位数 46.64 分钟 · 1,314 条有效记录</title></rect><text x="349.6666666666667" y="58.41833333333335" text-anchor="middle" fill="#b9ef5c" font-size="12" class="chapter-value">46.64</text></svg></div></div>
+    <figcaption>2026 年香港同一赛事，合并各赛日，保留完整有效分段。图中为各组别用时的中位数，单位为分钟。</figcaption>
+  </figure>
+  <div class="news-steps">
+<div class="news-step"><div class="news-card news-enter">
+<p>除此之外，双人组的跑步速度较单人组也出现了明显的变化，香港 2026 年的结果直观地展现。</p>
+</div></div>
+<div class="news-step"><div class="news-card news-enter">
+<p>男子 Doubles 的功能性训练站用时中位数为 30.02 分钟，比男子 Open 少 12.63 分钟；但双人组跑步中位数为 41.93 分钟，反而比 Open 多 1.75 分钟。女子组也呈现相同方向：功能性训练站少 11.44 分钟，跑步多 1.91 分钟。由於双人赛减少的是个人承担的训练站负担，不是整场比赛的跑步距离。</p>
+</div></div>
+  </div>
+</div>
+<div class="news-copy news-enter">
+<p>专业教练建议，选择双人队友时，应优先考虑跑步能力是否接近，再利用各自不同的功能性训练强项进行互补。一名队员擅长推雪橇，另一名队员可以在波比跳或其他项目中承担更多工作。</p>
+<p>但分工不能等到比赛当天才决定。</p>
+<blockquote class="news-quote"><p>“到了当天才决定谁累了谁换上”，可能让两个人同时陷入疲劳。</p></blockquote>
+<p>首次参加 Pro Doubles 的健身爱好者Andre Alexis赛前没有和搭档合练。到了现场，他才发现，两个人虽然知道如何分配项目，却不知道如何把动作连接起来。他原以为双人赛只是“一人做一半”，却低估了交接的影响。</p>
+<blockquote class="news-quote"><p>混乱的交换每次可能损失 3 至 5 秒，足以影响排名。</p></blockquote>
+</div>
+</section>
+<section class="news-chapter" id="pace" aria-labelledby="pace-heading">
+<header class="news-heading news-enter"><h2 id="pace-heading">快慢差距，最后由<span class="news-heading-accent">跑步和疲劳</span>拉开</h2></header>
+<div class="news-copy news-enter">
+<p>双人赛已经帮助选手分担了部分功能性训练站，那么快慢选手之间的差距究竟来自哪里？</p>
+<p>首次参加 Pro Doubles 的参赛者Andre Alexis，赛前每周进行 3 至 4 次健身和巴西柔术训练，却几乎不跑步。他原本以为比赛更偏重力量，训练重点放在功能性训练站。真正开始备赛后，他才发现，最难的是在疲劳中维持跑步速度。</p>
+<blockquote class="news-quote"><p>“HYROX 的基本挑战不只是移动重量，而是要有足够的有氧基础，在器械之间持续跑下去。”</p></blockquote>
+</div>
+<div class="news-story" id="figure-6">
+  <figure class="news-figure chapter-chart" data-chapter-chart="quartile-gaps" aria-labelledby="figure-title-6">
+    <h3 id="figure-title-6">快慢四分位在跑步、功能性训练站和 Roxzone 上的时间差距</h3>
+    <div class="news-graphic"><svg class="chapter-chart-svg chapter-gaps-svg" viewBox="0 0 432 194" width="432" height="194" style="display:block;width:100%;height:auto" role="img"><title>最快与最慢四分位之间的用时差距从何而来</title><desc>男子 Open，总差约 52.92 分钟。跑步 22.29 分钟，器械 23.73 分钟，Roxzone 6.90 分钟。 男子 Doubles，总差约 37.75 分钟。跑步 21.61 分钟，器械 10.45 分钟，Roxzone 5.68 分钟。</desc><rect x="84" y="9" width="15" height="9" rx="2" fill="#b9ef5c"/><text x="106" y="19" text-anchor="start" font-size="14" fill="#eaf0e5">跑步</text><rect x="153" y="9" width="15" height="9" rx="2" fill="#8edcc1"/><text x="175" y="19" text-anchor="start" font-size="14" fill="#eaf0e5">器械</text><rect x="222" y="9" width="15" height="9" rx="2" fill="#788b72"/><text x="244" y="19" text-anchor="start" font-size="14" fill="#eaf0e5">Roxzone</text><text x="426" y="19" text-anchor="end" font-size="13" fill="#a9b9a4">分钟</text><text x="426" y="53" text-anchor="end" font-size="13" fill="#a9b9a4">总差</text><line x1="84" y1="63" x2="84" y2="185" stroke="#2b3d2e" stroke-width="1" vector-effect="non-scaling-stroke"/><text x="84" y="53" text-anchor="middle" font-size="13" fill="#a9b9a4">0</text><line x1="131.16666666666666" y1="63" x2="131.16666666666666" y2="185" stroke="#2b3d2e" stroke-width="1" vector-effect="non-scaling-stroke"/><text x="131.16666666666666" y="53" text-anchor="middle" font-size="13" fill="#a9b9a4">10</text><line x1="178.33333333333331" y1="63" x2="178.33333333333331" y2="185" stroke="#2b3d2e" stroke-width="1" vector-effect="non-scaling-stroke"/><text x="178.33333333333331" y="53" text-anchor="middle" font-size="13" fill="#a9b9a4">20</text><line x1="225.5" y1="63" x2="225.5" y2="185" stroke="#2b3d2e" stroke-width="1" vector-effect="non-scaling-stroke"/><text x="225.5" y="53" text-anchor="middle" font-size="13" fill="#a9b9a4">30</text><line x1="272.66666666666663" y1="63" x2="272.66666666666663" y2="185" stroke="#2b3d2e" stroke-width="1" vector-effect="non-scaling-stroke"/><text x="272.66666666666663" y="53" text-anchor="middle" font-size="13" fill="#a9b9a4">40</text><line x1="319.83333333333337" y1="63" x2="319.83333333333337" y2="185" stroke="#2b3d2e" stroke-width="1" vector-effect="non-scaling-stroke"/><text x="319.83333333333337" y="53" text-anchor="middle" font-size="13" fill="#a9b9a4">50</text><line x1="367" y1="63" x2="367" y2="185" stroke="#2b3d2e" stroke-width="1" vector-effect="non-scaling-stroke"/><text x="367" y="53" text-anchor="middle" font-size="13" fill="#a9b9a4">60</text><text x="75" y="89.5" text-anchor="end" font-size="13" fill="#a9b9a4">男子</text><text x="75" y="106.5" text-anchor="end" font-size="14" fill="#eaf0e5">Open</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:0ms" x="84" y="80.5" width="105.1345" height="26" fill="#b9ef5c" tabindex="0" aria-label="男子 Open · 跑步差 22.29 分钟"><title>男子 Open · 跑步差 22.29 分钟</title></rect><text x="136.56725" y="97.5" text-anchor="middle" font-size="13" fill="#111810" class="chapter-value">22.29</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:42ms" x="189.1345" y="80.5" width="111.92649999999998" height="26" fill="#8edcc1" tabindex="0" aria-label="男子 Open · 器械差 23.73 分钟"><title>男子 Open · 器械差 23.73 分钟</title></rect><text x="245.09775" y="97.5" text-anchor="middle" font-size="13" fill="#111810" class="chapter-value">23.73</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:84ms" x="301.061" y="80.5" width="32.545000000000016" height="26" fill="#788b72" tabindex="0" aria-label="男子 Open · Roxzone差 6.90 分钟"><title>男子 Open · Roxzone差 6.90 分钟</title></rect><text x="317.33349999999996" y="97.5" text-anchor="middle" font-size="10.5" fill="#111810" class="chapter-value">6.90</text><text x="426" y="98.5" text-anchor="end" font-size="16" fill="#eaf0e5" class="chapter-value">52.92</text><text x="75" y="150.5" text-anchor="end" font-size="13" fill="#a9b9a4">男子</text><text x="75" y="167.5" text-anchor="end" font-size="14" fill="#eaf0e5">Doubles</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:126ms" x="84" y="141.5" width="101.92716666666666" height="26" fill="#b9ef5c" tabindex="0" aria-label="男子 Doubles · 跑步差 21.61 分钟"><title>男子 Doubles · 跑步差 21.61 分钟</title></rect><text x="134.96358333333333" y="158.5" text-anchor="middle" font-size="13" fill="#111810" class="chapter-value">21.61</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:168ms" x="185.92716666666666" y="141.5" width="49.28916666666666" height="26" fill="#8edcc1" tabindex="0" aria-label="男子 Doubles · 器械差 10.45 分钟"><title>男子 Doubles · 器械差 10.45 分钟</title></rect><text x="210.57175" y="158.5" text-anchor="middle" font-size="13" fill="#111810" class="chapter-value">10.45</text><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:210ms" x="235.21633333333332" y="141.5" width="26.79066666666668" height="26" fill="#788b72" tabindex="0" aria-label="男子 Doubles · Roxzone差 5.68 分钟"><title>男子 Doubles · Roxzone差 5.68 分钟</title></rect><text x="248.61166666666668" y="158.5" text-anchor="middle" font-size="10.5" fill="#111810" class="chapter-value">5.68</text><text x="426" y="159.5" text-anchor="end" font-size="16" fill="#eaf0e5" class="chapter-value">37.75</text></svg></div>
+    <figcaption>图中采用稿件所列男子分项差距。分项和总差分别四舍五入，男子 Doubles 的分项合计为 37.74 分钟，稿件总差为 37.75 分钟。</figcaption>
+  </figure>
+  <div class="news-steps">
+<div class="news-step"><div class="news-card news-enter">
+<p>在中国 Open 男子组中，最快和最慢四分位的总成绩相差约 52.92 分钟。其中，跑步差 22.29 分钟，功能性训练站差 23.73 分钟，Roxzone 差 6.90 分钟。</p>
+</div></div>
+<div class="news-step"><div class="news-card news-enter">
+<p>到了男子 Doubles，跑步成为最大的差距来源。快慢组总差约 37.75 分钟，其中跑步差 21.61 分钟，占总差距的 57.3%；功能性训练站差 10.45 分钟，Roxzone 差 5.68 分钟。</p>
+</div></div>
+  </div>
+</div>
+<div class="news-story" id="figure-5">
+  <figure class="news-figure chapter-chart" data-chapter-chart="roxzone" aria-labelledby="figure-title-5">
+    <h3 id="figure-title-5">五类组别的 Roxzone 分布</h3>
+    <div class="news-graphic"><svg class="chapter-chart-svg chapter-roxzone-svg" viewBox="0 0 432 294" width="432" height="294" style="display:block;width:100%;height:auto" role="img"><title>五类组别的 Roxzone 用时分布</title><desc>Open，20,162 条。中位数 9.77 分钟，中间一半为 7.62–12.35 分钟，须端为 1.20–19.45 分钟。 Pro，3,871 条。中位数 8.33 分钟，中间一半为 6.50–10.40 分钟，须端为 2.77–16.25 分钟。 Doubles，21,901 条。中位数 9.50 分钟，中间一半为 7.32–12.00 分钟，须端为 1.37–19.02 分钟。 Pro Doubles，2,790 条。中位数 7.84 分钟，中间一半为 6.15–9.97 分钟，须端为 2.82–15.67 分钟。 Relay，2,588 条。中位数 7.52 分钟，中间一半为 5.87–9.30 分钟，须端为 2.97–14.45 分钟。</desc><text x="100" y="20" text-anchor="start" font-size="14" fill="#eaf0e5">箱体为中间 50% · 竖线为中位数</text><text x="100" y="42" text-anchor="start" font-size="13" fill="#a9b9a4">用时（分钟）</text><text x="427" y="57" text-anchor="end" font-size="13" fill="#a9b9a4">中位数</text><line x1="100" y1="68" x2="100" y2="283" stroke="#2b3d2e" stroke-width="1" vector-effect="non-scaling-stroke"/><text x="100" y="58" text-anchor="middle" font-size="13" fill="#a9b9a4">0</text><line x1="166.5" y1="68" x2="166.5" y2="283" stroke="#2b3d2e" stroke-width="1" vector-effect="non-scaling-stroke"/><text x="166.5" y="58" text-anchor="middle" font-size="13" fill="#a9b9a4">5</text><line x1="233" y1="68" x2="233" y2="283" stroke="#2b3d2e" stroke-width="1" vector-effect="non-scaling-stroke"/><text x="233" y="58" text-anchor="middle" font-size="13" fill="#a9b9a4">10</text><line x1="299.5" y1="68" x2="299.5" y2="283" stroke="#2b3d2e" stroke-width="1" vector-effect="non-scaling-stroke"/><text x="299.5" y="58" text-anchor="middle" font-size="13" fill="#a9b9a4">15</text><line x1="366" y1="68" x2="366" y2="283" stroke="#2b3d2e" stroke-width="1" vector-effect="non-scaling-stroke"/><text x="366" y="58" text-anchor="middle" font-size="13" fill="#a9b9a4">20</text><text x="90" y="88.5" text-anchor="end" font-size="14" fill="#eaf0e5">Open</text><text x="90" y="102.5" text-anchor="end" font-size="11.5" fill="#a9b9a4">n = 20,162</text><g tabindex="0" aria-label="Open，20,162 条。中位数 9.77 分钟，中间一半为 7.62–12.35 分钟，须端为 1.20–19.45 分钟。"><title>Open，20,162 条。中位数 9.77 分钟，中间一半为 7.62–12.35 分钟，须端为 1.20–19.45 分钟。</title><line x1="115.96" y1="89.5" x2="358.685" y2="89.5" stroke="#a9b9a4" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="115.96" y1="84.5" x2="115.96" y2="94.5" stroke="#a9b9a4" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="358.685" y1="84.5" x2="358.685" y2="94.5" stroke="#a9b9a4" stroke-width="1" vector-effect="non-scaling-stroke"/><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:0ms" x="201.30166666666668" y="79.5" width="62.95333333333332" height="20" rx="2" fill="#b9ef5c"/><line x1="229.89666666666668" y1="79.5" x2="229.89666666666668" y2="99.5" stroke="#111810" stroke-width="2" vector-effect="non-scaling-stroke"/><text x="427" y="93.5" text-anchor="end" font-size="15" fill="#b9ef5c" class="chapter-value">9.77</text></g><text x="90" y="131.5" text-anchor="end" font-size="14" fill="#eaf0e5">Pro</text><text x="90" y="145.5" text-anchor="end" font-size="11.5" fill="#a9b9a4">n = 3,871</text><g tabindex="0" aria-label="Pro，3,871 条。中位数 8.33 分钟，中间一半为 6.50–10.40 分钟，须端为 2.77–16.25 分钟。"><title>Pro，3,871 条。中位数 8.33 分钟，中间一半为 6.50–10.40 分钟，须端为 2.77–16.25 分钟。</title><line x1="136.79666666666668" y1="132.5" x2="316.125" y2="132.5" stroke="#a9b9a4" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="136.79666666666668" y1="127.5" x2="136.79666666666668" y2="137.5" stroke="#a9b9a4" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="316.125" y1="127.5" x2="316.125" y2="137.5" stroke="#a9b9a4" stroke-width="1" vector-effect="non-scaling-stroke"/><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:42ms" x="186.45" y="122.5" width="51.870000000000005" height="20" rx="2" fill="#8edcc1"/><line x1="210.83333333333334" y1="122.5" x2="210.83333333333334" y2="142.5" stroke="#111810" stroke-width="2" vector-effect="non-scaling-stroke"/><text x="427" y="136.5" text-anchor="end" font-size="15" fill="#8edcc1" class="chapter-value">8.33</text></g><text x="90" y="174.5" text-anchor="end" font-size="14" fill="#eaf0e5">Doubles</text><text x="90" y="188.5" text-anchor="end" font-size="11.5" fill="#a9b9a4">n = 21,901</text><g tabindex="0" aria-label="Doubles，21,901 条。中位数 9.50 分钟，中间一半为 7.32–12.00 分钟，须端为 1.37–19.02 分钟。"><title>Doubles，21,901 条。中位数 9.50 分钟，中间一半为 7.32–12.00 分钟，须端为 1.37–19.02 分钟。</title><line x1="118.17666666666668" y1="175.5" x2="352.9216666666667" y2="175.5" stroke="#a9b9a4" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="118.17666666666668" y1="170.5" x2="118.17666666666668" y2="180.5" stroke="#a9b9a4" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="352.9216666666667" y1="170.5" x2="352.9216666666667" y2="180.5" stroke="#a9b9a4" stroke-width="1" vector-effect="non-scaling-stroke"/><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:84ms" x="197.31166666666667" y="165.5" width="62.288333333333355" height="20" rx="2" fill="#b9ef5c"/><line x1="226.35" y1="165.5" x2="226.35" y2="185.5" stroke="#111810" stroke-width="2" vector-effect="non-scaling-stroke"/><text x="427" y="179.5" text-anchor="end" font-size="15" fill="#b9ef5c" class="chapter-value">9.50</text></g><text x="90" y="217.5" text-anchor="end" font-size="14" fill="#eaf0e5">Pro Doubles</text><text x="90" y="231.5" text-anchor="end" font-size="11.5" fill="#a9b9a4">n = 2,790</text><g tabindex="0" aria-label="Pro Doubles，2,790 条。中位数 7.84 分钟，中间一半为 6.15–9.97 分钟，须端为 2.82–15.67 分钟。"><title>Pro Doubles，2,790 条。中位数 7.84 分钟，中间一半为 6.15–9.97 分钟，须端为 2.82–15.67 分钟。</title><line x1="137.46166666666667" y1="218.5" x2="308.3666666666667" y2="218.5" stroke="#a9b9a4" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="137.46166666666667" y1="213.5" x2="137.46166666666667" y2="223.5" stroke="#a9b9a4" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="308.3666666666667" y1="213.5" x2="308.3666666666667" y2="223.5" stroke="#a9b9a4" stroke-width="1" vector-effect="non-scaling-stroke"/><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:126ms" x="181.79500000000002" y="208.5" width="50.761666666666656" height="20" rx="2" fill="#8edcc1"/><line x1="204.29416666666668" y1="208.5" x2="204.29416666666668" y2="228.5" stroke="#111810" stroke-width="2" vector-effect="non-scaling-stroke"/><text x="427" y="222.5" text-anchor="end" font-size="15" fill="#8edcc1" class="chapter-value">7.84</text></g><text x="90" y="260.5" text-anchor="end" font-size="14" fill="#eaf0e5">Relay</text><text x="90" y="274.5" text-anchor="end" font-size="11.5" fill="#a9b9a4">n = 2,588</text><g tabindex="0" aria-label="Relay，2,588 条。中位数 7.52 分钟，中间一半为 5.87–9.30 分钟，须端为 2.97–14.45 分钟。"><title>Relay，2,588 条。中位数 7.52 分钟，中间一半为 5.87–9.30 分钟，须端为 2.97–14.45 分钟。</title><line x1="139.45666666666668" y1="261.5" x2="292.18499999999995" y2="261.5" stroke="#a9b9a4" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="139.45666666666668" y1="256.5" x2="139.45666666666668" y2="266.5" stroke="#a9b9a4" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="292.18499999999995" y1="256.5" x2="292.18499999999995" y2="266.5" stroke="#a9b9a4" stroke-width="1" vector-effect="non-scaling-stroke"/><rect class="chapter-mark chapter-bar chapter-bar-horizontal" style="--mark-delay:168ms" x="178.02666666666667" y="251.5" width="45.71875" height="20" rx="2" fill="#8edcc1"/><line x1="199.9716666666667" y1="251.5" x2="199.9716666666667" y2="271.5" stroke="#111810" stroke-width="2" vector-effect="non-scaling-stroke"/><text x="427" y="265.5" text-anchor="end" font-size="15" fill="#8edcc1" class="chapter-value">7.52</text></g></svg></div>
+    <figcaption>17 场赛事、51,312 条完整分段记录。箱体覆盖中间 50%，中线为中位数，细线为须端范围，离群值未单独绘制。</figcaption>
+  </figure>
+  <div class="news-steps">
+<div class="news-step"><div class="news-card news-enter">
+<p>除此之外，也就是转场区Roxzone也能够拉开几分钟的差距，这也会对比赛成绩产生不小的影响 Hyrox 運動表現教練Jason Lee 認為，許多人在 Roxzone 不自覺地走路，因為那裡看起來不像“真正的比賽”。</p>
+</div></div>
+<div class="news-step"><div class="news-card news-enter">
+<blockquote class="news-quote"><p>我的建议不是要求选手在转场区继续冲刺，而是放慢跑步，不要完全停下：跑步可以成为恢复的一部分，同时继续向下一段移动。</p></blockquote>
+</div></div>
+<div class="news-step"><div class="news-card news-enter">
+<p>另一位運動表現教練Terry Lam也强调，Roxzone 不是单独的一项技巧，而是配速和休息策略的一部分。功能性训练站之后是否立即进入下一段、什么时候交换、是否需要短暂停顿，都与肌肉能力和恢复有关。对双人队来说，交接时间和犯规风险也应该在训练中提前解决。</p>
+</div></div>
+  </div>
+</div>
+<div class="news-copy news-enter">
+<p>疲劳也是比赛中不可忽视的因素，真正拉开差距的减速往往发生在比赛后半段。</p>
+</div>
+<div class="news-run-sequence" id="figure-7">
+  <figure class="news-run-figure news-enter">
+    <img src="assets/run-splits-men.svg?v=green" alt="2026 年香港站男子 Open，2,095 条完整记录。Run 8 用时中位数 7 分 05 秒，较个人 Run 1 增加 84.9%。" width="1364" height="600" loading="lazy">
+    <figcaption>香港站 2026 年 5 月 8–10 日。蓝柱为各段用时中位数，橙线为相对个人 Run 1 的用时变化中位数。</figcaption>
+  </figure>
+  <div class="news-copy news-enter">
+    <p>2026 年香港 Open 男子组中，Run 5 比个人 Run 2 的中位数慢 10.0%，Run 7 慢 9.4%。到了 Run 8，超过 99% 的记录出现减速。</p>
+    <p class="news-run-note">男子 Run 8 的减速比例以个人 Run 2 至 Run 7 的用时中位数为基准。</p>
+  </div>
+  <div class="news-run-pair news-enter">
+    <figure class="news-run-figure">
+      <img src="assets/run-splits-women.svg?v=green" alt="2026 年香港站女子 Open，992 条完整记录。Run 8 用时中位数 7 分 41 秒，较个人 Run 1 增加 78.3%。" width="1364" height="600" loading="lazy">
+      <figcaption>香港站 2026 年 5 月 8–10 日。橙线以个人 Run 1 为基准，下文的 41.2% 采用 Run 2 至 Run 7 的个人用时中位数。</figcaption>
+    </figure>
+    <div class="news-copy"><p>女子组 Run 8 比 Run 2 至 Run 7 的中位数慢 41.2%。</p></div>
+  </div>
+  <div class="news-copy news-enter">
+    <p>HYROX 不是一次连续的 8 公里跑步，而是 8 段跑步，中间穿插 8 个功能性训练站。每一次重新开始，都发生在身体已经消耗过之后。</p>
+  </div>
+</div>
+<div class="news-copy news-enter">
+<blockquote class="news-quote"><p>Terry Lam 建議“比赛前段不要因为看到别人跑得快，就跟着对方一起加速。选手应该根据自己的能力分配体力。训练时，可以把完整动作拆开练习，再加入高强度间歇训练，提高身体在疲劳状态下继续完成动作的能力。”</p></blockquote>
+<blockquote class="news-quote"><p>另一位教練Jason Lee也表示“备赛初期应该先建立基础动作和连续跑步能力，不需要每次都完整模拟一场 HYROX。先把深蹲、跳跃、俯卧撑、跳蹲等基本动作做好，再逐步加入耐力训练和双人配合。”</p></blockquote>
+</div>
+</section>
+<section class="prepare section-pad" id="prepare"><div class="section-head"><p class="eyebrow">走进赛场 / YOUR FIRST START</p><h2>门槛低，不等于没有风险</h2><p>根据受访教练的建议，从基础能力走向整场比赛。<br>这是一条训练思路，而非统一的训练处方。</p></div><div class="training-route"><div class="training-stop"><svg viewBox="0 0 80 80"><path d="M15 30v20m8-26v32m34-32v32m8-26v20M23 40h34"/></svg><h3>基础力量</h3><p>先熟悉动作<br>建立力量基础</p></div><div class="training-stop"><svg viewBox="0 0 80 80"><circle cx="47" cy="13" r="6"/><path d="m42 25-9 17 18 9-4 16M39 29l15 9 13-8M32 44 19 60H8M34 31l-13 6"/></svg><h3>连续跑步</h3><p>建立有氧基础<br>找到自己的节奏</p></div><div class="training-stop"><svg viewBox="0 0 80 80"><path d="M13 60V45h17V30h18V15h17M16 25l9 7 13-15"/></svg><h3>分段动作</h3><p>把器械拆开练<br>逐步组合训练</p></div><div class="training-stop"><svg viewBox="0 0 80 80"><circle cx="22" cy="18" r="6"/><circle cx="59" cy="18" r="6"/><path d="m22 30 12 12 13-4 12-8M22 30v23l-8 15m8-15 10 15m27-38v23l-8 15m8-15 10 15"/></svg><h3>双人配合</h3><p>练习交接分工<br>一起控制配速</p></div><div class="training-stop"><svg viewBox="0 0 80 80"><path d="M23 69V12h39v27H23m13-26v25m13-25v25M24 25h37"/></svg><h3>比赛</h3><p>了解身体边界<br>按自己的能力完成</p></div></div><div class="prose">
+  <p>在有可比完赛数据的 17 场香港及内地 HYROX 赛事中，已收录的个人或队伍成绩记录合计完赛率为 99.2%。但高强度比赛仍然要求参赛者具备一定的力量、耐力和动作控制。</p>
+  <p>李先生认为，初次参赛者常见的风险集中在腰部、膝关节和脚踝。动作不标准、缺乏系统训练，可能增加关节和下背部的负担；高强度比赛也会给心肺带来压力。</p>
+  <p>教练Jason建议把基础动作放在训练起点：深蹲、跳跃、俯卧撑和跳蹲等基本能力，应先于快速完成完整动作。李教练则建议，先建立下肢、上肢和背部力量，再逐步增加耐力训练。</p>
+  <p>他们都不建议新手把“完成比赛”理解成必须全程拼命。</p>
+  <blockquote class="news-quote"><p>“参赛者需要知道自己的身体边界。如果身体状态不对，停止比赛并不等于失败。”</p></blockquote>
+</div></section>
+<section class="ending section-pad"><p class="eyebrow">从搭子，到后程</p><h2 class="scroll-reveal">你和谁一起上场。<br>你们能否一起移动。<br><span class="lime">最后，谁还能保持节奏。</span></h2><p>HYROX 在中国的变化，不只是参赛者变多了。<br>它也是一项由搭档进入、靠协作完成，<br>在持续跑动中被重新认识的比赛。</p><a class="back-top" href="#top">回到起点</a></section>
+</main>
+<footer class="section-pad" id="methods" aria-labelledby="methods-title">
+  <div class="methods-content">
+    <h2 id="methods-title">资料说明</h2>
+    <section aria-labelledby="methods-sources">
+      <h3 id="methods-sources">资料来源</h3>
+      <ul>
+        <li><strong>Google · Google Trends「Hyrox」全球月度热度与地区热度。</strong>按查询生成，未单独发布固定版本。两份 CSV 均于 2026 年 11 月 27 日导出，查询范围为 2021 年 11 月 27 日至 2026 年 11 月 27 日。<a href="https://trends.google.com/trends/explore?date=2021-11-27%202026-11-27&amp;q=Hyrox">查看查询</a></li>
+        <li><strong>HYRESULT · 香港与内地 19 场赛事的公开成绩页。</strong>2026 年 11 月 25 日采集。各场成绩页随赛事更新，无统一发布日期。用于标题的年度完赛人次及武汉、广州两场功能站用时补充。<a href="https://www.hyresult.com/events">赛事目录</a> · <a href="https://www.hyresult.com/location/hong-kong">香港历年成绩</a></li>
+        <li><strong>HYRanking · 2026 年内地八场赛事的分组成绩数量。</strong>2026 年 11 月 25 日采集并核对。各场分别更新，无统一发布日期。用于内地团体参赛占比图。<a href="https://hyranking.com/event/s8-hyrox-beijing">北京站来源示例</a></li>
+        <li><strong>报道团队 · 成绩工作簿 hyrox_china_final.xlsx。</strong>使用 HongKong 和 TOTAL 工作表。原始记录的发布和下载日期待补，工作簿无公开链接。网页提供不含个人明细的图表汇总。<a href="assets/chapter-data.json" download>下载图表汇总</a></li>
+        <li><strong>Hybrid Huddle · 香港与内地赛事的完赛与未完赛统计。</strong>各赛事独立发布，无统一发布日期。记录于 2026 年 11 月 25 日采集并核对。<a href="https://hybridhuddle.com/event/hong-kong-2023">香港站来源示例</a></li>
+        <li><strong>赛事规模的公开说法。</strong>HYROX 于 2026 年 6 月 20 日发布香港首站和第六站人数。万达体育于 2024 年 11 月 18 日公布北京内地首站人数。新民晚报于 2026 年 5 月 18 日刊出对 HYROX 中国区总经理袁放的采访。网页资料于 2026 年 11 月 28 日复核。<a href="https://www.prnewswire.com/apac/news-releases/hong-kong-brings-the-puma-hyrox-world-championships-to-the-apac-region-for-the-first-time-in-2027-302805682.html">HYROX 公告</a> · <a href="https://www.wanda.cn/2024/2024latest_1118/47207.html">万达体育公告</a> · <a href="https://www.jfdaily.com/wx/detail.do?id=1113595">新民晚报采访</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="methods-processing">
+      <h3 id="methods-processing">研究方法</h3>
+      <p>按比赛日期整理香港和内地赛事。同一场比赛分多个赛日时，统计整场规模用合并后的赛事范围。成绩记录以一名选手或一支队伍为一条，折算人次时单人计 1、双人计 2、四人接力计 4。双人赛包含 Doubles 与 Pro Doubles，比赛用时比较只取 Open 和 Doubles 的同性别组。</p>
+      <p>分段分析按所需字段剔除缺失、非数值或非正用时，并按来源成绩标识去重。比较香港 2026 年用时，把每条成绩的八站用时加总后取中位数，跑步和 Roxzone 也分别取中位数。功能站图在每场、每个性别内先算用时中位数，再对 19 场赛事等权汇总，其中武汉、广州使用 HYRESULT 的公开站点中位数。本文无价格或人口标准化指标。<a href="assets/stations-method.txt">功能站处理细节</a> · <a href="assets/roxzone-method.txt">Roxzone 处理细节</a> · <a href="assets/runs-method.txt">跑步处理细节</a></p>
+    </section>
+    <section aria-labelledby="methods-limits">
+      <h3 id="methods-limits">限制</h3>
+      <ul>
+        <li>搜索热度是以 0–100 表示的相对指数。低搜索量可能显示为 0，2026 年 11 月只收录到 27 日。地区排名反映当地搜索中的相对热度。<a href="https://support.google.com/trends/answer/4365533">Google Trends 指数说明</a></li>
+        <li>公开成绩折算的是完赛人次。同一选手多次完赛会重复计入，未完赛者、未收录组别和未举办场次都会影响比较。赛事更多、覆盖组别变广，也会推高年度总数。主办方披露的参赛规模与成绩库样本采用不同口径。</li>
+        <li>香港折线图只计工作簿中的单人赛和双人赛。原工作簿的五城数据在 3 月北京及 5 月上海缺接力成绩。五城样本的 55.3% 指团体成绩记录占比，按人次折算为 74.3%。八场堆叠图使用范围更广的 HYRanking 数据。</li>
+        <li>单人组与双人组选手并非同一批人，成绩差异无法单独归因于组队。路线、计时边界和完整分段筛选也可能影响后程用时。Run 8 用时上升不能全部归因于疲劳。</li>
+      </ul>
+    </section>
+    <section aria-labelledby="methods-interviews">
+      <h3 id="methods-interviews">采访</h3>
+      <p>受访者为深圳站首次参赛的健身教练李先生、首次参加 Pro Doubles 的 Andre Alexis，以及运动表现教练 Jason Lee 和 Terry Lam。现有稿件未附逐人访问日期或原文对照。采访日期、各段引语的原始语言，以及英文翻译或粤语转写的对应关系，待据采访原始记录核实。</p>
+    </section>
+    <section aria-labelledby="methods-reproduce">
+      <h3 id="methods-reproduce">核心数字与复算步骤</h3>
+      <ol>
+        <li><strong>四年增长约 110 倍。</strong>在 HYRESULT 逐场表中，用单人成绩条数加双人成绩条数的两倍，再加普通与企业接力成绩条数的四倍。按开赛年份加总。2022 年香港一场共 764 人次，2026 年香港与内地九场共 84,530 人次。84,530 ÷ 764 ≈ 110.64，增长倍数为 110.64 − 1 ≈ 109.64。标题中的「人数」沿用这一完赛人次口径。</li>
+        <li><strong>全球搜索热度接近翻倍，香港排第四。</strong>从月度 CSV 分别取 2025 年及 2026 年 1–10 月的十个值，各自求算术平均，得 29.8 和 60.8。地区 CSV 按指数降序排列，香港以 68 排第四。</li>
+        <li><strong>香港样本从 764 增至 13,567 人次。</strong>用 HongKong 工作表汇总两场赛事的组别条数。2022 年为 310 条单人加 227 条双人，折算为 310＋227×2＝764 人次。2026 年为 3,501 条单人加 5,033 条双人，折算为 3,501＋5,033×2＝13,567 人次。双人占成绩记录 227÷537＝42.3%、5,033÷8,534＝59.0%。按人次计算则为 454÷764＝59.4%、10,066÷13,567＝74.2%。</li>
+        <li><strong>八场内地赛事团体占 70.4%–78.7%。</strong>从 HYRanking 分组汇总按场加总折算人次。双人与接力人次之和除以全部人次，用未四舍五入的结果计算合计。例如成都为（3,682＋2,352）÷7,671≈78.7%。</li>
+        <li><strong>可比赛事合计完赛率 99.2%。</strong>将 Hybrid Huddle 的 17 场赛事已完赛记录 64,615 条、未完赛记录 534 条分别加总，再算 64,615÷（64,615＋534）≈99.2%。每条为一名选手或一支队伍。2023 年 5 月香港及 2025 年 4 月上海未找到同口径的未完赛数，未纳入。</li>
+        <li><strong>双人与单人用时比较。</strong>按同一赛事编号、同性别配对 Open 与 Doubles，分别求两组总用时中位数。每组以（Open 中位数 − Doubles 中位数）÷ Open 中位数计算缩短比例，再按性别汇总。原稿报告 29 组配对及男子 14.2%、女子 8.9%。复算需核对原分析的配对清单及筛选条件。香港 2026 年单场图可用 TOTAL 工作表保留完整分段，分别复算四组中位数。</li>
+        <li><strong>男子双人赛快慢差中，跑步约占 57.3%。</strong>原稿将同组总成绩排序后比较最快与最慢四分位，各分项差用慢组减快组。图中 21.61÷37.75≈57.3%，分项与合计各自取整。稿件所用四分位精确筛选和汇总规则仍须核对。后程图保留 Run 1–8 全部有效的香港 Open 记录，男子 2,095 条、女子 992 条。蓝柱为各段用时中位数，橙线为每人当段用时除以自己的 Run 1 用时再减 1，之后按性别取中位数。正文男子 Run 5 和 Run 7 改用个人 Run 2 作基准。正文 Run 8 用时及减速比例以个人 Run 2–7 用时中位数为基准。正文使用 Run 2–8 有效样本，其中女子 993 条。</li>
+      </ol>
+    </section>
+    <section aria-labelledby="methods-signoff">
+      <h3 id="methods-signoff">独立查核与签署</h3>
+      <p>查核员须从源文件重新计算核心数字，核对图表、正文及标题的分母与单位，再签署。查核员、复算日期、签署与差异处理结果均待填写。</p>
+    </section>
+    <div class="footer-bottom"><span>HYROX 中国 · 数据新闻</span><a href="#top">回到起点</a></div>
+  </div>
+</footer>
+<script src="app.js?v=chapter-finish"></script>
+<script id="opening-trend-data" type="application/json">[{"month":"2021-11","value":0,"x":47.0,"y":198.0},{"month":"2021-12","value":0,"x":56.23,"y":198.0},{"month":"2022-01","value":0,"x":65.77,"y":198.0},{"month":"2022-02","value":0,"x":75.32,"y":198.0},{"month":"2022-03","value":0,"x":83.93,"y":198.0},{"month":"2022-04","value":0,"x":93.47,"y":198.0},{"month":"2022-05","value":0,"x":102.71,"y":198.0},{"month":"2022-06","value":0,"x":112.25,"y":198.0},{"month":"2022-07","value":0,"x":121.48,"y":198.0},{"month":"2022-08","value":0,"x":131.02,"y":198.0},{"month":"2022-09","value":0,"x":140.56,"y":198.0},{"month":"2022-10","value":0,"x":149.8,"y":198.0},{"month":"2022-11","value":0,"x":159.34,"y":198.0},{"month":"2022-12","value":0,"x":168.57,"y":198.0},{"month":"2023-01","value":0,"x":178.11,"y":198.0},{"month":"2023-02","value":0,"x":187.65,"y":198.0},{"month":"2023-03","value":0,"x":196.27,"y":198.0},{"month":"2023-04","value":0,"x":205.81,"y":198.0},{"month":"2023-05","value":0,"x":215.05,"y":198.0},{"month":"2023-06","value":0,"x":224.59,"y":198.0},{"month":"2023-07","value":0,"x":233.82,"y":198.0},{"month":"2023-08","value":0,"x":243.36,"y":198.0},{"month":"2023-09","value":0,"x":252.9,"y":198.0},{"month":"2023-10","value":0,"x":262.14,"y":198.0},{"month":"2023-11","value":0,"x":271.68,"y":198.0},{"month":"2023-12","value":0,"x":280.91,"y":198.0},{"month":"2024-01","value":0,"x":290.45,"y":198.0},{"month":"2024-02","value":0,"x":299.99,"y":198.0},{"month":"2024-03","value":0,"x":308.92,"y":198.0},{"month":"2024-04","value":0,"x":318.46,"y":198.0},{"month":"2024-05","value":0,"x":327.69,"y":198.0},{"month":"2024-06","value":0,"x":337.23,"y":198.0},{"month":"2024-07","value":0,"x":346.47,"y":198.0},{"month":"2024-08","value":6,"x":356.01,"y":187.26},{"month":"2024-09","value":10,"x":365.55,"y":180.1},{"month":"2024-10","value":16,"x":374.78,"y":169.36},{"month":"2024-11","value":20,"x":384.32,"y":162.2},{"month":"2024-12","value":18,"x":393.56,"y":165.78},{"month":"2025-01","value":21,"x":403.1,"y":160.41},{"month":"2025-02","value":27,"x":412.64,"y":149.67},{"month":"2025-03","value":31,"x":421.26,"y":142.51},{"month":"2025-04","value":31,"x":430.8,"y":142.51},{"month":"2025-05","value":34,"x":440.03,"y":137.14},{"month":"2025-06","value":30,"x":449.57,"y":144.3},{"month":"2025-07","value":26,"x":458.81,"y":151.46},{"month":"2025-08","value":25,"x":468.35,"y":153.25},{"month":"2025-09","value":34,"x":477.89,"y":137.14},{"month":"2025-10","value":39,"x":487.12,"y":128.19},{"month":"2025-11","value":46,"x":496.66,"y":115.66},{"month":"2025-12","value":54,"x":505.89,"y":101.34},{"month":"2026-01","value":50,"x":515.44,"y":108.5},{"month":"2026-02","value":50,"x":524.98,"y":108.5},{"month":"2026-03","value":58,"x":533.59,"y":94.18},{"month":"2026-04","value":65,"x":543.14,"y":81.65},{"month":"2026-05","value":67,"x":552.37,"y":78.07},{"month":"2026-06","value":51,"x":561.91,"y":106.71},{"month":"2026-07","value":48,"x":571.14,"y":112.08},{"month":"2026-08","value":52,"x":580.68,"y":104.92},{"month":"2026-09","value":100,"x":590.23,"y":19.0},{"month":"2026-10","value":67,"x":599.46,"y":78.07},{"month":"2026-11","value":76,"x":609.0,"y":61.96}]</script>
+<script type="module" src="chapters.mjs?v=inline-charts"></script>
+</body></html>
