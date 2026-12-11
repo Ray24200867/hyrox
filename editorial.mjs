@@ -58,7 +58,7 @@ if (seasonChart) {
 if (story && 'IntersectionObserver' in window) {
   const scenes = Array.from(story.querySelectorAll('.editorial-scene'), scene => ({
     scene,
-    chart: scene.querySelector('.season-visual, .editorial-chart'),
+    chart: scene.querySelector('.editorial-chart-pair, .editorial-chart'),
     steps: Array.from(scene.querySelectorAll('.editorial-step')),
     marks: Array.from(scene.querySelectorAll('[data-mark]')),
   }));
