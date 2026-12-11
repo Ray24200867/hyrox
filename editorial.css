@@ -278,7 +278,10 @@
   color: var(--ed-muted);
   font-size: .73rem;
 }
-.editorial-story .season-events-section .season-events-copy { margin-top: clamp(3rem, 9svh, 6rem); }
+.editorial-story .season-events-section .season-events-copy {
+  margin: clamp(1.5rem, 4svh, 3rem) auto;
+  text-align: center;
+}
 .editorial-story.editorial-live .season-events-copy.editorial-seen { transition-delay: .52s; }
 @media (max-width: 950px) {
   .editorial-story .season-events-hint { display: block; }
