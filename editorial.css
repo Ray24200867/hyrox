@@ -416,7 +416,6 @@
   line-height: 1.88;
   overflow-wrap: anywhere;
 }
-.editorial-story.editorial-live .season-overview > :not(h3),
 .editorial-story.editorial-live .editorial-card,
 .editorial-story.editorial-live .editorial-reveal {
   transition: opacity .52s ease, transform .52s ease;
@@ -426,13 +425,19 @@
   opacity: 0;
   transform: translateY(1rem);
 }
+.editorial-story.editorial-live #season-records { --season-rise-duration: .72s; }
+.editorial-story.editorial-live #season-records .season-overview > :not(h3) {
+  transition: opacity var(--season-rise-duration) ease-out, transform var(--season-rise-duration) cubic-bezier(.2,.7,.3,1);
+}
 .editorial-story.editorial-live #season-records:not(:has([data-focus="growth"].editorial-seen)) .season-overview > :not(h3) {
   visibility: hidden;
   opacity: 0;
-  transform: translateY(1rem);
+  transform: translateY(3rem);
 }
-.editorial-story.editorial-live #season-records:has([data-focus="growth"].editorial-seen) .season-overview > :not(h3),
 .editorial-story.editorial-live .editorial-step.editorial-seen .editorial-card { transition-delay: .16s; }
+.editorial-story.editorial-live #season-records [data-focus="growth"].editorial-seen .editorial-card {
+  transition-delay: var(--season-rise-duration);
+}
 .editorial-story.editorial-live .editorial-mark {
   transition: opacity .38s ease, filter .38s ease;
 }
