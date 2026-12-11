@@ -355,6 +355,17 @@
   border-radius: 50%;
   background: conic-gradient(var(--pie-sectors));
 }
+.editorial-story .category-global .category-pie {
+  mask-image: radial-gradient(circle closest-side, transparent 19%, #000 19.6%);
+  background:
+    radial-gradient(circle closest-side,
+      #212b26 19%, #a8b4aa 20.5%, #4a5750 22.5%, #9caba0 24%,
+      rgb(0 0 0 / 35%) 25.5%, transparent 28%,
+      transparent 84.5%, rgb(0 0 0 / 24%) 86.5%, rgb(255 255 255 / 18%) 87.5%, transparent 89%,
+      transparent 94%, rgb(0 0 0 / 34%) 96%, rgb(255 255 255 / 22%) 98%, rgb(0 0 0 / 52%) 100%
+    ),
+    conic-gradient(var(--pie-sectors));
+}
 .editorial-story .category-legend {
   display: grid;
   gap: .55rem;
