@@ -1,5 +1,9 @@
+import { mountCategoryTrack } from './category-track.mjs?v=1';
+
 const story = document.querySelector('.editorial-story');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const categoryTrack = story?.querySelector('.category-global');
+if (categoryTrack) mountCategoryTrack(categoryTrack);
 
 const seasonChart = document.querySelector('#season-records');
 const seasonStory = document.querySelector('.season-story');
