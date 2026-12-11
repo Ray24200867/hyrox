@@ -130,17 +130,6 @@
   fill: var(--mark-color);
   font-weight: 650;
 }
-.editorial-story .season-inset {
-  fill: var(--ed-muted);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  pointer-events: none;
-}
-.editorial-story .season-inset-bg { fill: #111714; stroke: var(--ed-line); }
-.editorial-story .season-inset-heading { fill: var(--ed-text); }
-.editorial-story .season-inset-line { fill: none; stroke: var(--ed-accent); stroke-width: 1.5; }
-.editorial-story .season-inset-point,
-.editorial-story .season-inset-value { fill: var(--ed-accent); font-weight: 700; }
 .editorial-story .season-stroke {
   fill: none;
   stroke: var(--ed-accent);
@@ -312,7 +301,7 @@
   }
   .editorial-story.editorial-live .season-events-section .season-events-copy {
     position: sticky;
-    top: calc(var(--season-pin-top) + var(--plot-height) + 7.75rem);
+    top: calc(var(--season-pin-top) + var(--plot-height) + 10.5rem);
     z-index: 3;
   }
 }
