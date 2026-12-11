@@ -1347,8 +1347,12 @@
   container-type: inline-size;
 }
 
+.hero-unified .hero-title > .eyebrow {
+  margin-bottom: 12px;
+}
+
 .hero-unified h1:has(.hero-title-line) {
-  font-size: clamp(14px, 5.25cqi, 62px);
+  font-size: clamp(16px, 6.4cqi, 74px);
 }
 
 .hero-title-line {

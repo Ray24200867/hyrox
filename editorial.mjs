@@ -1,0 +1,127 @@
+const story = document.querySelector('.editorial-story');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+const seasonChart = document.querySelector('#season-records');
+if (seasonChart) {
+  const points = Array.from(seasonChart.querySelectorAll('.season-point'));
+  const seasonName = seasonChart.querySelector('#season-readout-name');
+  const seasonValue = seasonChart.querySelector('#season-readout-value');
+
+  function selectSeason(point) {
+    for (const candidate of points) {
+      candidate.setAttribute('aria-pressed', String(candidate === point));
+    }
+    seasonName.textContent = point.dataset.seasonName;
+    seasonValue.textContent = point.dataset.seasonValue;
+  }
+
+  for (const [index, point] of points.entries()) {
+    point.addEventListener('pointerenter', () => selectSeason(point));
+    point.addEventListener('focus', () => selectSeason(point));
+    point.addEventListener('click', () => selectSeason(point));
+    point.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectSeason(point);
+      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        const direction = event.key === 'ArrowLeft' ? -1 : 1;
+        event.preventDefault();
+        points[Math.max(0, Math.min(points.length - 1, index + direction))].focus();
+      }
+    });
+  }
+
+  const eventScroll = seasonChart.querySelector('.season-events-scroll');
+  const controls = seasonChart.querySelector('.season-events-controls');
+  const [earlier, later] = controls.querySelectorAll('[data-season-page]');
+
+  function updateArrows() {
+    earlier.disabled = eventScroll.scrollLeft <= 1;
+    later.disabled = eventScroll.scrollLeft + eventScroll.clientWidth >= eventScroll.scrollWidth - 1;
+  }
+
+  for (const arrow of [earlier, later]) {
+    arrow.addEventListener('click', () => {
+      const direction = Number(arrow.dataset.seasonPage);
+      eventScroll.scrollBy({
+        left: direction * eventScroll.clientWidth * .85,
+        behavior: reducedMotion.matches ? 'instant' : 'smooth',
+      });
+    });
+  }
+  eventScroll.addEventListener('scroll', updateArrows, { passive: true });
+  window.addEventListener('resize', updateArrows, { passive: true });
+  controls.classList.add('is-enabled');
+  updateArrows();
+}
+
+if (story && 'IntersectionObserver' in window) {
+  const scenes = Array.from(story.querySelectorAll('.editorial-scene'), scene => ({
+    scene,
+    chart: scene.querySelector('.season-visual, .editorial-chart'),
+    steps: Array.from(scene.querySelectorAll('.editorial-step')),
+    marks: Array.from(scene.querySelectorAll('[data-mark]')),
+  }));
+  let pending = false;
+
+  function update() {
+    pending = false;
+    if (reducedMotion.matches) return;
+    const viewport = window.innerHeight;
+    const narrow = window.innerWidth <= 780 && viewport > 640;
+
+    for (const { scene, chart, steps, marks } of scenes) {
+      const bounds = scene.getBoundingClientRect();
+      if (bounds.top > viewport || bounds.bottom < 0) continue;
+      const chartBounds = chart.getBoundingClientRect();
+      const readingLine = narrow
+        ? Math.min(viewport - 18, Math.max(viewport * .73, chartBounds.bottom + 24))
+        : viewport * .76;
+      let active = null;
+
+      for (const step of steps) {
+        if (step.getBoundingClientRect().top > readingLine) break;
+        step.classList.add('editorial-seen');
+        active = step;
+      }
+
+      const focus = active?.dataset.focus;
+      if (scene.dataset.active === focus) continue;
+      if (focus) scene.dataset.active = focus;
+      else delete scene.dataset.active;
+      for (const mark of marks) {
+        mark.classList.toggle('editorial-in-focus', mark.dataset.mark.split(' ').includes(focus));
+      }
+    }
+  }
+
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('editorial-seen');
+        reveal.unobserve(entry.target);
+      }
+    }
+  }, { rootMargin: '0px 0px -8% 0px' });
+
+  for (const element of story.querySelectorAll('.editorial-reveal, .editorial-chart')) {
+    reveal.observe(element);
+  }
+
+  function schedule() {
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(update);
+    }
+  }
+
+  function syncMotion() {
+    story.classList.toggle('editorial-live', !reducedMotion.matches);
+    schedule();
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  reducedMotion.addEventListener('change', syncMotion);
+  syncMotion();
+}

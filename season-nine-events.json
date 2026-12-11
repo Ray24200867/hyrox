@@ -1,0 +1,628 @@
+{
+  "season": 9,
+  "snapshotDate": "2026-12-11",
+  "source": {
+    "name": "HYRESULT",
+    "url": "https://www.hyresult.com/events"
+  },
+  "totals": {
+    "events": 61,
+    "completedEvents": 56,
+    "liveEvents": 5,
+    "completedCount": 450659,
+    "liveCount": 23162,
+    "allCount": 473821
+  },
+  "events": [
+    {
+      "id": "jakarta",
+      "nameZh": "雅加达",
+      "nameEn": "Jakarta 2026",
+      "eventStartDate": "2026-06-27",
+      "eventEndDate": "2026-06-28",
+      "count": 6466,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-jakarta"
+    },
+    {
+      "id": "sydney",
+      "nameZh": "悉尼",
+      "nameEn": "Sydney 2026",
+      "eventStartDate": "2026-07-01",
+      "eventEndDate": "2026-07-05",
+      "count": 15449,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-sydney"
+    },
+    {
+      "id": "hangzhou",
+      "nameZh": "杭州",
+      "nameEn": "Hangzhou 2026",
+      "eventStartDate": "2026-07-04",
+      "eventEndDate": "2026-07-05",
+      "count": 3434,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-hangzhou"
+    },
+    {
+      "id": "new-delhi",
+      "nameZh": "新德里",
+      "nameEn": "New Delhi 2026",
+      "eventStartDate": "2026-07-24",
+      "eventEndDate": "2026-07-26",
+      "count": 5925,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-new-delhi"
+    },
+    {
+      "id": "chengdu",
+      "nameZh": "成都",
+      "nameEn": "Chengdu 2026",
+      "eventStartDate": "2026-08-01",
+      "eventEndDate": "2026-08-02",
+      "count": 4056,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-chengdu"
+    },
+    {
+      "id": "istanbul",
+      "nameZh": "伊斯坦布尔",
+      "nameEn": "Istanbul 2026",
+      "eventStartDate": "2026-08-01",
+      "eventEndDate": "2026-08-02",
+      "count": 2922,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-istanbul"
+    },
+    {
+      "id": "chiba",
+      "nameZh": "千叶",
+      "nameEn": "Chiba 2026",
+      "eventStartDate": "2026-08-06",
+      "eventEndDate": "2026-08-09",
+      "count": 6833,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-chiba"
+    },
+    {
+      "id": "bangkok",
+      "nameZh": "曼谷",
+      "nameEn": "Bangkok 2026",
+      "eventStartDate": "2026-08-13",
+      "eventEndDate": "2026-08-16",
+      "count": 11631,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-bangkok"
+    },
+    {
+      "id": "cape-town",
+      "nameZh": "开普敦",
+      "nameEn": "Cape Town 2026",
+      "eventStartDate": "2026-08-14",
+      "eventEndDate": "2026-08-16",
+      "count": 4735,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-cape-town"
+    },
+    {
+      "id": "shenzhen",
+      "nameZh": "深圳",
+      "nameEn": "Shenzhen 2026",
+      "eventStartDate": "2026-08-15",
+      "eventEndDate": "2026-08-16",
+      "count": 6194,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-shenzhen"
+    },
+    {
+      "id": "perth",
+      "nameZh": "珀斯",
+      "nameEn": "Perth 2026",
+      "eventStartDate": "2026-08-21",
+      "eventEndDate": "2026-08-23",
+      "count": 5961,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-perth"
+    },
+    {
+      "id": "washington-d-c",
+      "nameZh": "华盛顿特区",
+      "nameEn": "Washington D.C. 2026",
+      "eventStartDate": "2026-09-03",
+      "eventEndDate": "2026-09-07",
+      "count": 14734,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-washington-d-c"
+    },
+    {
+      "id": "acapulco",
+      "nameZh": "阿卡普尔科",
+      "nameEn": "Acapulco 2026",
+      "eventStartDate": "2026-09-04",
+      "eventEndDate": "2026-09-06",
+      "count": 6119,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-acapulco"
+    },
+    {
+      "id": "santa-cruz-de-tenerife",
+      "nameZh": "特内里费",
+      "nameEn": "Santa Cruz de Tenerife 2026",
+      "eventStartDate": "2026-09-04",
+      "eventEndDate": "2026-09-06",
+      "count": 4041,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-santa-cruz-de-tenerife"
+    },
+    {
+      "id": "athens",
+      "nameZh": "雅典",
+      "nameEn": "Athens 2026",
+      "eventStartDate": "2026-09-05",
+      "eventEndDate": "2026-09-06",
+      "count": 2232,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-athens"
+    },
+    {
+      "id": "beijing",
+      "nameZh": "北京",
+      "nameEn": "Beijing 2026",
+      "eventStartDate": "2026-09-10",
+      "eventEndDate": "2026-09-13",
+      "count": 6189,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-beijing"
+    },
+    {
+      "id": "maastricht",
+      "nameZh": "马斯特里赫特",
+      "nameEn": "Maastricht 2026",
+      "eventStartDate": "2026-09-17",
+      "eventEndDate": "2026-09-20",
+      "count": 8621,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-maastricht"
+    },
+    {
+      "id": "mumbai",
+      "nameZh": "孟买",
+      "nameEn": "Mumbai 2026",
+      "eventStartDate": "2026-09-17",
+      "eventEndDate": "2026-09-20",
+      "count": 7979,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-mumbai"
+    },
+    {
+      "id": "salt-lake-city",
+      "nameZh": "盐湖城",
+      "nameEn": "Salt Lake City 2026",
+      "eventStartDate": "2026-09-18",
+      "eventEndDate": "2026-09-20",
+      "count": 7662,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-salt-lake-city"
+    },
+    {
+      "id": "izmir",
+      "nameZh": "伊兹密尔",
+      "nameEn": "Izmir 2026",
+      "eventStartDate": "2026-09-19",
+      "eventEndDate": "2026-09-19",
+      "count": 855,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-izmir"
+    },
+    {
+      "id": "rome",
+      "nameZh": "罗马",
+      "nameEn": "Rome 2026",
+      "eventStartDate": "2026-09-23",
+      "eventEndDate": "2026-09-27",
+      "count": 11214,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-rome"
+    },
+    {
+      "id": "oslo",
+      "nameZh": "奥斯陆",
+      "nameEn": "Oslo 2026",
+      "eventStartDate": "2026-09-25",
+      "eventEndDate": "2026-09-27",
+      "count": 5949,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-oslo"
+    },
+    {
+      "id": "bordeaux",
+      "nameZh": "波尔多",
+      "nameEn": "Bordeaux 2026",
+      "eventStartDate": "2026-09-30",
+      "eventEndDate": "2026-10-04",
+      "count": 10991,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-bordeaux"
+    },
+    {
+      "id": "karlsruhe",
+      "nameZh": "卡尔斯鲁厄",
+      "nameEn": "Karlsruhe 2026",
+      "eventStartDate": "2026-10-01",
+      "eventEndDate": "2026-10-04",
+      "count": 7095,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-karlsruhe"
+    },
+    {
+      "id": "toronto",
+      "nameZh": "多伦多",
+      "nameEn": "Toronto 2026",
+      "eventStartDate": "2026-10-01",
+      "eventEndDate": "2026-10-04",
+      "count": 8828,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-toronto"
+    },
+    {
+      "id": "boston",
+      "nameZh": "波士顿",
+      "nameEn": "Boston 2026",
+      "eventStartDate": "2026-10-08",
+      "eventEndDate": "2026-10-11",
+      "count": 9385,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-boston"
+    },
+    {
+      "id": "geneva",
+      "nameZh": "日内瓦",
+      "nameEn": "Geneva 2026",
+      "eventStartDate": "2026-10-09",
+      "eventEndDate": "2026-10-11",
+      "count": 8224,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-geneva"
+    },
+    {
+      "id": "gdansk",
+      "nameZh": "格但斯克",
+      "nameEn": "Gdansk 2026",
+      "eventStartDate": "2026-10-10",
+      "eventEndDate": "2026-10-11",
+      "count": 4938,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-gdansk"
+    },
+    {
+      "id": "valencia",
+      "nameZh": "瓦伦西亚",
+      "nameEn": "Valencia 2026",
+      "eventStartDate": "2026-10-15",
+      "eventEndDate": "2026-10-18",
+      "count": 7155,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-valencia"
+    },
+    {
+      "id": "budapest",
+      "nameZh": "布达佩斯",
+      "nameEn": "Budapest 2026",
+      "eventStartDate": "2026-10-17",
+      "eventEndDate": "2026-10-17",
+      "count": 2587,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-budapest"
+    },
+    {
+      "id": "sao-paulo",
+      "nameZh": "圣保罗",
+      "nameEn": "Sao Paulo 2026",
+      "eventStartDate": "2026-10-17",
+      "eventEndDate": "2026-10-18",
+      "count": 3923,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-sao-paulo"
+    },
+    {
+      "id": "tampa",
+      "nameZh": "坦帕",
+      "nameEn": "Tampa 2026",
+      "eventStartDate": "2026-10-22",
+      "eventEndDate": "2026-10-25",
+      "count": 10316,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-tampa"
+    },
+    {
+      "id": "abu-dhabi",
+      "nameZh": "阿布扎比",
+      "nameEn": "Abu Dhabi 2026",
+      "eventStartDate": "2026-10-23",
+      "eventEndDate": "2026-10-25",
+      "count": 3299,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-abu-dhabi"
+    },
+    {
+      "id": "birmingham",
+      "nameZh": "伯明翰",
+      "nameEn": "Birmingham 2026",
+      "eventStartDate": "2026-10-27",
+      "eventEndDate": "2026-11-01",
+      "count": 18335,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-birmingham"
+    },
+    {
+      "id": "hamburg",
+      "nameZh": "汉堡",
+      "nameEn": "Hamburg 2026",
+      "eventStartDate": "2026-10-28",
+      "eventEndDate": "2026-11-01",
+      "count": 12512,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-hamburg"
+    },
+    {
+      "id": "mexico-city",
+      "nameZh": "墨西哥城",
+      "nameEn": "Mexico City 2026",
+      "eventStartDate": "2026-10-29",
+      "eventEndDate": "2026-11-01",
+      "count": 12590,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-mexico-city"
+    },
+    {
+      "id": "nice",
+      "nameZh": "尼斯",
+      "nameEn": "Nice 2026",
+      "eventStartDate": "2026-10-29",
+      "eventEndDate": "2026-11-01",
+      "count": 8359,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-nice"
+    },
+    {
+      "id": "barcelona",
+      "nameZh": "巴塞罗那",
+      "nameEn": "Barcelona 2026",
+      "eventStartDate": "2026-11-11",
+      "eventEndDate": "2026-11-15",
+      "count": 12898,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-barcelona"
+    },
+    {
+      "id": "dublin",
+      "nameZh": "都柏林",
+      "nameEn": "Dublin 2026",
+      "eventStartDate": "2026-11-11",
+      "eventEndDate": "2026-11-15",
+      "count": 9246,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-dublin"
+    },
+    {
+      "id": "duesseldorf",
+      "nameZh": "杜塞尔多夫",
+      "nameEn": "Duesseldorf 2026",
+      "eventStartDate": "2026-11-11",
+      "eventEndDate": "2026-11-15",
+      "count": 8502,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-duesseldorf"
+    },
+    {
+      "id": "denver",
+      "nameZh": "丹佛",
+      "nameEn": "Denver 2026",
+      "eventStartDate": "2026-11-12",
+      "eventEndDate": "2026-11-15",
+      "count": 8496,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-denver"
+    },
+    {
+      "id": "seoul",
+      "nameZh": "首尔",
+      "nameEn": "Seoul 2026",
+      "eventStartDate": "2026-11-13",
+      "eventEndDate": "2026-11-15",
+      "count": 10097,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-seoul"
+    },
+    {
+      "id": "cairo",
+      "nameZh": "开罗",
+      "nameEn": "Cairo 2026",
+      "eventStartDate": "2026-11-14",
+      "eventEndDate": "2026-11-15",
+      "count": 1969,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-cairo"
+    },
+    {
+      "id": "dallas",
+      "nameZh": "达拉斯",
+      "nameEn": "Dallas 2026",
+      "eventStartDate": "2026-11-18",
+      "eventEndDate": "2026-11-22",
+      "count": 16512,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-dallas"
+    },
+    {
+      "id": "guangzhou",
+      "nameZh": "广州",
+      "nameEn": "Guangzhou 2026",
+      "eventStartDate": "2026-11-20",
+      "eventEndDate": "2026-11-22",
+      "count": 4617,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-guangzhou"
+    },
+    {
+      "id": "poznan",
+      "nameZh": "波兹南",
+      "nameEn": "Poznan 2026",
+      "eventStartDate": "2026-11-20",
+      "eventEndDate": "2026-11-22",
+      "count": 6200,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-poznan"
+    },
+    {
+      "id": "rio-de-janeiro",
+      "nameZh": "里约热内卢",
+      "nameEn": "Rio de Janeiro 2026",
+      "eventStartDate": "2026-11-21",
+      "eventEndDate": "2026-11-22",
+      "count": 5915,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-rio-de-janeiro"
+    },
+    {
+      "id": "gujarat",
+      "nameZh": "古吉拉特",
+      "nameEn": "Gujarat 2026",
+      "eventStartDate": "2026-11-26",
+      "eventEndDate": "2026-11-28",
+      "count": 2979,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-gujarat"
+    },
+    {
+      "id": "johannesburg",
+      "nameZh": "约翰内斯堡",
+      "nameEn": "Johannesburg 2026",
+      "eventStartDate": "2026-11-26",
+      "eventEndDate": "2026-11-29",
+      "count": 7381,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-johannesburg"
+    },
+    {
+      "id": "singapore",
+      "nameZh": "新加坡",
+      "nameEn": "Singapore 2026",
+      "eventStartDate": "2026-11-26",
+      "eventEndDate": "2026-11-29",
+      "count": 9567,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-singapore"
+    },
+    {
+      "id": "utrecht",
+      "nameZh": "乌得勒支",
+      "nameEn": "Utrecht 2026",
+      "eventStartDate": "2026-11-26",
+      "eventEndDate": "2026-11-30",
+      "count": 10979,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-utrecht"
+    },
+    {
+      "id": "dubai",
+      "nameZh": "迪拜",
+      "nameEn": "Dubai 2026",
+      "eventStartDate": "2026-11-27",
+      "eventEndDate": "2026-11-28",
+      "count": 3280,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-dubai"
+    },
+    {
+      "id": "london",
+      "nameZh": "伦敦 ExCeL",
+      "nameEn": "London 2026",
+      "eventStartDate": "2026-12-02",
+      "eventEndDate": "2026-12-06",
+      "count": 25242,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-london"
+    },
+    {
+      "id": "anaheim",
+      "nameZh": "阿纳海姆",
+      "nameEn": "Anaheim 2026",
+      "eventStartDate": "2026-12-03",
+      "eventEndDate": "2026-12-06",
+      "count": 12624,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-anaheim"
+    },
+    {
+      "id": "milan",
+      "nameZh": "米兰",
+      "nameEn": "Milan 2026",
+      "eventStartDate": "2026-12-04",
+      "eventEndDate": "2026-12-06",
+      "count": 13697,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-milan"
+    },
+    {
+      "id": "sanya",
+      "nameZh": "三亚",
+      "nameEn": "Sanya 2026",
+      "eventStartDate": "2026-12-05",
+      "eventEndDate": "2026-12-06",
+      "count": 2720,
+      "status": "completed",
+      "url": "https://www.hyresult.com/event/s9-2026-sanya"
+    },
+    {
+      "id": "melbourne",
+      "nameZh": "墨尔本",
+      "nameEn": "Melbourne 2026",
+      "eventStartDate": "2026-12-09",
+      "eventEndDate": "2026-12-13",
+      "count": 9701,
+      "status": "live_partial",
+      "url": "https://www.hyresult.com/event/s9-2026-melbourne"
+    },
+    {
+      "id": "nashville",
+      "nameZh": "纳什维尔",
+      "nameEn": "Nashville 2026",
+      "eventStartDate": "2026-12-09",
+      "eventEndDate": "2026-12-13",
+      "count": 5558,
+      "status": "live_partial",
+      "url": "https://www.hyresult.com/event/s9-2026-nashville"
+    },
+    {
+      "id": "frankfurt",
+      "nameZh": "法兰克福",
+      "nameEn": "Frankfurt 2026",
+      "eventStartDate": "2026-12-10",
+      "eventEndDate": "2026-12-13",
+      "count": 2777,
+      "status": "live_partial",
+      "url": "https://www.hyresult.com/event/s9-2026-frankfurt"
+    },
+    {
+      "id": "kuala-lumpur",
+      "nameZh": "吉隆坡",
+      "nameEn": "Kuala Lumpur 2026",
+      "eventStartDate": "2026-12-10",
+      "eventEndDate": "2026-12-13",
+      "count": 3456,
+      "status": "live_partial",
+      "url": "https://www.hyresult.com/event/s9-2026-kuala-lumpur"
+    },
+    {
+      "id": "stockholm",
+      "nameZh": "斯德哥尔摩",
+      "nameEn": "Stockholm 2026",
+      "eventStartDate": "2026-12-10",
+      "eventEndDate": "2026-12-13",
+      "count": 1670,
+      "status": "live_partial",
+      "url": "https://www.hyresult.com/event/s9-2026-stockholm"
+    }
+  ]
+}
