@@ -299,8 +299,12 @@
 @media (min-width: 781px) and (min-height: 660px) {
   .editorial-story.editorial-live .season-events-section {
     --season-pin-top: clamp(4.25rem, 11svh, 6rem);
-    padding-bottom: clamp(13rem, 40svh, 25rem);
     isolation: isolate;
+  }
+  .editorial-story.editorial-live .season-events-section::after {
+    content: "";
+    display: block;
+    height: clamp(13rem, 40svh, 25rem);
   }
   .editorial-story.editorial-live .season-events-section .season-events-chart {
     position: sticky;
