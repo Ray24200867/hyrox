@@ -87,7 +87,9 @@
   transition: opacity .2s ease;
 }
 .editorial-story.editorial-live #finish-time-by-age:not([data-active="age"]) .age-times,
-.editorial-story.editorial-live #finish-time-by-age[data-active="age"] .age-counts {
+.editorial-story.editorial-live #finish-time-by-age[data-active="age"] .age-counts,
+.editorial-story.editorial-live #doubles-record-share:not([data-active="local"]) .category-local,
+.editorial-story.editorial-live #doubles-record-share[data-active="local"] .category-global {
   visibility: hidden;
   opacity: 0;
 }
@@ -128,6 +130,17 @@
   fill: var(--mark-color);
   font-weight: 650;
 }
+.editorial-story .season-inset {
+  fill: var(--ed-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.editorial-story .season-inset-bg { fill: #111714; stroke: var(--ed-line); }
+.editorial-story .season-inset-heading { fill: var(--ed-text); }
+.editorial-story .season-inset-line { fill: none; stroke: var(--ed-accent); stroke-width: 1.5; }
+.editorial-story .season-inset-point,
+.editorial-story .season-inset-value { fill: var(--ed-accent); font-weight: 700; }
 .editorial-story .season-stroke {
   fill: none;
   stroke: var(--ed-accent);
@@ -164,6 +177,7 @@
 }
 .editorial-story .season-readout strong { color: var(--ed-accent); }
 .editorial-story .season-events-section {
+  --plot-height: clamp(12rem, 32svh, 20rem);
   width: calc(100% - clamp(1.25rem, 3.2vw, 3.5rem));
   margin: clamp(3rem, 8vw, 7rem) auto;
 }
@@ -173,7 +187,6 @@
   padding: 0;
   background: transparent;
   box-shadow: none;
-  --plot-height: clamp(12rem, 32svh, 20rem);
   font-variant-numeric: tabular-nums;
 }
 .editorial-story .season-events-plot {
@@ -283,12 +296,61 @@
   text-align: center;
 }
 .editorial-story.editorial-live .season-events-copy.editorial-seen { transition-delay: .52s; }
+@media (min-width: 781px) and (min-height: 660px) {
+  .editorial-story.editorial-live .season-events-section {
+    --season-pin-top: clamp(4.25rem, 11svh, 6rem);
+    padding-bottom: clamp(13rem, 40svh, 25rem);
+    isolation: isolate;
+  }
+  .editorial-story.editorial-live .season-events-section .season-events-chart {
+    position: sticky;
+    top: var(--season-pin-top);
+  }
+  .editorial-story.editorial-live .season-events-section .season-events-copy {
+    position: sticky;
+    top: calc(var(--season-pin-top) + var(--plot-height) + 7.75rem);
+    z-index: 3;
+  }
+}
 @media (max-width: 950px) {
   .editorial-story .season-events-hint { display: block; }
 }
 .editorial-story .age-chart-scroll {
   overflow-x: auto;
   scrollbar-color: var(--ed-muted) transparent;
+}
+.editorial-story .category-distribution {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(.8rem, 2vw, 1.4rem);
+}
+.editorial-story .category-pie {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--pie-sectors));
+}
+.editorial-story .category-legend {
+  display: grid;
+  gap: .55rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: .87rem;
+  line-height: 1.35;
+}
+.editorial-story .category-legend li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  column-gap: .4rem;
+  border-inline-start: .3rem solid var(--pie-color);
+  padding-inline-start: .45rem;
+}
+.editorial-story .category-legend small { color: var(--ed-muted); }
+@media (max-width: 480px) {
+  .editorial-story .category-distribution { grid-template-columns: 1fr; }
+  .editorial-story .category-pie { width: min(68%, 12.5rem); margin-inline: auto; }
 }
 .editorial-story .age-count-svg {
   display: block;
@@ -470,13 +532,13 @@
 @media (max-height: 640px) {
   .editorial-story.editorial-live :is(.editorial-chart, .editorial-chart-pair) { position: relative; top: auto; }
   .editorial-story.editorial-live .editorial-scene .editorial-intro { min-height: 3rem; }
-  .editorial-story.editorial-live :is(#season-records, #finish-time-by-age) {
+  .editorial-story.editorial-live :is(#season-records, #finish-time-by-age, #doubles-record-share) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
   }
-  .editorial-story.editorial-live :is(#season-records, #finish-time-by-age) :is(.editorial-chart-pair, .editorial-steps) { display: contents; }
-  .editorial-story.editorial-live :is(#season-records, #finish-time-by-age) .editorial-intro { display: none; }
-  .editorial-story.editorial-live :is(#season-records, #finish-time-by-age) .editorial-chart-pair > .editorial-chart {
+  .editorial-story.editorial-live :is(#season-records, #finish-time-by-age, #doubles-record-share) :is(.editorial-chart-pair, .editorial-steps) { display: contents; }
+  .editorial-story.editorial-live :is(#season-records, #finish-time-by-age, #doubles-record-share) .editorial-intro { display: none; }
+  .editorial-story.editorial-live :is(#season-records, #finish-time-by-age, #doubles-record-share) .editorial-chart-pair > .editorial-chart {
     grid-area: auto;
     visibility: visible;
     opacity: 1;
@@ -484,7 +546,10 @@
   .editorial-story.editorial-live :is(#season-records [data-focus="growth"], #finish-time-by-age [data-focus="counts"]) { order: 1; }
   .editorial-story.editorial-live #finish-time-by-age .age-times { order: 2; }
   .editorial-story.editorial-live #finish-time-by-age [data-focus="age"] { order: 3; }
-  .editorial-story.editorial-live :is(#season-records, #finish-time-by-age) .editorial-step { min-height: 0; }
+  .editorial-story.editorial-live #doubles-record-share [data-focus="global"] { order: 1; }
+  .editorial-story.editorial-live #doubles-record-share .category-local { order: 2; }
+  .editorial-story.editorial-live #doubles-record-share [data-focus="local"] { order: 3; }
+  .editorial-story.editorial-live :is(#season-records, #finish-time-by-age, #doubles-record-share) .editorial-step { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .editorial-story *, .editorial-story *::before, .editorial-story *::after { animation: none !important; transition: none !important; }
