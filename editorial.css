@@ -329,6 +329,32 @@
   align-items: center;
   gap: clamp(.8rem, 2vw, 1.4rem);
 }
+.editorial-story .category-global {
+  --pie-doubles: var(--ed-accent);
+  --pie-open: var(--ed-mint);
+  --pie-pro: #e1b875;
+  --pie-relay: #7999d0;
+  --pie-other: #718174;
+}
+.editorial-story.editorial-live #doubles-record-share:is([data-active="doubles"], [data-active="open"]) .category-global {
+  --pie-pro: #6b5c40;
+  --pie-relay: #465575;
+  --pie-other: #46534b;
+}
+.editorial-story.editorial-live #doubles-record-share[data-active="doubles"] .category-global { --pie-open: #4b7368; }
+.editorial-story.editorial-live #doubles-record-share[data-active="open"] .category-global { --pie-doubles: #55673b; }
+.editorial-story.editorial-live #doubles-record-share[data-active="doubles"] .category-doubles-entry strong,
+.editorial-story.editorial-live #doubles-record-share[data-active="open"] .category-open-entry strong { color: var(--pie-color); }
+@media (min-height: 641px) {
+  .editorial-story.editorial-live #doubles-record-share:not([data-active="doubles"]) [data-focus="doubles"] .editorial-card,
+  .editorial-story.editorial-live #doubles-record-share:not([data-active="open"]) [data-focus="open"] .editorial-card,
+  .editorial-story.editorial-live #doubles-record-share:not([data-active="total"]) [data-focus="total"] .editorial-card,
+  .editorial-story.editorial-live #doubles-record-share:not([data-active="local"]) [data-focus="local"] .editorial-card {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
 .editorial-story .category-pie {
   width: 100%;
   aspect-ratio: 1;
@@ -550,7 +576,7 @@
   .editorial-story.editorial-live :is(#season-records [data-focus="growth"], #finish-time-by-age [data-focus="counts"]) { order: 1; }
   .editorial-story.editorial-live #finish-time-by-age .age-times { order: 2; }
   .editorial-story.editorial-live #finish-time-by-age [data-focus="age"] { order: 3; }
-  .editorial-story.editorial-live #doubles-record-share [data-focus="global"] { order: 1; }
+  .editorial-story.editorial-live #doubles-record-share :is([data-focus="doubles"], [data-focus="open"], [data-focus="total"]) { order: 1; }
   .editorial-story.editorial-live #doubles-record-share .category-local { order: 2; }
   .editorial-story.editorial-live #doubles-record-share [data-focus="local"] { order: 3; }
   .editorial-story.editorial-live :is(#season-records, #finish-time-by-age, #doubles-record-share) .editorial-step { min-height: 0; }
