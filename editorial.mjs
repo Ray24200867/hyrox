@@ -2,17 +2,49 @@ const story = document.querySelector('.editorial-story');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const seasonChart = document.querySelector('#season-records');
+const seasonStory = document.querySelector('.season-story');
+const seasonStage = seasonStory?.querySelector('.season-stage');
+const seasonEvents = seasonStory?.querySelector('.season-events-section');
+const seasonNineAnchor = seasonStory?.querySelector('.season-nine-anchor');
+const seasonColumns = Array.from(seasonStory?.querySelectorAll('.season-event') ?? []);
+const pinSeasons = window.matchMedia('(min-width: 781px) and (min-height: 660px)');
+
+seasonEvents?.style.setProperty('--event-count', seasonColumns.length);
+for (const [index, column] of seasonColumns.entries()) {
+  column.style.setProperty('--event-index', index);
+}
+
+function progressBetween(progress, from, to) {
+  return Math.min(1, Math.max(0, (progress - from) / (to - from)));
+}
+
+function updateSeasons(viewport) {
+  if (!seasonStory) return;
+  if (!pinSeasons.matches) {
+    if (seasonEvents.getBoundingClientRect().top < viewport * .75) {
+      seasonEvents.classList.add('season-events-playing');
+    }
+    return;
+  }
+
+  const bounds = seasonStory.getBoundingClientRect();
+  if (bounds.top > viewport || bounds.bottom < 0) return;
+  const progress = progressBetween(-bounds.top, 0, bounds.height - seasonStage.offsetHeight);
+  seasonStage.style.setProperty('--growth-copy', progressBetween(progress, .045, .16));
+  seasonStage.style.setProperty('--growth-opacity', 1 - progressBetween(progress, .26, .39));
+  seasonStage.style.setProperty('--events-opacity', progressBetween(progress, .39, .53));
+  if (progress >= .53) seasonEvents.classList.add('season-events-playing');
+  if (progress < .39) seasonEvents.classList.remove('season-events-playing');
+  seasonStage.dataset.phase = progress < .39 ? 'growth' : 'events';
+}
+
 if (seasonChart) {
   const points = Array.from(seasonChart.querySelectorAll('.season-point'));
-  const seasonName = seasonChart.querySelector('#season-readout-name');
-  const seasonValue = seasonChart.querySelector('#season-readout-value');
 
   function selectSeason(point) {
     for (const candidate of points) {
       candidate.setAttribute('aria-pressed', String(candidate === point));
     }
-    seasonName.textContent = point.dataset.seasonName;
-    seasonValue.textContent = point.dataset.seasonValue;
   }
 
   for (const [index, point] of points.entries()) {
@@ -30,7 +62,6 @@ if (seasonChart) {
       }
     });
   }
-
 }
 
 if (story && 'IntersectionObserver' in window) {
@@ -46,6 +77,7 @@ if (story && 'IntersectionObserver' in window) {
     pending = false;
     if (reducedMotion.matches) return;
     const viewport = window.innerHeight;
+    updateSeasons(viewport);
     const narrow = window.innerWidth <= 780 && viewport > 640;
 
     for (const { scene, chart, steps, marks } of scenes) {
@@ -94,12 +126,24 @@ if (story && 'IntersectionObserver' in window) {
   }
 
   function syncMotion() {
-    story.classList.toggle('editorial-live', !reducedMotion.matches);
+    const animated = !reducedMotion.matches;
+    story.classList.toggle('editorial-live', animated);
+    if (seasonNineAnchor) {
+      const pinned = animated && pinSeasons.matches;
+      seasonNineAnchor.id = pinned ? 'season-nine' : '';
+      seasonEvents.id = pinned ? '' : 'season-nine';
+    }
     schedule();
   }
 
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule, { passive: true });
   reducedMotion.addEventListener('change', syncMotion);
+  pinSeasons.addEventListener('change', syncMotion);
   syncMotion();
+  if (window.location.hash === '#season-nine') {
+    window.addEventListener('load', () => {
+      document.getElementById('season-nine')?.scrollIntoView({ behavior: 'instant' });
+    }, { once: true });
+  }
 }
