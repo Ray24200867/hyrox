@@ -85,8 +85,6 @@
   grid-area: 1 / 1;
   transition: opacity .2s ease;
 }
-.editorial-story.editorial-live #season-records:not([data-active="partial"]) .season-events-chart,
-.editorial-story.editorial-live #season-records[data-active="partial"] .season-overview,
 .editorial-story.editorial-live #finish-time-by-age:not([data-active="age"]) .age-times,
 .editorial-story.editorial-live #finish-time-by-age[data-active="age"] .age-counts {
   visibility: hidden;
@@ -137,12 +135,6 @@
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
-.editorial-story.editorial-live .season-chart {
-  transition: opacity .45s ease-out;
-}
-.editorial-story.editorial-live .editorial-chart:not(.editorial-seen) .season-chart {
-  opacity: 0;
-}
 .editorial-story .season-point { cursor: pointer; outline: none; }
 .editorial-story .season-dot {
   fill: var(--ed-accent);
@@ -170,8 +162,17 @@
   line-height: 1.45;
 }
 .editorial-story .season-readout strong { color: var(--ed-accent); }
-.editorial-story .season-events-chart {
-  --plot-height: clamp(8rem, 25svh, 14rem);
+.editorial-story .season-events-section {
+  width: calc(100% - clamp(1.25rem, 3.2vw, 3.5rem));
+  margin: clamp(3rem, 8vw, 7rem) auto;
+}
+.editorial-story .season-events-section .season-events-chart {
+  position: relative;
+  top: auto;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  --plot-height: clamp(12rem, 32svh, 20rem);
   font-variant-numeric: tabular-nums;
 }
 .editorial-story .season-events-plot {
@@ -202,8 +203,8 @@
 .editorial-story .season-events-list {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 5rem;
-  width: max-content;
+  grid-auto-columns: minmax(0, 1fr);
+  min-width: 54rem;
   padding: 0 0 .4rem;
   margin: 0;
   list-style: none;
@@ -225,7 +226,7 @@
 }
 .editorial-story .season-event-bar {
   display: block;
-  width: 2rem;
+  width: 65%;
   height: var(--bar-height);
   border-radius: 3px 3px 0 0;
   background: var(--ed-accent);
@@ -233,22 +234,31 @@
 }
 .editorial-story .season-event-count {
   position: absolute;
-  inset: auto 0 calc(var(--bar-height) + .22rem);
+  bottom: calc(var(--bar-height) + .24rem);
+  font-size: .61rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
   font-weight: 650;
   white-space: nowrap;
 }
+.editorial-story .season-event-place,
+.editorial-story .season-event-date,
+.editorial-story .season-event-status {
+  display: block;
+  margin-inline: auto;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+}
 .editorial-story .season-event-place {
-  display: grid;
-  min-height: 2.7em;
-  align-items: center;
-  margin: .2rem .15rem 0;
-  overflow-wrap: anywhere;
+  height: 6rem;
+  padding-top: .36rem;
+  text-align: start;
 }
 .editorial-story .season-event-date {
-  display: block;
+  height: 4.25rem;
   color: var(--ed-muted);
-  font-size: .68rem;
-  white-space: nowrap;
+  font-size: .65rem;
+  text-align: start;
 }
 .editorial-story .season-event-live .season-event-bar {
   min-height: 1px;
@@ -257,29 +267,21 @@
 }
 .editorial-story .season-event-status { color: var(--ed-mint); }
 .editorial-story.editorial-live .season-event-bar { transform: scaleY(0); }
-.editorial-story.editorial-live [data-active="partial"] .season-event-bar {
+.editorial-story.editorial-live .season-events-chart.editorial-seen .season-event-bar {
   transform: scaleY(1);
   transition: transform .55s cubic-bezier(.18,.75,.25,1);
 }
-.editorial-story .season-events-controls {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: .45rem;
-  margin-top: .4rem;
+.editorial-story .season-events-hint {
+  display: none;
+  margin: .5rem 0 0;
   color: var(--ed-muted);
   font-size: .73rem;
 }
-.editorial-story .season-events-arrow {
-  display: none;
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid var(--ed-line);
-  border-radius: .32rem;
-  color: var(--ed-text);
+.editorial-story .season-events-section .season-events-copy { margin-top: clamp(3rem, 9svh, 6rem); }
+.editorial-story.editorial-live .season-events-copy.editorial-seen { transition-delay: .52s; }
+@media (max-width: 950px) {
+  .editorial-story .season-events-hint { display: block; }
 }
-.editorial-story .season-events-controls.is-enabled .season-events-arrow { display: block; }
-.editorial-story .season-events-arrow:disabled { opacity: .4; }
 .editorial-story .age-chart-scroll {
   overflow-x: auto;
   scrollbar-color: var(--ed-muted) transparent;
@@ -319,11 +321,6 @@
   margin: .35rem 0 0;
   color: var(--ed-muted);
   font-size: .73rem;
-}
-.editorial-story .season-source-note {
-  color: var(--ed-muted);
-  font-size: .82rem;
-  margin-bottom: -.5rem;
 }
 .editorial-story .editorial-stack { display: grid; gap: .65rem; }
 .editorial-story .editorial-stack + .editorial-stack { margin-top: .9rem; }
@@ -418,6 +415,7 @@
   line-height: 1.88;
   overflow-wrap: anywhere;
 }
+.editorial-story.editorial-live .season-overview > :not(h3),
 .editorial-story.editorial-live .editorial-card,
 .editorial-story.editorial-live .editorial-reveal {
   transition: opacity .52s ease, transform .52s ease;
@@ -427,6 +425,12 @@
   opacity: 0;
   transform: translateY(1rem);
 }
+.editorial-story.editorial-live #season-records:not(:has([data-focus="growth"].editorial-seen)) .season-overview > :not(h3) {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(1rem);
+}
+.editorial-story.editorial-live #season-records:has([data-focus="growth"].editorial-seen) .season-overview > :not(h3),
 .editorial-story.editorial-live .editorial-step.editorial-seen .editorial-card { transition-delay: .16s; }
 .editorial-story.editorial-live .editorial-mark {
   transition: opacity .38s ease, filter .38s ease;
@@ -469,10 +473,9 @@
     opacity: 1;
   }
   .editorial-story.editorial-live :is(#season-records [data-focus="growth"], #finish-time-by-age [data-focus="counts"]) { order: 1; }
-  .editorial-story.editorial-live :is(#season-records .season-events-chart, #finish-time-by-age .age-times) { order: 2; }
-  .editorial-story.editorial-live :is(#season-records [data-focus="partial"], #finish-time-by-age [data-focus="age"]) { order: 3; }
+  .editorial-story.editorial-live #finish-time-by-age .age-times { order: 2; }
+  .editorial-story.editorial-live #finish-time-by-age [data-focus="age"] { order: 3; }
   .editorial-story.editorial-live :is(#season-records, #finish-time-by-age) .editorial-step { min-height: 0; }
-  .editorial-story.editorial-live #season-records .season-event-bar { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .editorial-story *, .editorial-story *::before, .editorial-story *::after { animation: none !important; transition: none !important; }

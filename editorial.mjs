@@ -31,28 +31,6 @@ if (seasonChart) {
     });
   }
 
-  const eventScroll = seasonChart.querySelector('.season-events-scroll');
-  const controls = seasonChart.querySelector('.season-events-controls');
-  const [earlier, later] = controls.querySelectorAll('[data-season-page]');
-
-  function updateArrows() {
-    earlier.disabled = eventScroll.scrollLeft <= 1;
-    later.disabled = eventScroll.scrollLeft + eventScroll.clientWidth >= eventScroll.scrollWidth - 1;
-  }
-
-  for (const arrow of [earlier, later]) {
-    arrow.addEventListener('click', () => {
-      const direction = Number(arrow.dataset.seasonPage);
-      eventScroll.scrollBy({
-        left: direction * eventScroll.clientWidth * .85,
-        behavior: reducedMotion.matches ? 'instant' : 'smooth',
-      });
-    });
-  }
-  eventScroll.addEventListener('scroll', updateArrows, { passive: true });
-  window.addEventListener('resize', updateArrows, { passive: true });
-  controls.classList.add('is-enabled');
-  updateArrows();
 }
 
 if (story && 'IntersectionObserver' in window) {
