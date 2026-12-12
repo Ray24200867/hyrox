@@ -1,19 +1,30 @@
 const margin = 2;
+const dotPitch = 6.5;
 
 function clamp(value, minimum = 0, maximum = 1) {
   return Math.min(maximum, Math.max(minimum, value));
 }
 
 function grid(count, rect) {
-  const columns = Math.min(count, Math.max(1,
-    Math.ceil(Math.sqrt(count * Math.max(1, rect.width) / Math.max(1, rect.height)))));
-  return { columns, rows: Math.ceil(count / columns) };
+  const maxColumns = Math.max(1, Math.floor(rect.width / dotPitch));
+  const maxRows = Math.max(1, Math.floor(rect.height / dotPitch));
+  const slots = Math.min(count, maxColumns * maxRows);
+  const columns = Math.min(maxColumns, Math.max(1, Math.ceil(Math.sqrt(
+    slots * Math.max(1, rect.width) / Math.max(1, rect.height)))));
+  return { columns, rows: Math.min(maxRows, Math.ceil(count / columns)) };
 }
 
 function gridPoint(index, grid, rect) {
+  // Dense groups share screen positions. Each visible mark still resolves
+  // to an original result, and the full group is available in the detail view.
+  const slot = index % (grid.columns * grid.rows);
+  const column = slot % grid.columns;
+  const row = Math.floor(slot / grid.columns);
+  const xOffset = ((slot * 19 % 23) / 22 - .5) * .26;
+  const yOffset = ((slot * 13 % 17) / 16 - .5) * .26;
   return [
-    rect.left + (index % grid.columns + .5) / grid.columns * rect.width,
-    rect.top + (Math.floor(index / grid.columns) + .5) / grid.rows * rect.height,
+    rect.left + (column + .5 + xOffset) / grid.columns * rect.width,
+    rect.top + (row + .5 + yOffset) / grid.rows * rect.height,
   ];
 }
 
@@ -111,6 +122,12 @@ export function mountSeasonEightParticles({
     const position = row * width + column;
     colors[position] = color;
     hits[position] = recordIndex + 1;
+
+    const feather = (color & 0x00ffffff) | (color >>> 25) << 24;
+    if (column > 0 && !hits[position - 1]) colors[position - 1] = feather;
+    if (column + 1 < width && !hits[position + 1]) colors[position + 1] = feather;
+    if (row > 0 && !hits[position - width]) colors[position - width] = feather;
+    if (row + 1 < height && !hits[position + width]) colors[position + width] = feather;
   }
 
   function draw() {
@@ -139,7 +156,7 @@ export function mountSeasonEightParticles({
       return rects.get(element);
     }
 
-    const restingAlpha = 156 << 24;
+    const restingAlpha = 244 << 24;
     const movingAlpha = 219 << 24;
     const lift = 4 * progress * (1 - progress);
     for (const group of groups) {

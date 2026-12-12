@@ -1,5 +1,6 @@
-import { mountCategoryTrack } from './category-track.mjs?v=4';
-import { mountSeasonEightResults } from './season-eight-results.mjs?v=2';
+import { mountNewsVideos } from './hyrox-news-video.mjs';
+import { mountCategoryTrack } from './category-track.mjs?v=5';
+import { mountSeasonEightResults } from './season-eight-results.mjs?v=3';
 
 const mediaIntro = document.querySelector('.hyrox-news-intro');
 if (mediaIntro) {
@@ -11,19 +12,7 @@ if (mediaIntro) {
   }, { threshold: .18 });
   revealIntro.observe(mediaIntro);
 
-  for (const link of mediaIntro.querySelectorAll('[data-hyrox-video]')) {
-    link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      const player = document.createElement('iframe');
-      player.src = 'https://www.youtube-nocookie.com/embed/' + link.dataset.hyroxVideo + '?autoplay=1&playsinline=1';
-      player.title = link.textContent.trim();
-      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      player.allowFullscreen = true;
-      link.replaceWith(player);
-      player.focus();
-    });
-  }
+  mountNewsVideos(mediaIntro);
 }
 
 const story = document.querySelector('.editorial-story');

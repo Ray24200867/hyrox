@@ -818,6 +818,11 @@
   .editorial-story *, .editorial-story *::before, .editorial-story *::after { animation: none !important; transition: none !important; }
 }
 
+.editorial-story .age-times {
+  width: min(calc(100% - clamp(1.1rem, 4vw, 5rem)), 89rem);
+  padding-inline: clamp(.65rem, 1.7vw, 1.4rem);
+}
+.editorial-story .age-times .age-bar-plot { height: clamp(1.35rem, 2.8vw, 2.2rem); }
 .editorial-story .age-times .age-distribution-key { margin-top: 1rem; }
 .editorial-story .record-parking {
   display: inline-flex;
@@ -899,9 +904,12 @@
   color: #edf1e9;
   border: 1px solid #b9ef5c66;
   background: #0a100bf2;
-  font: 550 clamp(1.05rem, 1.8vw, 1.55rem)/1.9 'Songti SC', 'Noto Serif CJK SC', serif;
+  font-family: inherit;
+  font-size: clamp(16px, 2.52vw, 22px);
+  font-weight: 400;
+  line-height: 1.85;
 }
-.hyrox-news-copy strong { color: var(--lime); white-space: nowrap; }
+.hyrox-news-copy strong { color: var(--lime); font-weight: inherit; white-space: nowrap; }
 .hyrox-news-clip { min-width: 0; width: 100%; margin: 0; }
 .hyrox-news-training { grid-area: training; }
 .hyrox-news-race { grid-area: race; margin-top: clamp(1rem, 4vw, 4rem); }
@@ -929,6 +937,7 @@
   font-size: clamp(.68rem, 1vw, .85rem);
 }
 .hyrox-news-clip iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--lime); }
+.hyrox-news-clip :is([data-hyrox-video], iframe) { min-height: 200px; }
 .hyrox-news-clip figcaption { margin-top: .4rem; color: #d6e5d0; font-size: .69rem; line-height: 1.45; }
 .hyrox-news-clip figcaption a { text-decoration: underline; text-underline-offset: .15em; }
 .hyrox-news-intro::after {
@@ -955,4 +964,11 @@
     grid-template-areas: "copy copy" "training race" "report post";
   }
   .hyrox-news-clip { margin: 0; }
+}
+
+@media (max-width: 460px) {
+  .hyrox-news-intro {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "training" "race" "report" "post";
+  }
 }

@@ -6,7 +6,7 @@ const inner = { x: 236, y: 87 };
 const startAngle = 0;
 const turn = 2 * Math.PI;
 const runnerTotal = 64;
-const palette = ['#b9ef5c', '#224f10', '#eaffd0', '#0d0d0d', '#656e5b'];
+const palette = ['#b9ef5c', '#eaffd0', '#224f10', '#0d0d0d', '#656e5b'];
 // Tight crops remove the transparent padding in the reusable station artwork.
 const poses = [
   { file: 'lunge-pose-1.png', crop: [149, 105, 430, 580], height: 25, facing: -1 },
