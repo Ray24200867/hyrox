@@ -123,10 +123,21 @@ if (story && 'IntersectionObserver' in window) {
     reveal.observe(element);
   }
 
+  const ageCounts = story.querySelector('#age-record-counts .age-count-svg');
+  if (ageCounts && 'ResizeObserver' in window) {
+    const matchDotScale = new ResizeObserver(([{ contentRect }]) => {
+      const scale = contentRect.width / ageCounts.viewBox.baseVal.width;
+      if (scale > 0) ageCounts.closest('.age-counts').style.setProperty('--age-dot-scale', scale);
+    });
+    matchDotScale.observe(ageCounts);
+  }
+
   const ageDotVisibility = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) target.classList.toggle('age-dots-in-view', isIntersecting);
   });
-  for (const row of story.querySelectorAll('.age-bar-row')) ageDotVisibility.observe(row);
+  for (const chartArea of story.querySelectorAll('.age-bar-row, #age-record-counts .age-count-svg')) {
+    ageDotVisibility.observe(chartArea);
+  }
 
   function schedule() {
     if (!pending) {
