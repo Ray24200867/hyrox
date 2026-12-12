@@ -10,8 +10,8 @@ const palette = ['#b9ef5c', '#eaffd0', '#224f10', '#0d0d0d', '#656e5b'];
 const shareLabels = [
   { x: 351, y: 389 },
   { x: 338, y: 31 },
-  { x: 650, y: 103, backing: '#eaffd0' },
-  { x: 663, y: 296, elbow: [705, 238], backing: '#eaffd0' },
+  { x: 650, y: 103, textColor: '#91ba76' },
+  { x: 663, y: 296, elbow: [705, 238], textColor: '#a6aea1' },
 ];
 // Tight crops remove the transparent padding in the reusable station artwork.
 const poses = [
@@ -151,20 +151,17 @@ function drawShareLabels(context, sectors) {
     const sector = sectors[index];
     const anchor = pointOnTrack(angleAt((sector.start + sector.end) / 2), 1);
     const text = sector.share + '%';
-    const halfWidth = context.measureText(text).width / 2 + 7;
+    const color = label.textColor ?? sector.color;
 
     context.beginPath();
     context.moveTo(anchor.x, anchor.y);
     if (label.elbow) context.lineTo(...label.elbow);
-    context.lineTo(label.x, label.y);
-    context.strokeStyle = label.backing ?? sector.color;
+    const labelEdge = label.y + (anchor.y > label.y ? 17 : -15);
+    context.lineTo(label.x, labelEdge);
+    context.strokeStyle = color;
     context.stroke();
 
-    context.beginPath();
-    context.roundRect(label.x - halfWidth, label.y - 16, halfWidth * 2, 32, 5);
-    context.fillStyle = label.backing ?? '#080b09';
-    context.fill();
-    context.fillStyle = sector.color;
+    context.fillStyle = color;
     context.fillText(text, label.x, label.y + 1);
   }
   context.restore();
