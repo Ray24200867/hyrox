@@ -5,7 +5,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const categoryTrack = story?.querySelector('.category-global');
 if (categoryTrack) mountCategoryTrack(categoryTrack);
 
-function drawAgeDots(canvas, groups, recordsPerDot, wobbleTime = 0, wobbleStrength = 0) {
+function drawAgeDots(canvas, groups, wobbleTime = 0, wobbleStrength = 0) {
   const context = canvas.getContext('2d');
   if (!context) return;
 
@@ -25,13 +25,12 @@ function drawAgeDots(canvas, groups, recordsPerDot, wobbleTime = 0, wobbleStreng
   const rowHeight = 61;
   const bottom = top + rowHeight * groups.length;
   const binWidth = (right - left) / groups[0][2].length;
-  const individual = recordsPerDot === 1;
-  const columns = individual ? 29 : 6;
+  const columns = 29;
   const maximum = Math.max(...groups.flatMap(group => group[2]));
-  const rows = Math.ceil(maximum / (recordsPerDot * columns));
+  const rows = Math.ceil(maximum / columns);
   const rise = 42 / Math.max(1, rows);
-  const radius = individual ? .78 : Math.min(2.4, binWidth / columns * .41, rise * .41);
-  const amplitude = (individual ? .19 : .52) * wobbleStrength;
+  const radius = .78;
+  const amplitude = .19 * wobbleStrength;
 
   function dotPath(x, y, phase) {
     if (amplitude) {
@@ -68,27 +67,15 @@ function drawAgeDots(canvas, groups, recordsPerDot, wobbleTime = 0, wobbleStreng
     const total = bins.reduce((sum, count) => sum + count, 0);
     context.fillText(`${median.toFixed(2)} · ${total.toLocaleString('en-US')}`, width - 8, baseline - 12);
 
-    const remainders = [];
     context.beginPath();
     for (const [bin, count] of bins.entries()) {
-      const full = Math.floor(count / recordsPerDot);
-      const remainder = count % recordsPerDot;
-      const xAt = dot => left + binWidth * (bin + (dot % columns + .5) / columns);
-      const yAt = dot => baseline - Math.floor(dot / columns) * rise;
-      const phaseAt = dot => row * 1.83 + bin * 2.4 + dot * 1.61;
-
-      for (let dot = 0; dot < full; dot++) {
-        dotPath(xAt(dot), yAt(dot), phaseAt(dot));
+      for (let dot = 0; dot < count; dot++) {
+        const x = left + binWidth * (bin + (dot % columns + .5) / columns);
+        const y = baseline - Math.floor(dot / columns) * rise;
+        dotPath(x, y, row * 1.83 + bin * 2.4 + dot * 1.61);
       }
-      if (remainder) remainders.push([xAt(full), yAt(full), phaseAt(full)]);
     }
     context.fill();
-
-    context.strokeStyle = color;
-    context.lineWidth = .8;
-    context.beginPath();
-    for (const point of remainders) dotPath(...point);
-    context.stroke();
 
     const medianX = left + (1 + (median - 60) / 5) * binWidth;
     const markerY = baseline - 32;
@@ -109,20 +96,14 @@ function drawAgeDots(canvas, groups, recordsPerDot, wobbleTime = 0, wobbleStreng
 const ageDots = document.querySelector('.age-dot-chart');
 if (ageDots) {
   const groups = JSON.parse(document.querySelector('#age-dot-data').textContent);
-  const toggle = document.querySelector('#age-dot-individual');
-  const key = document.querySelector('#age-dot-key');
-
   const scene = ageDots.closest('.editorial-scene');
-  const overviewScale = 50;
   let intersects = false;
   let shown = false;
   let frame = 0;
 
   function renderAgeDots() {
     cancelAnimationFrame(frame);
-    const scale = toggle.checked ? 1 : overviewScale;
-    drawAgeDots(ageDots, groups, scale);
-    key.textContent = toggle.checked ? '每个圆点 = 1 条完赛记录' : '实心圆点 = 50 条 · 空心圆点 = 不足 50 条';
+    drawAgeDots(ageDots, groups);
     if (reducedMotion.matches || !shown) return;
 
     const start = performance.now();
@@ -131,12 +112,12 @@ if (ageDots) {
     function animate(now) {
       const elapsed = now - start;
       if (elapsed >= duration) {
-        drawAgeDots(ageDots, groups, scale);
+        drawAgeDots(ageDots, groups);
         return;
       }
-      if (now - last >= (toggle.checked ? 72 : 32)) {
+      if (now - last >= 72) {
         last = now;
-        drawAgeDots(ageDots, groups, scale, elapsed, Math.min(1, (duration - elapsed) / 450));
+        drawAgeDots(ageDots, groups, elapsed, Math.min(1, (duration - elapsed) / 450));
       }
       frame = requestAnimationFrame(animate);
     }
@@ -150,7 +131,6 @@ if (ageDots) {
     renderAgeDots();
   }
 
-  toggle.addEventListener('change', renderAgeDots);
   reducedMotion.addEventListener('change', renderAgeDots);
   if (scene && 'IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
