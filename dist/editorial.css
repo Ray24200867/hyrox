@@ -87,6 +87,26 @@
   line-height: 1.9;
   margin-block: clamp(1.2rem, 3vw, 2.1rem);
 }
+.editorial-story .andre-race-photos > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: .6rem;
+}
+.editorial-story .andre-race-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.editorial-story .andre-race-photos figcaption {
+  margin-top: .55rem;
+  color: var(--ed-muted);
+  font-size: .78rem;
+  line-height: 1.5;
+}
+@media (max-width: 540px) {
+  .editorial-story .andre-race-photos > div { grid-template-columns: minmax(0, 1fr); }
+}
 .editorial-story .editorial-scene {
   display: grid;
   gap: clamp(1.5rem, 4vw, 3.75rem);
