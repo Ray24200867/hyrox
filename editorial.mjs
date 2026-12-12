@@ -5,29 +5,42 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const categoryTrack = story?.querySelector('.category-global');
 if (categoryTrack) mountCategoryTrack(categoryTrack);
 
-function drawAgeDots(canvas, groups, recordsPerDot) {
+function drawAgeDots(canvas, groups, recordsPerDot, wobbleTime = 0, wobbleStrength = 0) {
   const context = canvas.getContext('2d');
   if (!context) return;
 
   const width = 980;
-  const height = 710;
+  const height = 940;
   const ratio = Math.min(window.devicePixelRatio || 1, 2.5);
-  canvas.width = Math.round(width * ratio);
-  canvas.height = Math.round(height * ratio);
+  const pixelWidth = Math.round(width * ratio);
+  const pixelHeight = Math.round(height * ratio);
+  if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+  if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  context.clearRect(0, 0, width, height);
 
   const left = 104;
   const right = 828;
   const top = 32;
-  const rowHeight = 44;
+  const rowHeight = 61;
   const bottom = top + rowHeight * groups.length;
   const binWidth = (right - left) / groups[0][2].length;
   const individual = recordsPerDot === 1;
-  const columns = individual ? 29 : 10;
+  const columns = individual ? 29 : 6;
   const maximum = Math.max(...groups.flatMap(group => group[2]));
   const rows = Math.ceil(maximum / (recordsPerDot * columns));
-  const rise = 28 / Math.max(1, rows);
-  const radius = individual ? .69 : Math.min(1.38, binWidth / columns * .44, rise * .44);
+  const rise = 42 / Math.max(1, rows);
+  const radius = individual ? .78 : Math.min(2.4, binWidth / columns * .41, rise * .41);
+  const amplitude = (individual ? .19 : .52) * wobbleStrength;
+
+  function dotPath(x, y, phase) {
+    if (amplitude) {
+      x += amplitude * Math.sin(phase + wobbleTime * .018);
+      y += amplitude * Math.cos(phase * 1.23 + wobbleTime * .021);
+    }
+    context.moveTo(x + radius, y);
+    context.arc(x, y, radius, 0, 2 * Math.PI);
+  }
 
   context.font = '17px system-ui, sans-serif';
   context.fillStyle = '#b4c1b4';
@@ -62,24 +75,19 @@ function drawAgeDots(canvas, groups, recordsPerDot) {
       const remainder = count % recordsPerDot;
       const xAt = dot => left + binWidth * (bin + (dot % columns + .5) / columns);
       const yAt = dot => baseline - Math.floor(dot / columns) * rise;
+      const phaseAt = dot => row * 1.83 + bin * 2.4 + dot * 1.61;
 
       for (let dot = 0; dot < full; dot++) {
-        const x = xAt(dot);
-        const y = yAt(dot);
-        context.moveTo(x + radius, y);
-        context.arc(x, y, radius, 0, 2 * Math.PI);
+        dotPath(xAt(dot), yAt(dot), phaseAt(dot));
       }
-      if (remainder) remainders.push([xAt(full), yAt(full)]);
+      if (remainder) remainders.push([xAt(full), yAt(full), phaseAt(full)]);
     }
     context.fill();
 
     context.strokeStyle = color;
     context.lineWidth = .8;
     context.beginPath();
-    for (const [x, y] of remainders) {
-      context.moveTo(x + radius, y);
-      context.arc(x, y, radius, 0, 2 * Math.PI);
-    }
+    for (const point of remainders) dotPath(...point);
     context.stroke();
 
     const medianX = left + (1 + (median - 60) / 5) * binWidth;
@@ -104,12 +112,53 @@ if (ageDots) {
   const toggle = document.querySelector('#age-dot-individual');
   const key = document.querySelector('#age-dot-key');
 
+  const scene = ageDots.closest('.editorial-scene');
+  const overviewScale = 50;
+  let intersects = false;
+  let shown = false;
+  let frame = 0;
+
   function renderAgeDots() {
-    drawAgeDots(ageDots, groups, toggle.checked ? 1 : 20);
-    key.textContent = toggle.checked ? '每个圆点 = 1 条完赛记录' : '实心圆点 = 20 条 · 空心圆点 = 不足 20 条';
+    cancelAnimationFrame(frame);
+    const scale = toggle.checked ? 1 : overviewScale;
+    drawAgeDots(ageDots, groups, scale);
+    key.textContent = toggle.checked ? '每个圆点 = 1 条完赛记录' : '实心圆点 = 50 条 · 空心圆点 = 不足 50 条';
+    if (reducedMotion.matches || !shown) return;
+
+    const start = performance.now();
+    const duration = 4300;
+    let last = start;
+    function animate(now) {
+      const elapsed = now - start;
+      if (elapsed >= duration) {
+        drawAgeDots(ageDots, groups, scale);
+        return;
+      }
+      if (now - last >= (toggle.checked ? 72 : 32)) {
+        last = now;
+        drawAgeDots(ageDots, groups, scale, elapsed, Math.min(1, (duration - elapsed) / 450));
+      }
+      frame = requestAnimationFrame(animate);
+    }
+    frame = requestAnimationFrame(animate);
+  }
+
+  function updateAgeVisibility() {
+    const visible = intersects && getComputedStyle(ageDots).visibility === 'visible';
+    if (visible === shown) return;
+    shown = visible;
+    renderAgeDots();
   }
 
   toggle.addEventListener('change', renderAgeDots);
+  reducedMotion.addEventListener('change', renderAgeDots);
+  if (scene && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      intersects = entry.isIntersecting;
+      updateAgeVisibility();
+    }).observe(ageDots);
+    new MutationObserver(updateAgeVisibility).observe(scene, { attributes: true, attributeFilter: ['data-active'] });
+  }
   renderAgeDots();
 }
 
