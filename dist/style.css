@@ -1369,11 +1369,16 @@
   color: #c0ccbd;
 }
 
-#methods h2 {
-  margin: 0 0 22px;
-  color: #eff3ea;
-  font-size: clamp(26px, 3.4vw, 44px);
+#methods summary {
+  width: fit-content;
+  padding-block: .35rem;
+  color: #9ba29b;
+  font-size: .8125rem;
+  line-height: 1.45;
+  cursor: pointer;
 }
+
+#methods .methods-disclosure[open] summary { margin-bottom: 1rem; }
 
 #methods section + section {
   margin-top: 26px;
