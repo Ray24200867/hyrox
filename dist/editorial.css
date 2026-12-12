@@ -838,12 +838,12 @@
 }
 @media (max-width: 780px), (max-height: 659px) {
   .editorial-story.editorial-live #season-records :is(.season-overview, .editorial-step .editorial-card) {
-    transition: opacity .72s ease-out, transform .72s cubic-bezier(.2,.7,.3,1);
+    transition: opacity .95s ease-out, transform .95s cubic-bezier(.2,.7,.3,1);
   }
   .editorial-story.editorial-live #season-records:has(.season-overview.editorial-seen) .editorial-step.editorial-seen .editorial-card {
     opacity: 1;
     transform: none;
-    transition-delay: .22s;
+    transition-delay: 1s;
   }
   .editorial-story.editorial-live #season-records:not(:has(.season-overview.editorial-seen)) :is(.season-overview, .editorial-step .editorial-card) {
     opacity: 0;

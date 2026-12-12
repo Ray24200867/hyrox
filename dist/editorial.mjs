@@ -22,6 +22,7 @@ if (categoryTrack) mountCategoryTrack(categoryTrack);
 if (story) mountSeasonEightResults(story);
 
 const seasonChart = document.querySelector('#season-records');
+const seasonOverview = seasonChart?.querySelector('.season-overview');
 const seasonStory = document.querySelector('.season-story');
 const seasonStage = seasonStory?.querySelector('.season-stage');
 const seasonEvents = seasonStory?.querySelector('.season-events-section');
@@ -41,6 +42,9 @@ function progressBetween(progress, from, to) {
 function updateSeasons(viewport) {
   if (!seasonStory) return;
   if (!pinSeasons.matches) {
+    if (seasonOverview.getBoundingClientRect().top < viewport * .66) {
+      seasonOverview.classList.add('editorial-seen');
+    }
     if (seasonEvents.getBoundingClientRect().top < viewport * .75) {
       seasonEvents.classList.add('season-events-playing');
     }
@@ -50,8 +54,8 @@ function updateSeasons(viewport) {
   const bounds = seasonStory.getBoundingClientRect();
   if (bounds.top > viewport || bounds.bottom < 0) return;
   const progress = progressBetween(-bounds.top, 0, bounds.height - seasonStage.offsetHeight);
-  const growthEnter = 1 - progressBetween(bounds.top, viewport * .48, viewport * .83);
-  const copyEnter = 1 - progressBetween(bounds.top, viewport * .17, viewport * .39);
+  const growthEnter = 1 - progressBetween(bounds.top, viewport * .15, viewport * .60);
+  const copyEnter = 1 - progressBetween(bounds.top, -viewport * .16, viewport * .06);
   seasonStage.style.setProperty('--growth-copy', copyEnter);
   seasonStage.style.setProperty('--growth-enter', growthEnter);
   seasonStage.style.setProperty('--growth-opacity', growthEnter * (1 - progressBetween(progress, .26, .39)));
@@ -158,7 +162,7 @@ if (story && 'IntersectionObserver' in window) {
   }
 
   for (const element of story.querySelectorAll('.editorial-reveal, .editorial-chart')) {
-    reveal.observe(element);
+    if (element !== seasonOverview) reveal.observe(element);
   }
 
   function schedule() {
