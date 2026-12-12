@@ -90,6 +90,7 @@ if (seasonChart) {
 if (story && 'IntersectionObserver' in window) {
   const scenes = Array.from(story.querySelectorAll('.editorial-scene'), scene => ({
     scene,
+    stagedFinishChart: scene.id === 'finish-time-range',
     chart: scene.querySelector('.editorial-chart-pair, .editorial-chart'),
     steps: Array.from(scene.querySelectorAll('.editorial-step')),
     marks: Array.from(scene.querySelectorAll('[data-mark]')),
@@ -103,9 +104,18 @@ if (story && 'IntersectionObserver' in window) {
     updateSeasons(viewport);
     const narrow = window.innerWidth <= 780 && viewport > 640;
 
-    for (const { scene, chart, steps, marks } of scenes) {
+    for (const { scene, stagedFinishChart, chart, steps, marks } of scenes) {
       const bounds = scene.getBoundingClientRect();
       if (bounds.top > viewport || bounds.bottom < 0) continue;
+      if (stagedFinishChart) {
+        const chartProgress = 1 - progressBetween(bounds.top, -viewport * .05, viewport * .17);
+        scene.style.setProperty('--finish-chart-enter', chartProgress);
+        scene.toggleAttribute('data-chart-ready', chartProgress === 1);
+        if (chartProgress < 1) {
+          delete scene.dataset.active;
+          continue;
+        }
+      }
       const chartBounds = chart.getBoundingClientRect();
       const readingLine = narrow
         ? Math.min(viewport - 18, Math.max(viewport * .73, chartBounds.bottom + 24))

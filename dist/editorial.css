@@ -539,6 +539,22 @@
   background: transparent;
   box-shadow: none;
 }
+.editorial-story.editorial-live #finish-time-range {
+  margin-top: max(5rem, 18svh);
+}
+.editorial-story.editorial-live #finish-time-range .finish-distribution {
+  opacity: var(--finish-chart-enter, 0);
+  translate: 0 calc((1 - var(--finish-chart-enter, 0)) * 1rem);
+}
+.editorial-story.editorial-live #finish-time-range .finish-distribution:focus-within {
+  opacity: 1;
+  translate: none;
+}
+.editorial-story.editorial-live #finish-time-range:not([data-chart-ready]) .editorial-card {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: none;
+}
 .editorial-story #finish-time-by-age {
   position: static;
   width: min(100% - clamp(1.5rem, 4vw, 4rem), 76rem);
