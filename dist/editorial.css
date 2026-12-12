@@ -584,7 +584,7 @@
 }
 .editorial-story #finish-time-by-age {
   position: static;
-  width: min(100% - clamp(1.5rem, 4vw, 4rem), 64rem);
+  width: min(100% - clamp(1rem, 4vw, 4rem), 52rem);
   margin: clamp(2.5rem, 5vw, 4.5rem) auto;
 }
 .editorial-story .age-distribution-key {
@@ -921,8 +921,8 @@
   .editorial-story *, .editorial-story *::before, .editorial-story *::after { animation: none !important; transition: none !important; }
 }
 
-.editorial-story #finish-time-by-age { padding: .65rem clamp(.45rem, 1.7vw, 1.2rem); }
-.editorial-story .age-times h3 { margin-bottom: .35rem; }
+.editorial-story #finish-time-by-age { padding: .45rem clamp(.35rem, 1.25vw, .85rem); }
+.editorial-story .age-times h3 { margin-bottom: .25rem; font-size: clamp(1.08rem, 2vw, 1.42rem); }
 .editorial-story .age-times-meta {
   display: flex;
   align-items: center;
@@ -932,11 +932,11 @@
 }
 .editorial-story .age-times-meta .editorial-group-label { margin: 0; }
 .editorial-story .age-times .record-open { padding: .14rem .45rem; font-size: .75rem; }
-.editorial-story .age-times .age-bars { gap: clamp(1px, .30svh, 4px); }
+.editorial-story .age-times .age-bars { gap: clamp(1px, .21svh, 2px); }
 .editorial-story .age-times .age-bar-row,
-.editorial-story .age-times .age-bar-axis { line-height: 1.15; }
-.editorial-story .age-times .age-bar-plot { height: clamp(.55rem, 1.55svh, 1.05rem); }
-.editorial-story .age-times .age-distribution-key { margin-block: .5rem; }
+.editorial-story .age-times .age-bar-axis { font-size: clamp(.65rem, 1vw, .75rem); line-height: 1.05; }
+.editorial-story .age-times .age-bar-plot { height: clamp(.52rem, 1.25svh, .8rem); }
+.editorial-story .age-times .age-distribution-key { margin-block: .35rem; gap: .22rem .65rem; font-size: .72rem; line-height: 1.3; }
 .editorial-story .age-times figcaption { margin-top: .45rem; font-size: .72rem; line-height: 1.45; }
 @media (max-width: 600px) {
   .editorial-story .age-times .age-bars {
