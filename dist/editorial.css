@@ -846,6 +846,7 @@
     transition-delay: 1s;
   }
   .editorial-story.editorial-live #season-records:not(:has(.season-overview.editorial-seen)) :is(.season-overview, .editorial-step .editorial-card) {
+    transition: none;
     opacity: 0;
     transform: translateY(1.3rem);
   }
