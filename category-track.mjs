@@ -1,4 +1,4 @@
-const width = 720;
+const width = 784;
 const height = 420;
 const center = { x: 360, y: 209 };
 const outer = { x: 321, y: 137 };
@@ -7,6 +7,12 @@ const startAngle = 0;
 const turn = 2 * Math.PI;
 const runnerTotal = 64;
 const palette = ['#b9ef5c', '#eaffd0', '#224f10', '#0d0d0d', '#656e5b'];
+const shareLabels = [
+  { x: 351, y: 389 },
+  { x: 338, y: 31 },
+  { x: 650, y: 103, textColor: '#91ba76' },
+  { x: 701, beside: true, textColor: '#a6aea1' },
+];
 // Tight crops remove the transparent padding in the reusable station artwork.
 const poses = [
   { file: 'lunge-pose-1.png', crop: [149, 105, 430, 580], height: 25, facing: -1 },
@@ -70,6 +76,7 @@ function getSectors(figure) {
     return {
       index,
       start,
+      share: item.dataset.share,
       end: index === items.length - 1 ? 1 : position,
       color: getComputedStyle(item).getPropertyValue('--track-color').trim() || palette[index],
       runners: Math.floor(exactRunners),
@@ -134,6 +141,35 @@ function drawTrack(context, sectors, focus) {
   }
 }
 
+function drawShareLabels(context, sectors) {
+  context.save();
+  context.font = '700 26px Arial, sans-serif';
+  context.textBaseline = 'middle';
+  context.lineWidth = 1.5;
+  for (const [index, label] of shareLabels.entries()) {
+    const sector = sectors[index];
+    const anchor = pointOnTrack(angleAt((sector.start + sector.end) / 2), 1);
+    const text = sector.share + '%';
+    const color = label.textColor ?? sector.color;
+
+    const y = label.beside ? anchor.y : label.y;
+    const lineEnd = label.beside
+      ? [label.x - 6, y]
+      : [label.x, y + (anchor.y > y ? 17 : -15)];
+
+    context.beginPath();
+    context.moveTo(anchor.x, anchor.y);
+    context.lineTo(...lineEnd);
+    context.strokeStyle = color;
+    context.stroke();
+
+    context.fillStyle = color;
+    context.textAlign = label.beside ? 'left' : 'center';
+    context.fillText(text, label.x, y + 1);
+  }
+  context.restore();
+}
+
 function drawRunner(context, runner, focus, pose) {
   const { x, y, angle, sector } = runner;
   const scale = .74 + (y - (center.y - outer.y)) / (2 * outer.y) * .48;
@@ -181,6 +217,7 @@ export function mountCategoryTrack(figure) {
       const pose = sprites[runner.poseIndex];
       if (pose.image.naturalWidth) drawRunner(context, runner, focus, pose);
     }
+    drawShareLabels(context, sectors);
   }
 
   draw();

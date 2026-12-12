@@ -1,6 +1,6 @@
 import { mountNewsVideos } from './hyrox-news-video.mjs?v=2';
-import { mountCategoryTrack } from './category-track.mjs?v=5';
-import { mountSeasonEightResults } from './season-eight-results.mjs?v=3';
+import { mountCategoryTrack } from './category-track.mjs?v=8';
+import { mountSeasonEightResults } from './season-eight-results.mjs?v=4';
 
 const mediaIntro = document.querySelector('.hyrox-news-intro');
 if (mediaIntro) {
@@ -22,6 +22,7 @@ if (categoryTrack) mountCategoryTrack(categoryTrack);
 if (story) mountSeasonEightResults(story);
 
 const seasonChart = document.querySelector('#season-records');
+const seasonOverview = seasonChart?.querySelector('.season-overview');
 const seasonStory = document.querySelector('.season-story');
 const seasonStage = seasonStory?.querySelector('.season-stage');
 const seasonEvents = seasonStory?.querySelector('.season-events-section');
@@ -41,6 +42,9 @@ function progressBetween(progress, from, to) {
 function updateSeasons(viewport) {
   if (!seasonStory) return;
   if (!pinSeasons.matches) {
+    if (seasonOverview.getBoundingClientRect().top < viewport * .66) {
+      seasonOverview.classList.add('editorial-seen');
+    }
     if (seasonEvents.getBoundingClientRect().top < viewport * .75) {
       seasonEvents.classList.add('season-events-playing');
     }
@@ -50,8 +54,9 @@ function updateSeasons(viewport) {
   const bounds = seasonStory.getBoundingClientRect();
   if (bounds.top > viewport || bounds.bottom < 0) return;
   const progress = progressBetween(-bounds.top, 0, bounds.height - seasonStage.offsetHeight);
-  const growthEnter = 1 - progressBetween(bounds.top, viewport * .48, viewport * .83);
-  const copyEnter = 1 - progressBetween(bounds.top, viewport * .17, viewport * .39);
+  const chartTop = bounds.top + seasonChart.offsetTop;
+  const growthEnter = 1 - progressBetween(chartTop, viewport * .15, viewport * .60);
+  const copyEnter = 1 - progressBetween(chartTop, -viewport * .16, viewport * .06);
   seasonStage.style.setProperty('--growth-copy', copyEnter);
   seasonStage.style.setProperty('--growth-enter', growthEnter);
   seasonStage.style.setProperty('--growth-opacity', growthEnter * (1 - progressBetween(progress, .26, .39)));
@@ -90,6 +95,7 @@ if (seasonChart) {
 if (story && 'IntersectionObserver' in window) {
   const scenes = Array.from(story.querySelectorAll('.editorial-scene'), scene => ({
     scene,
+    stagedFinishChart: scene.id === 'finish-time-range',
     chart: scene.querySelector('.editorial-chart-pair, .editorial-chart'),
     steps: Array.from(scene.querySelectorAll('.editorial-step')),
     marks: Array.from(scene.querySelectorAll('[data-mark]')),
@@ -103,9 +109,18 @@ if (story && 'IntersectionObserver' in window) {
     updateSeasons(viewport);
     const narrow = window.innerWidth <= 780 && viewport > 640;
 
-    for (const { scene, chart, steps, marks } of scenes) {
+    for (const { scene, stagedFinishChart, chart, steps, marks } of scenes) {
       const bounds = scene.getBoundingClientRect();
       if (bounds.top > viewport || bounds.bottom < 0) continue;
+      if (stagedFinishChart) {
+        const chartProgress = 1 - progressBetween(bounds.top, -viewport * .05, viewport * .17);
+        scene.style.setProperty('--finish-chart-enter', chartProgress);
+        scene.toggleAttribute('data-chart-ready', chartProgress === 1);
+        if (chartProgress < 1) {
+          delete scene.dataset.active;
+          continue;
+        }
+      }
       const chartBounds = chart.getBoundingClientRect();
       const readingLine = narrow
         ? Math.min(viewport - 18, Math.max(viewport * .73, chartBounds.bottom + 24))
@@ -148,7 +163,7 @@ if (story && 'IntersectionObserver' in window) {
   }
 
   for (const element of story.querySelectorAll('.editorial-reveal, .editorial-chart')) {
-    reveal.observe(element);
+    if (element !== seasonOverview) reveal.observe(element);
   }
 
   function schedule() {

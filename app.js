@@ -10,16 +10,22 @@ function syncMotion(){
 }
 syncMotion();
 const introNames=['滑雪机 / SkiErg','推雪橇 / Sled Push','拉雪橇 / Sled Pull','波比跳远 / Burpee Broad Jump','划船机 / Rowing','农夫行走 / Farmers Carry','沙袋弓步 / Sandbag Lunges','墙球 / Wall Balls'];
+function introStageImage(index, animated){
+ const variant=animated?'':'-still';
+ const version=animated&&(index===1||index===6)?'?v=2':'';
+ return `assets/intro/solo-stage-${index+1}${variant}.webp${version}`;
+}
 function setIntroStage(index,force=false){
  if(index===introStage&&!force)return;
  introStage=index;
  const image=$('#intro-race-image');
- image.src=`assets/intro/solo-stage-${index+1}${motion?'':'-still'}.webp`;
+ image.src=introStageImage(index,motion);
+ image.parentElement.dataset.stage=String(index+1);
  image.alt=`第${index+1}站：${introNames[index]}；对应的轨道亮起绿色。`;
  $('#intro-counter').textContent=String(index+1).padStart(2,'0')+' / 08';
  $('#intro-station-name').textContent=introNames[index];
  $$('.intro-stage-bars i').forEach((b,i)=>b.classList.toggle('filled',i<=index));
- if(index<7&&motion){const preload=new Image();preload.src=`assets/intro/solo-stage-${index+2}.webp`}
+ if(index<7&&motion){const preload=new Image();preload.src=introStageImage(index+1,true)}
 }
 function updateIntro(){
  const steps=$$('.format-step');if(!steps.length)return;

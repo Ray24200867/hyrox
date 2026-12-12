@@ -1,4 +1,4 @@
-import { mountSeasonEightParticles } from './season-eight-particles.mjs?v=2';
+import { mountSeasonEightParticles } from './season-eight-particles.mjs?v=3';
 
 const dataRoot = new URL('./assets/season-eight-results/', import.meta.url);
 const pageSize = 160;

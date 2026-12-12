@@ -123,7 +123,7 @@ export function mountSeasonEightParticles({
     colors[position] = color;
     hits[position] = recordIndex + 1;
 
-    const feather = (color & 0x00ffffff) | (color >>> 25) << 24;
+    const feather = (color & 0x00ffffff) | Math.round((color >>> 24) * .72) << 24;
     if (column > 0 && !hits[position - 1]) colors[position - 1] = feather;
     if (column + 1 < width && !hits[position + 1]) colors[position + 1] = feather;
     if (row > 0 && !hits[position - width]) colors[position - width] = feather;
@@ -156,8 +156,8 @@ export function mountSeasonEightParticles({
       return rects.get(element);
     }
 
-    const restingAlpha = 244 << 24;
-    const movingAlpha = 219 << 24;
+    const restingAlpha = 255 << 24;
+    const movingAlpha = 242 << 24;
     const lift = 4 * progress * (1 - progress);
     for (const group of groups) {
       const origin = getRect(group.source);
