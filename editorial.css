@@ -26,6 +26,36 @@
 }
 .editorial-story :is(#pairing, #risk-heading) { margin-top: clamp(5rem, 11vw, 9rem); }
 .editorial-story .editorial-prose + #risk-heading { margin-top: clamp(2.75rem, 5vw, 4.5rem); }
+#together.editorial-story { padding-block-start: 0; }
+.editorial-story #together-heading {
+  display: grid;
+  align-items: center;
+  min-height: max(17rem, calc(76svh - var(--race-header)));
+  margin-bottom: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-story.editorial-live #together-heading h2 {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  .editorial-story.editorial-live.chapter-two-entered #together-heading h2 {
+    animation: chapter-two-title .52s .37s ease-out both;
+  }
+  .editorial-story.editorial-live.chapter-two-entered::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: #000;
+    pointer-events: none;
+    animation: chapter-two-blackout .66s ease-in-out both;
+  }
+  @keyframes chapter-two-title { to { opacity: 1; transform: none; } }
+  @keyframes chapter-two-blackout {
+    0%, 100% { opacity: 0; }
+    20%, 46% { opacity: 1; }
+  }
+}
 .editorial-story .editorial-chapter-intro h2 {
   color: var(--ed-text);
   font-family: "Songti SC", serif;
@@ -348,7 +378,7 @@
     margin-block: clamp(2.5rem, 7svh, 5rem) 0;
   }
   .editorial-story.editorial-live .season-stage #season-records {
-    opacity: var(--growth-opacity, 1);
+    opacity: var(--growth-opacity, 0);
     transform: translateY(calc((1 - var(--growth-enter, 1)) * 1.3rem));
     align-items: center;
   }
@@ -356,8 +386,8 @@
   .editorial-story.editorial-live .season-stage #season-records .editorial-intro { display: none; }
   .editorial-story.editorial-live .season-stage #season-records .editorial-step { min-height: 0; }
   .editorial-story.editorial-live .season-stage #season-records .editorial-card {
-    opacity: 1;
-    transform: none;
+    opacity: var(--growth-copy, 0);
+    transform: translateY(calc((1 - var(--growth-copy, 0)) * .9rem));
     transition: none;
   }
   .editorial-story.editorial-live .season-stage .season-events-chart {
@@ -759,10 +789,10 @@
   .editorial-story.editorial-live #season-records :is(.season-overview, .editorial-step .editorial-card) {
     transition: opacity .72s ease-out, transform .72s cubic-bezier(.2,.7,.3,1);
   }
-  .editorial-story.editorial-live #season-records:has(.season-overview.editorial-seen) .editorial-step .editorial-card {
+  .editorial-story.editorial-live #season-records:has(.season-overview.editorial-seen) .editorial-step.editorial-seen .editorial-card {
     opacity: 1;
     transform: none;
-    transition-delay: 0s;
+    transition-delay: .22s;
   }
   .editorial-story.editorial-live #season-records:not(:has(.season-overview.editorial-seen)) :is(.season-overview, .editorial-step .editorial-card) {
     opacity: 0;
@@ -918,7 +948,13 @@
   font-size: .7rem;
 }
 .hyrox-news-playback:hover { border-color: var(--lime); }
-.hyrox-news-copy strong { color: var(--lime); font-weight: inherit; white-space: nowrap; }
+.hyrox-news-copy strong {
+  color: var(--lime);
+  font-size: 1.28em;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
 .hyrox-news-clip { min-width: 0; width: 100%; margin: 0; }
 .hyrox-news-training { grid-area: training; }
 .hyrox-news-race { grid-area: race; margin-top: clamp(1rem, 4vw, 4rem); }

@@ -50,7 +50,9 @@ function updateSeasons(viewport) {
   const bounds = seasonStory.getBoundingClientRect();
   if (bounds.top > viewport || bounds.bottom < 0) return;
   const progress = progressBetween(-bounds.top, 0, bounds.height - seasonStage.offsetHeight);
-  const growthEnter = 1 - progressBetween(bounds.top, viewport * .48, viewport * .86);
+  const growthEnter = 1 - progressBetween(bounds.top, viewport * .48, viewport * .83);
+  const copyEnter = 1 - progressBetween(bounds.top, viewport * .17, viewport * .39);
+  seasonStage.style.setProperty('--growth-copy', copyEnter);
   seasonStage.style.setProperty('--growth-enter', growthEnter);
   seasonStage.style.setProperty('--growth-opacity', growthEnter * (1 - progressBetween(progress, .26, .39)));
   seasonStage.style.setProperty('--events-opacity', progressBetween(progress, .39, .53));
@@ -134,6 +136,16 @@ if (story && 'IntersectionObserver' in window) {
       }
     }
   }, { rootMargin: '0px 0px -8% 0px' });
+
+  const chapterTwoHeading = story.querySelector('#together-heading');
+  if (chapterTwoHeading) {
+    const chapterTwoObserver = new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      story.classList.add('chapter-two-entered');
+      observer.disconnect();
+    }, { threshold: .16 });
+    chapterTwoObserver.observe(chapterTwoHeading);
+  }
 
   for (const element of story.querySelectorAll('.editorial-reveal, .editorial-chart')) {
     reveal.observe(element);
