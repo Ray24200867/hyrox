@@ -25,6 +25,7 @@
   margin-block: 0 clamp(2.25rem, 5vw, 4rem);
 }
 .editorial-story :is(#pairing, #risk-heading) { margin-top: clamp(5rem, 11vw, 9rem); }
+.editorial-story .editorial-prose + #risk-heading { margin-top: clamp(2.75rem, 5vw, 4.5rem); }
 .editorial-story .editorial-chapter-intro h2 {
   color: var(--ed-text);
   font-family: "Songti SC", serif;
