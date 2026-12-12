@@ -454,29 +454,14 @@
   background: transparent;
   box-shadow: none;
 }
-.editorial-story .finish-distribution-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  fill: var(--ed-muted);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-.editorial-story .finish-window-band { fill: var(--ed-accent); opacity: .09; }
-.editorial-story .finish-window-bracket {
-  fill: none;
-  stroke: var(--ed-accent);
-  vector-effect: non-scaling-stroke;
-}
-.editorial-story .finish-peak-bar,
-.editorial-story :is(.finish-window, .finish-peak) .finish-value { fill: var(--ed-accent); }
-.editorial-story .finish-value { font-size: 15px; font-weight: 700; }
+.editorial-story .finish-bin-core .age-column-bar { fill: var(--ed-accent); opacity: .68; }
+.editorial-story .finish-bin-peak :is(.age-column-bar, .age-column-count, .age-column-label) { fill: var(--ed-accent); }
 .editorial-story .finish-median-line {
   stroke: var(--ed-mint);
   stroke-dasharray: 4 4;
   vector-effect: non-scaling-stroke;
 }
-.editorial-story .finish-median .finish-value { fill: var(--ed-mint); }
+.editorial-story .finish-median-label { fill: var(--ed-mint); font-weight: 700; }
 .editorial-story .finish-median-number { color: var(--ed-mint); }
 .editorial-story .age-scroll-hint {
   display: none;
