@@ -395,8 +395,8 @@
   overflow-x: auto;
   scrollbar-color: var(--ed-muted) transparent;
 }
-.editorial-story.editorial-live #doubles-record-share[data-active="doubles"] .category-doubles-entry strong,
-.editorial-story.editorial-live #doubles-record-share[data-active="open"] .category-open-entry strong { color: var(--track-color); }
+.editorial-story.editorial-live #doubles-record-share[data-active="doubles"] .category-doubles-entry strong { color: var(--track-color); }
+.editorial-story.editorial-live #doubles-record-share[data-active="open"] .category-open-entry strong { color: #eaffd0; }
 @media (min-height: 641px) {
   .editorial-story.editorial-live #doubles-record-share:not([data-active="doubles"]) [data-focus="doubles"] .editorial-card,
   .editorial-story.editorial-live #doubles-record-share:not([data-active="open"]) [data-focus="open"] .editorial-card,
@@ -432,6 +432,14 @@
   column-gap: .4rem;
   border-inline-start: .3rem solid var(--track-color);
   padding-inline-start: .45rem;
+}
+.editorial-story .category-global .category-relay-entry { position: relative; }
+.editorial-story .category-global .category-relay-entry::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -.3rem;
+  width: .3rem;
+  box-shadow: inset 0 0 0 1px #eaffd077;
 }
 .editorial-story .category-legend small { color: var(--ed-muted); }
 .editorial-story .age-count-svg {
@@ -499,10 +507,6 @@
   border-radius: 50%;
   background: var(--age-color);
 }
-.editorial-story :is(.age-bars, .age-counts) {
-  --age-dot-size: calc(clamp(1px, .12vw, 1.45px) / var(--age-dot-scale, 1));
-  --age-dot-spacing: calc(clamp(5px, .47vw, 7.25px) / var(--age-dot-scale, 1));
-}
 .editorial-story .age-bars {
   --age-time-label-width: clamp(4.25rem, 9vw, 6.4rem);
   --age-count-label-width: clamp(3.2rem, 7vw, 4.9rem);
@@ -546,38 +550,93 @@
   border-radius: 1.4px;
 }
 .editorial-story :is(.age-bar-segment, .age-column-dots) {
-  position: relative;
-  background: color-mix(in srgb, var(--age-color) 10%, transparent);
+  background: color-mix(in srgb, var(--age-color) 84%, transparent);
+  cursor: pointer;
 }
-.editorial-story :is(.age-bar-segment, .age-column-dots)::before,
-.editorial-story :is(.age-bar-segment, .age-column-dots)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  --age-dot-origin-x: 0px;
-  --age-dot-origin-y: 0px;
-  background-image: radial-gradient(circle, var(--age-color) var(--age-dot-size), transparent calc(var(--age-dot-size) + .4px));
-  background-size: var(--age-dot-spacing) calc(2 * var(--age-dot-spacing));
-  background-position: var(--age-dot-origin-x) var(--age-dot-origin-y);
-  pointer-events: none;
+.editorial-story .age-column-peak .age-column-dots { background: var(--age-color); }
+.editorial-story :is(.age-bar-segment, .age-column-dots):hover { background: var(--age-color); }
+.editorial-story .record-open {
+  padding: .35rem .6rem;
+  color: var(--ed-text);
+  background: transparent;
+  border: 1px solid var(--ed-line);
+  border-radius: .35rem;
+  cursor: pointer;
+  font: inherit;
 }
-.editorial-story :is(.age-bar-segment, .age-column-dots)::after {
-  --age-dot-origin-x: calc(var(--age-dot-spacing) / 2);
-  --age-dot-origin-y: var(--age-dot-spacing);
+.editorial-story .record-open:hover { border-color: var(--ed-accent); }
+.editorial-story .record-dialog {
+  box-sizing: border-box;
+  width: min(42rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: clamp(.9rem, 3vw, 1.7rem);
+  color: var(--ed-text);
+  background: #131b17;
+  border: 1px solid var(--ed-line);
+  border-radius: .6rem;
+  color-scheme: dark;
 }
-.editorial-story .age-dot-motion { display: none; }
-.editorial-story.editorial-live .age-dots-rendered .age-dot-motion {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+.editorial-story .record-dialog::backdrop { background: #000b; }
+.record-dialog header, .record-dialog footer, .record-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
 }
-.editorial-story.editorial-live .age-dots-rendered::before,
-.editorial-story.editorial-live .age-dots-rendered::after {
-  visibility: hidden;
+.record-dialog header { justify-content: space-between; }
+.record-dialog header h3 { margin: 0; }
+.record-dialog form { margin: 0; }
+.record-filters { margin-block: 1rem; }
+.record-filters select { color: inherit; font: inherit; }
+.record-dots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(1.5rem, 1fr));
+  gap: .18rem;
 }
+.record-dots button {
+  min-width: 0;
+  min-height: 1.5rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: .3rem;
+  background: transparent;
+  cursor: pointer;
+}
+.record-dots button::before {
+  content: '';
+  width: .54rem;
+  height: .54rem;
+  border-radius: 50%;
+  background: var(--dot-color);
+}
+.record-dots button:hover, .record-dots button[aria-pressed="true"] {
+  border-color: var(--dot-color);
+  background: color-mix(in srgb, var(--dot-color) 22%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .record-dots button::before {
+    animation: record-dot-shiver var(--dot-duration) ease-in-out var(--dot-delay) infinite;
+  }
+}
+@keyframes record-dot-shiver {
+  30% { transform: translate(calc(var(--dot-direction) * 1px), -1px); }
+  75% { transform: translate(calc(var(--dot-direction) * -.7px), .8px); }
+}
+.record-selection {
+  margin-top: .6rem;
+  box-sizing: border-box;
+  padding: .65rem .8rem;
+  border: 1px solid var(--ed-line);
+  border-radius: .35rem;
+  overflow-wrap: anywhere;
+}
+.record-selection strong, .record-selection span { display: block; }
+.record-dialog footer { margin-top: 1rem; }
+.record-page { color: var(--ed-muted); }
+.record-dialog button:disabled { opacity: .45; cursor: default; }
 .editorial-story .finish-bin-core .age-column-bar { fill: var(--ed-accent); opacity: .68; }
 .editorial-story .finish-bin-peak :is(.age-column-bar, .age-column-count, .age-column-label) { fill: var(--ed-accent); }
 .editorial-story .finish-median-line {

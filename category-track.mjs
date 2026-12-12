@@ -6,7 +6,7 @@ const inner = { x: 236, y: 87 };
 const startAngle = 0;
 const turn = 2 * Math.PI;
 const runnerTotal = 64;
-const palette = ['#e48876', '#70b7ac', '#d7b778', '#879ec2', '#a4a498'];
+const palette = ['#b9ef5c', '#224f10', '#eaffd0', '#0d0d0d', '#656e5b'];
 // Tight crops remove the transparent padding in the reusable station artwork.
 const poses = [
   { file: 'lunge-pose-1.png', crop: [149, 105, 430, 580], height: 25, facing: -1 },
@@ -123,20 +123,12 @@ function drawTrack(context, sectors, focus) {
   }
   context.globalAlpha = 1;
 
-  const light = context.createLinearGradient(0, center.y - outer.y, 0, center.y + outer.y);
-  light.addColorStop(0, '#fff3');
-  light.addColorStop(.46, '#ffffff11');
-  light.addColorStop(1, '#17201a24');
-  ring(context);
-  context.fillStyle = light;
-  context.fill();
-
   for (const lane of [0, .28, .52, .76, 1]) {
     context.beginPath();
     context.ellipse(center.x, center.y, inner.x + (outer.x - inner.x) * lane,
       inner.y + (outer.y - inner.y) * lane, 0, 0, turn);
     const edge = lane === 0 || lane === 1;
-    context.strokeStyle = edge ? '#f9f0d27a' : '#f9f0d262';
+    context.strokeStyle = edge ? '#eaffd085' : '#eaffd057';
     context.lineWidth = edge ? 1.15 : .8;
     context.stroke();
   }
