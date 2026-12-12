@@ -454,6 +454,21 @@
   background: transparent;
   box-shadow: none;
 }
+.editorial-story .age-box-svg {
+  display: block;
+  width: 100%;
+  min-width: 27rem;
+  height: auto;
+  fill: var(--ed-text);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.editorial-story .age-box-row { --box-color: var(--ed-mint); }
+.editorial-story .age-box-peak { --box-color: var(--ed-accent); }
+.editorial-story .age-box-whiskers { fill: none; stroke: var(--box-color); }
+.editorial-story .age-box-body { fill: var(--box-color); }
+.editorial-story .age-box-median { stroke: var(--dark); stroke-width: 2; }
+.editorial-story .age-box-peak text { fill: var(--box-color); font-weight: 700; }
 .editorial-story .finish-bin-core .age-column-bar { fill: var(--ed-accent); opacity: .68; }
 .editorial-story .finish-bin-peak :is(.age-column-bar, .age-column-count, .age-column-label) { fill: var(--ed-accent); }
 .editorial-story .finish-median-line {
