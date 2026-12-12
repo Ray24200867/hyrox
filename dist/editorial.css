@@ -61,6 +61,12 @@
   font-family: "Songti SC", serif;
 }
 .editorial-story .editorial-chapter-intro h2 span { color: var(--ed-accent); }
+.editorial-story #age-analysis-heading h2 {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: .1em;
+}
+.editorial-story #age-analysis-heading h2 > span { color: inherit; }
 .editorial-story #together-heading h2 { margin-bottom: 0; }
 .editorial-story .season-story #season-records { margin-top: clamp(.75rem, 2.5svh, 1.5rem); }
 @media (min-width: 781px) {
