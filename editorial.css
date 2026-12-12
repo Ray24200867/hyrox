@@ -419,8 +419,7 @@
   padding-inline-start: .45rem;
 }
 .editorial-story .category-legend small { color: var(--ed-muted); }
-@media (max-width: 480px) {
-  .editorial-story .age-count-svg {
+.editorial-story .age-count-svg {
   display: block;
   width: 100%;
   min-width: 31rem;
