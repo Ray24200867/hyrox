@@ -116,6 +116,18 @@
   font-size: 17px;
   font-variant-numeric: tabular-nums;
 }
+.editorial-story .season-chart .season-grid { opacity: .36; }
+.editorial-story .season-chart .season-grid:first-child { opacity: .8; }
+.editorial-story .season-chart .season-stroke {
+  stroke: url(#season-trend-gradient);
+  filter: drop-shadow(0 0 2px rgb(142 219 196 / .35));
+}
+.editorial-story .season-chart .season-end-dot {
+  fill: var(--dark);
+  stroke: var(--ed-accent);
+  stroke-width: 2.8;
+  filter: drop-shadow(0 0 3px rgb(185 239 92 / .5));
+}
 .editorial-story .season-tick { text-anchor: middle; }
 .editorial-story .season-annotation { pointer-events: none; }
 .editorial-story .season-annotation line {
@@ -454,21 +466,12 @@
   background: transparent;
   box-shadow: none;
 }
-.editorial-story .age-box-svg {
+.editorial-story .age-dot-chart {
   display: block;
   width: 100%;
-  min-width: 27rem;
+  min-width: 36rem;
   height: auto;
-  fill: var(--ed-text);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
 }
-.editorial-story .age-box-row { --box-color: var(--ed-mint); }
-.editorial-story .age-box-peak { --box-color: var(--ed-accent); }
-.editorial-story .age-box-whiskers { fill: none; stroke: var(--box-color); }
-.editorial-story .age-box-body { fill: var(--box-color); }
-.editorial-story .age-box-median { stroke: var(--dark); stroke-width: 2; }
-.editorial-story .age-box-peak text { fill: var(--box-color); font-weight: 700; }
 .editorial-story .finish-bin-core .age-column-bar { fill: var(--ed-accent); opacity: .68; }
 .editorial-story .finish-bin-peak :is(.age-column-bar, .age-column-count, .age-column-label) { fill: var(--ed-accent); }
 .editorial-story .finish-median-line {

@@ -5,6 +5,84 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const categoryTrack = story?.querySelector('.category-global');
 if (categoryTrack) mountCategoryTrack(categoryTrack);
 
+function drawAgeDots(canvas, groups) {
+  const context = canvas.getContext('2d');
+  if (!context) return;
+
+  const width = canvas.width;
+  const height = canvas.height;
+  const ratio = Math.min(window.devicePixelRatio || 1, 2.5);
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  const left = 104;
+  const right = 828;
+  const top = 32;
+  const rowHeight = 44;
+  const bottom = top + rowHeight * groups.length;
+  const binWidth = (right - left) / groups[0][2].length;
+  const columns = 29;
+  const maximum = Math.max(...groups.flatMap(group => group[2]));
+  const rise = 32 / Math.ceil(maximum / columns);
+  const radius = Math.min(.49, rise * .42);
+
+  context.font = '17px system-ui, sans-serif';
+  context.fillStyle = '#b4c1b4';
+  context.textAlign = 'right';
+  context.fillText('中位数 · 条数', width - 8, 18);
+  context.textAlign = 'center';
+
+  for (let minute = 60; minute <= 160; minute += 20) {
+    const x = left + (1 + (minute - 60) / 5) * binWidth;
+    context.strokeStyle = '#40514888';
+    context.beginPath();
+    context.moveTo(x, top);
+    context.lineTo(x, bottom);
+    context.stroke();
+    context.fillText(String(minute), x, bottom + 24);
+  }
+  context.fillText('完赛用时（分钟）', (left + right) / 2, bottom + 49);
+
+  for (const [row, [label, color, bins, median]] of groups.entries()) {
+    const baseline = top + (row + 1) * rowHeight - 4;
+    context.fillStyle = color;
+    context.textAlign = 'left';
+    context.fillText(label, 3, baseline - 12);
+    context.textAlign = 'right';
+    const total = bins.reduce((sum, count) => sum + count, 0);
+    context.fillText(`${median.toFixed(2)} · ${total.toLocaleString('en-US')}`, width - 8, baseline - 12);
+
+    context.beginPath();
+    for (const [bin, count] of bins.entries()) {
+      for (let dot = 0; dot < count; dot++) {
+        const x = left + binWidth * (bin + (dot % columns + .5) / columns);
+        const y = baseline - Math.floor(dot / columns) * rise;
+        context.moveTo(x + radius, y);
+        context.arc(x, y, radius, 0, 2 * Math.PI);
+      }
+    }
+    context.fill();
+
+    const medianX = left + (1 + (median - 60) / 5) * binWidth;
+    const markerY = baseline - 32;
+    context.strokeStyle = color;
+    context.beginPath();
+    context.moveTo(medianX, markerY + 6);
+    context.lineTo(medianX, baseline + 2);
+    context.stroke();
+    context.beginPath();
+    context.moveTo(medianX - 4, markerY);
+    context.lineTo(medianX + 4, markerY);
+    context.lineTo(medianX, markerY + 6);
+    context.closePath();
+    context.fill();
+  }
+}
+
+const ageDots = document.querySelector('.age-dot-chart');
+if (ageDots) drawAgeDots(ageDots, JSON.parse(document.querySelector('#age-dot-data').textContent));
+
 const seasonChart = document.querySelector('#season-records');
 const seasonStory = document.querySelector('.season-story');
 const seasonStage = seasonStory?.querySelector('.season-stage');
