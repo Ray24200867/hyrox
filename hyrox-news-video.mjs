@@ -1,142 +1,174 @@
-const previewDuration = 7000;
-const startupTimeout = 9000;
-let youtubeReady;
+const startupTimeout = 10000;
+const youtubeURL = 'https://www.youtube-nocookie.com/embed/';
+const vimeoURL = 'https://player.vimeo.com/video/';
 
-function loadYouTube() {
-  if (window.YT?.Player) return Promise.resolve(window.YT);
-  if (!youtubeReady) {
-    youtubeReady = new Promise((resolve, reject) => {
+function loadPlayerAPI(src, getAPI, readyCallback) {
+  let pending;
+  return () => {
+    if (getAPI()) return Promise.resolve(getAPI());
+    if (pending) return pending;
+    pending = new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      const timeout = setTimeout(fail, startupTimeout);
+      const timer = setTimeout(fail, startupTimeout);
       function fail() {
-        clearTimeout(timeout);
+        clearTimeout(timer);
         script.remove();
-        reject(new Error('YouTube player unavailable'));
+        reject(new Error('播放器加载失败'));
       }
-      window.onYouTubeIframeAPIReady = () => {
-        clearTimeout(timeout);
-        resolve(window.YT);
-      };
-      script.src = 'https://www.youtube.com/iframe_api';
+      function ready() {
+        if (!getAPI()) return fail();
+        clearTimeout(timer);
+        resolve(getAPI());
+      }
+      if (readyCallback) window[readyCallback] = ready;
+      else script.addEventListener('load', ready, { once: true });
       script.addEventListener('error', fail, { once: true });
+      script.src = src;
       document.head.append(script);
     }).catch(error => {
-      youtubeReady = undefined;
+      pending = undefined;
       throw error;
     });
-  }
-  return youtubeReady;
+    return pending;
+  };
+}
+
+const loadYouTube = loadPlayerAPI('https://www.youtube.com/iframe_api',
+  () => window.YT?.Player ? window.YT : undefined, 'onYouTubeIframeAPIReady');
+const loadVimeo = loadPlayerAPI('https://player.vimeo.com/api/player.js', () => window.Vimeo);
+
+function youTubePlayer(YT, frame) {
+  return new Promise((resolve, reject) => {
+    new YT.Player(frame, {
+      events: {
+        onReady({ target }) {
+          target.mute();
+          resolve({
+            play: () => target.playVideo(),
+            destroy: () => target.destroy(),
+          });
+        },
+        onError: reject,
+      },
+    });
+  });
+}
+
+function mountClip(clip, playback) {
+  const youtube = clip.link.dataset.provider === 'youtube';
+  const frame = document.createElement('iframe');
+  const src = new URL((youtube ? youtubeURL : vimeoURL) + clip.link.dataset.hyroxVideo);
+  src.search = new URLSearchParams(youtube
+    ? { enablejsapi: '1', origin: location.origin, playsinline: '1', autoplay: '0',
+      loop: '1', playlist: clip.link.dataset.hyroxVideo }
+    : { autoplay: '0', autopause: '0', loop: '1', muted: '1', playsinline: '1', dnt: '1' });
+  frame.src = src.href;
+  frame.title = clip.link.textContent.trim();
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  clip.link.replaceWith(frame);
+
+  const item = { clip, frame };
+  playback.items.push(item);
+  const provider = youtube ? loadYouTube() : loadVimeo();
+  return provider.then(async API => {
+    if (playback.stopped || !frame.isConnected) return;
+    if (youtube) item.player = await youTubePlayer(API, frame);
+    else {
+      const player = new API.Player(frame);
+      item.player = { play: () => player.play(), destroy: () => player.destroy() };
+      await player.ready();
+    }
+    if (playback.stopped) return item.player.destroy();
+    item.ready = true;
+  });
 }
 
 export function mountNewsVideos(intro) {
   const clips = [...intro.querySelectorAll('[data-hyrox-video]')].map(link => ({
-    link,
-    figure: link.closest('figure'),
-    visible: false,
+    link, figure: link.closest('figure'), visible: false,
   }));
+  const button = intro.querySelector('.hyrox-news-playback');
+  if (!button || !clips.length) return;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let nextClip = 0;
+  const required = clips.find(clip => clip.link.dataset.provider === 'youtube');
   let active;
-  let interacted = false;
+  let visible = false;
+  let optedIn = false;
+  let paused = false;
+  button.hidden = false;
+
+  function updateButton() {
+    button.textContent = active ? '暂停四段影片' : '静音播放四段影片';
+    button.setAttribute('aria-pressed', String(Boolean(active)));
+  }
 
   function stop() {
     if (!active) return;
     const previous = active;
     active = undefined;
+    previous.stopped = true;
     clearTimeout(previous.timer);
-    previous.frame.before(previous.clip.link);
-    previous.player?.destroy();
-    previous.frame.remove();
+    for (const { clip, frame, player } of previous.items) {
+      frame.before(clip.link);
+      if (player) Promise.resolve(player.destroy()).catch(() => {});
+      frame.remove();
+    }
+    updateButton();
   }
 
-  function advance(session) {
-    if (session !== active || !session.preview) return;
-    stop();
-    nextClip++;
-    sync();
-  }
+  async function start() {
+    if (active) return;
+    const playback = { items: [], stopped: false };
+    active = playback;
+    updateButton();
+    const all = Promise.allSettled(clips.map(clip => mountClip(clip, playback)));
+    const timeout = new Promise(resolve => { playback.timer = setTimeout(resolve, startupTimeout); });
+    await Promise.race([all, timeout]);
+    clearTimeout(playback.timer);
+    if (active !== playback) return;
 
-  function start(clip, preview, youtube) {
-    stop();
-    const frame = document.createElement('iframe');
-    frame.title = clip.link.textContent.trim();
-    const url = new URL('https://www.youtube-nocookie.com/embed/' + clip.link.dataset.hyroxVideo);
-    const params = { playsinline: '1', autoplay: preview ? '0' : '1' };
-    if (youtube) Object.assign(params, { enablejsapi: '1', origin: location.origin });
-    url.search = new URLSearchParams(params).toString();
-    frame.src = url.href;
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    frame.allowFullscreen = true;
-    const session = { clip, frame, preview };
-    active = session;
-    clip.link.replaceWith(frame);
-    if (!preview) {
-      frame.focus();
+    // Only the single YouTube embed uses that service's autoplay API.
+    const ready = playback.items.filter(item => item.ready);
+    for (const item of playback.items) {
+      if (item.ready) continue;
+      item.frame.replaceWith(item.clip.link);
+      if (item.player) Promise.resolve(item.player.destroy()).catch(() => {});
+    }
+    if (!ready.length) {
+      paused = true;
+      stop();
       return;
     }
-
-    session.timer = setTimeout(() => advance(session), startupTimeout);
-    session.player = new youtube.Player(frame, {
-      events: {
-        onReady(event) {
-          if (active !== session) return;
-          event.target.mute();
-          event.target.playVideo();
-        },
-        onStateChange(event) {
-          if (active !== session) return;
-          if (event.data === youtube.PlayerState.PLAYING && !session.playing) {
-            session.playing = true;
-            clearTimeout(session.timer);
-            session.timer = setTimeout(() => advance(session), previewDuration);
-          } else if (event.data === youtube.PlayerState.ENDED) {
-            advance(session);
-          } else if (event.data === youtube.PlayerState.PAUSED && session.playing) {
-            // Leave a reader-paused player in place and cancel the automatic sequence.
-            clearTimeout(session.timer);
-            session.preview = false;
-            interacted = true;
-          }
-        },
-        onAutoplayBlocked: () => advance(session),
-        onError: () => advance(session),
-      },
-    });
+    for (const item of ready) Promise.resolve(item.player.play()).catch(() => {});
   }
 
-  let loading = false;
   function sync() {
-    if (active && (!active.clip.visible || document.hidden || (active.preview && reducedMotion.matches))) stop();
-    const clip = clips[nextClip];
-    if (loading || active || interacted || !clip?.visible || document.hidden || reducedMotion.matches) return;
-    loading = true;
-    loadYouTube().then(youtube => {
-      loading = false;
-      if (!active && !interacted && clip.visible && !document.hidden && !reducedMotion.matches) {
-        start(clip, true, youtube);
-      }
-    }).catch(() => {
-      loading = false;
-      interacted = true;
-    });
+    const canPlay = visible && required?.visible && !document.hidden;
+    if (!canPlay || paused || (reducedMotion.matches && !optedIn)) {
+      stop();
+    } else {
+      start();
+    }
   }
 
-  const visible = new IntersectionObserver(entries => {
+  const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      const clip = clips.find(clip => clip.figure === entry.target);
-      clip.visible = entry.intersectionRatio >= .55;
+      if (entry.target === intro) visible = entry.isIntersecting;
+      else if (required) required.visible = entry.intersectionRatio >= .55;
     }
     sync();
-  }, { threshold: [.55] });
-  for (const clip of clips) {
-    visible.observe(clip.figure);
-    clip.link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      interacted = true;
-      start(clip, false);
-    });
-  }
+  }, { threshold: [0, .55] });
+  observer.observe(intro);
+  if (required) observer.observe(required.figure);
+
+  button.addEventListener('click', () => {
+    paused = Boolean(active);
+    optedIn = !paused;
+    if (paused) stop();
+    else if (visible && !document.hidden) start();
+  });
   document.addEventListener('visibilitychange', sync);
   reducedMotion.addEventListener('change', sync);
 }

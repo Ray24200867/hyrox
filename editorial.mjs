@@ -1,4 +1,4 @@
-import { mountNewsVideos } from './hyrox-news-video.mjs';
+import { mountNewsVideos } from './hyrox-news-video.mjs?v=2';
 import { mountCategoryTrack } from './category-track.mjs?v=5';
 import { mountSeasonEightResults } from './season-eight-results.mjs?v=3';
 
