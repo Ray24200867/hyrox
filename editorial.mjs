@@ -5,145 +5,6 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const categoryTrack = story?.querySelector('.category-global');
 if (categoryTrack) mountCategoryTrack(categoryTrack);
 
-function mountAgeDots(chart, groups) {
-  const width = 1220;
-  const left = 32;
-  const right = 1188;
-  const binWidth = (right - left) / groups[0][2].length;
-  const pitch = 3.8;
-  const columns = Math.floor((binWidth - 1) / pitch);
-  const radius = 1.4;
-  const ratio = Math.min(window.devicePixelRatio || 1, 2.5);
-  const tickMinutes = [60, 80, 100, 120, 140, 160];
-  const minuteX = minute => left + (1 + (minute - 60) / 5) * binWidth;
-  const rowsPerCanvas = 100;
-  const totals = Array(groups[0][2].length).fill(0);
-  const bands = new Map();
-  const colorByIndex = groups.map(group => group[1]);
-  const legend = chart.closest('figure').querySelector('.age-dot-legend');
-
-  for (const [index, [label, color, bins, median]] of groups.entries()) {
-    const item = document.createElement('li');
-    item.style.setProperty('--dot-color', color);
-    item.append(document.createTextNode(label));
-    const stat = document.createElement('span');
-    stat.className = 'age-dot-median';
-    stat.textContent = `· ${median.toFixed(2)} 分`;
-    item.append(stat);
-    legend.append(item);
-
-    for (const [bin, count] of bins.entries()) {
-      const startX = left + (bin + .5) * binWidth - (columns - 1) * pitch / 2;
-      const offset = totals[bin];
-      for (let n = 0; n < count; n++) {
-        const position = offset + n;
-        const row = Math.floor(position / columns);
-        const band = Math.floor(row / rowsPerCanvas);
-        if (!bands.has(band)) bands.set(band, new Map());
-        const stacks = bands.get(band);
-        if (!stacks.has(index)) stacks.set(index, []);
-        stacks.get(index).push([startX + (position % columns) * pitch, row % rowsPerCanvas, (position * 1.61 + bin * 2.4) % (2 * Math.PI)]);
-      }
-      totals[bin] += count;
-    }
-  }
-
-  function createCanvas(height) {
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    canvas.setAttribute('aria-hidden', 'true');
-    const context = canvas.getContext('2d');
-    chart.append(canvas);
-    context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
-    context.font = '14px system-ui, sans-serif';
-    context.textBaseline = 'middle';
-    return { canvas, context };
-  }
-
-  function drawAxis(atTop) {
-    const { context } = createCanvas(atTop ? 25 : 44);
-    context.fillStyle = '#b4c1b4';
-    context.textAlign = 'center';
-    for (const minute of tickMinutes) context.fillText(String(minute), minuteX(minute), 12);
-    if (!atTop) context.fillText('完赛用时（分钟）', (left + right) / 2, 34);
-  }
-
-  const animations = new Map();
-  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-    for (const entry of entries) animations.get(entry.target)(entry.isIntersecting);
-  }) : null;
-  drawAxis(true);
-  const totalRows = Math.ceil(Math.max(...totals) / columns);
-
-  for (let band = Math.ceil(totalRows / rowsPerCanvas) - 1; band >= 0; band--) {
-    const rows = Math.min(rowsPerCanvas, totalRows - band * rowsPerCanvas);
-    const height = rows * pitch;
-    const { canvas, context } = createCanvas(height);
-    const stacks = bands.get(band);
-
-    function draw(elapsed = 0, strength = 0) {
-      context.clearRect(0, 0, width, height);
-      context.strokeStyle = '#40514888';
-      context.beginPath();
-      for (const minute of tickMinutes) {
-        const x = minuteX(minute);
-        context.moveTo(x, 0);
-        context.lineTo(x, height);
-      }
-      context.stroke();
-
-      const amplitude = .22 * strength;
-      for (const [index, dots] of stacks) {
-        context.fillStyle = colorByIndex[index];
-        context.beginPath();
-        for (const [cx, row, phase] of dots) {
-          const cy = height - (row + .5) * pitch;
-          const x = amplitude ? cx + amplitude * Math.sin(phase + elapsed * .018) : cx;
-          const y = amplitude ? cy + amplitude * Math.cos(phase * 1.23 + elapsed * .021) : cy;
-          context.moveTo(x + radius, y);
-          context.arc(x, y, radius, 0, 2 * Math.PI);
-        }
-        context.fill();
-      }
-    }
-
-    let frame = 0;
-    let visible = false;
-    function play(inView) {
-      visible = inView;
-      cancelAnimationFrame(frame);
-      draw();
-      if (!visible || reducedMotion.matches) return;
-      const start = performance.now();
-      let last = start;
-      function animate(now) {
-        const elapsed = now - start;
-        if (elapsed >= 4300) {
-          draw();
-          return;
-        }
-        if (now - last >= 42) {
-          last = now;
-          draw(elapsed, Math.min(1, (4300 - elapsed) / 450));
-        }
-        frame = requestAnimationFrame(animate);
-      }
-      frame = requestAnimationFrame(animate);
-    }
-
-    draw();
-    animations.set(canvas, play);
-    observer?.observe(canvas);
-    reducedMotion.addEventListener('change', () => play(visible));
-  }
-
-  drawAxis(false);
-}
-
-const ageDots = document.querySelector('.age-dot-chart');
-if (ageDots) mountAgeDots(ageDots, JSON.parse(document.querySelector('#age-dot-data').textContent));
-
 const seasonChart = document.querySelector('#season-records');
 const seasonStory = document.querySelector('.season-story');
 const seasonStage = seasonStory?.querySelector('.season-stage');
@@ -173,8 +34,9 @@ function updateSeasons(viewport) {
   const bounds = seasonStory.getBoundingClientRect();
   if (bounds.top > viewport || bounds.bottom < 0) return;
   const progress = progressBetween(-bounds.top, 0, bounds.height - seasonStage.offsetHeight);
-  seasonStage.style.setProperty('--growth-copy', progressBetween(progress, .045, .16));
-  seasonStage.style.setProperty('--growth-opacity', 1 - progressBetween(progress, .26, .39));
+  const growthEnter = 1 - progressBetween(bounds.top, viewport * .48, viewport * .86);
+  seasonStage.style.setProperty('--growth-enter', growthEnter);
+  seasonStage.style.setProperty('--growth-opacity', growthEnter * (1 - progressBetween(progress, .26, .39)));
   seasonStage.style.setProperty('--events-opacity', progressBetween(progress, .39, .53));
   if (progress >= .53) seasonEvents.classList.add('season-events-playing');
   if (progress < .39) seasonEvents.classList.remove('season-events-playing');
