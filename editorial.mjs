@@ -123,6 +123,11 @@ if (story && 'IntersectionObserver' in window) {
     reveal.observe(element);
   }
 
+  const ageDotVisibility = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) target.classList.toggle('age-dots-in-view', isIntersecting);
+  });
+  for (const row of story.querySelectorAll('.age-bar-row')) ageDotVisibility.observe(row);
+
   function schedule() {
     if (!pending) {
       pending = true;

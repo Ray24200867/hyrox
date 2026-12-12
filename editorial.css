@@ -499,8 +499,8 @@
 .editorial-story .age-bars {
   --age-time-label-width: clamp(4.25rem, 9vw, 6.4rem);
   --age-count-label-width: clamp(3.2rem, 7vw, 4.9rem);
-  --age-dot-size: clamp(.45px, .06vw, .74px);
-  --age-dot-spacing: clamp(2.5px, .23vw, 3.7px);
+  --age-dot-size: clamp(1px, .12vw, 1.45px);
+  --age-dot-spacing: clamp(5px, .47vw, 7.25px);
   display: grid;
   gap: .35rem;
 }
@@ -534,20 +534,35 @@
   flex: var(--segment-count) 1 0;
   min-width: 0;
   position: relative;
-  background: color-mix(in srgb, var(--age-color) 79%, var(--dark));
+  background: color-mix(in srgb, var(--age-color) 10%, transparent);
 }
+.editorial-story .age-bar-segment:nth-child(3n + 2) { --age-dot-phase: -.17s; }
+.editorial-story .age-bar-segment:nth-child(3n) { --age-dot-phase: -.33s; }
+.editorial-story .age-bar-segment::before,
 .editorial-story .age-bar-segment::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle, var(--age-color) var(--age-dot-size), transparent calc(var(--age-dot-size) + .32px));
-  background-size: var(--age-dot-spacing) var(--age-dot-spacing);
+  --age-dot-origin-x: 0px;
+  --age-dot-origin-y: 0px;
+  background-image: radial-gradient(circle, var(--age-color) var(--age-dot-size), transparent calc(var(--age-dot-size) + .4px));
+  background-size: var(--age-dot-spacing) calc(2 * var(--age-dot-spacing));
+  background-position: var(--age-dot-origin-x) var(--age-dot-origin-y);
   pointer-events: none;
 }
-.editorial-story.editorial-live .age-times.editorial-seen .age-bar-segment::after { animation: age-bar-dot-shiver .42s ease-in-out 6; }
+.editorial-story .age-bar-segment::after {
+  --age-dot-origin-x: calc(var(--age-dot-spacing) / 2);
+  --age-dot-origin-y: var(--age-dot-spacing);
+}
+.editorial-story.editorial-live .age-dots-in-view .age-bar-segment::before {
+  animation: age-bar-dot-shiver .58s ease-in-out var(--age-dot-phase, 0s) infinite;
+}
+.editorial-story.editorial-live .age-dots-in-view .age-bar-segment::after {
+  animation: age-bar-dot-shiver .72s ease-in-out calc(var(--age-dot-phase, 0s) - .25s) infinite reverse;
+}
 @keyframes age-bar-dot-shiver {
-  25% { background-position: .45px -.28px; }
-  75% { background-position: -.38px .32px; }
+  25% { background-position: calc(var(--age-dot-origin-x) + .95px) calc(var(--age-dot-origin-y) - .75px); }
+  75% { background-position: calc(var(--age-dot-origin-x) - .85px) calc(var(--age-dot-origin-y) + .65px); }
 }
 .editorial-story .finish-bin-core .age-column-bar { fill: var(--ed-accent); opacity: .68; }
 .editorial-story .finish-bin-peak :is(.age-column-bar, .age-column-count, .age-column-label) { fill: var(--ed-accent); }
