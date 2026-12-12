@@ -879,6 +879,7 @@
   overflow: hidden;
   background: #121911;
 }
+.hyrox-news-intro + .opening { margin-top: 0; }
 .hyrox-news-backdrop {
   position: absolute;
   inset: -6%;
