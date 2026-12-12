@@ -1,4 +1,4 @@
-const width = 720;
+const width = 784;
 const height = 420;
 const center = { x: 360, y: 209 };
 const outer = { x: 321, y: 137 };
@@ -11,7 +11,7 @@ const shareLabels = [
   { x: 351, y: 389 },
   { x: 338, y: 31 },
   { x: 650, y: 103, textColor: '#91ba76' },
-  { x: 663, y: 296, elbow: [705, 238], textColor: '#a6aea1' },
+  { x: 701, beside: true, textColor: '#a6aea1' },
 ];
 // Tight crops remove the transparent padding in the reusable station artwork.
 const poses = [
@@ -144,7 +144,6 @@ function drawTrack(context, sectors, focus) {
 function drawShareLabels(context, sectors) {
   context.save();
   context.font = '700 26px Arial, sans-serif';
-  context.textAlign = 'center';
   context.textBaseline = 'middle';
   context.lineWidth = 1.5;
   for (const [index, label] of shareLabels.entries()) {
@@ -153,16 +152,20 @@ function drawShareLabels(context, sectors) {
     const text = sector.share + '%';
     const color = label.textColor ?? sector.color;
 
+    const y = label.beside ? anchor.y : label.y;
+    const lineEnd = label.beside
+      ? [label.x - 6, y]
+      : [label.x, y + (anchor.y > y ? 17 : -15)];
+
     context.beginPath();
     context.moveTo(anchor.x, anchor.y);
-    if (label.elbow) context.lineTo(...label.elbow);
-    const labelEdge = label.y + (anchor.y > label.y ? 17 : -15);
-    context.lineTo(label.x, labelEdge);
+    context.lineTo(...lineEnd);
     context.strokeStyle = color;
     context.stroke();
 
     context.fillStyle = color;
-    context.fillText(text, label.x, label.y + 1);
+    context.textAlign = label.beside ? 'left' : 'center';
+    context.fillText(text, label.x, y + 1);
   }
   context.restore();
 }
