@@ -12,7 +12,7 @@ syncMotion();
 const introNames=['滑雪机 / SkiErg','推雪橇 / Sled Push','拉雪橇 / Sled Pull','波比跳远 / Burpee Broad Jump','划船机 / Rowing','农夫行走 / Farmers Carry','沙袋弓步 / Sandbag Lunges','墙球 / Wall Balls'];
 function introStageImage(index, animated){
  const variant=animated?'':'-still';
- const version=index===1&&animated?'?v=2':'';
+ const version=animated&&(index===1||index===6)?'?v=2':'';
  return `assets/intro/solo-stage-${index+1}${variant}.webp${version}`;
 }
 function setIntroStage(index,force=false){

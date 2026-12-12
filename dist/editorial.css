@@ -30,7 +30,7 @@
 .editorial-story #together-heading {
   display: grid;
   align-items: end;
-  min-height: clamp(14rem, 42svh, 26rem);
+  min-height: clamp(6rem, 17svh, 10rem);
   margin-bottom: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
