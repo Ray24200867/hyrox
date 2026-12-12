@@ -5,12 +5,12 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const categoryTrack = story?.querySelector('.category-global');
 if (categoryTrack) mountCategoryTrack(categoryTrack);
 
-function drawAgeDots(canvas, groups) {
+function drawAgeDots(canvas, groups, recordsPerDot) {
   const context = canvas.getContext('2d');
   if (!context) return;
 
-  const width = canvas.width;
-  const height = canvas.height;
+  const width = 980;
+  const height = 710;
   const ratio = Math.min(window.devicePixelRatio || 1, 2.5);
   canvas.width = Math.round(width * ratio);
   canvas.height = Math.round(height * ratio);
@@ -22,10 +22,12 @@ function drawAgeDots(canvas, groups) {
   const rowHeight = 44;
   const bottom = top + rowHeight * groups.length;
   const binWidth = (right - left) / groups[0][2].length;
-  const columns = 29;
+  const individual = recordsPerDot === 1;
+  const columns = individual ? 29 : 10;
   const maximum = Math.max(...groups.flatMap(group => group[2]));
-  const rise = 32 / Math.ceil(maximum / columns);
-  const radius = Math.min(.49, rise * .42);
+  const rows = Math.ceil(maximum / (recordsPerDot * columns));
+  const rise = 28 / Math.max(1, rows);
+  const radius = individual ? .69 : Math.min(1.38, binWidth / columns * .44, rise * .44);
 
   context.font = '17px system-ui, sans-serif';
   context.fillStyle = '#b4c1b4';
@@ -53,16 +55,32 @@ function drawAgeDots(canvas, groups) {
     const total = bins.reduce((sum, count) => sum + count, 0);
     context.fillText(`${median.toFixed(2)} · ${total.toLocaleString('en-US')}`, width - 8, baseline - 12);
 
+    const remainders = [];
     context.beginPath();
     for (const [bin, count] of bins.entries()) {
-      for (let dot = 0; dot < count; dot++) {
-        const x = left + binWidth * (bin + (dot % columns + .5) / columns);
-        const y = baseline - Math.floor(dot / columns) * rise;
+      const full = Math.floor(count / recordsPerDot);
+      const remainder = count % recordsPerDot;
+      const xAt = dot => left + binWidth * (bin + (dot % columns + .5) / columns);
+      const yAt = dot => baseline - Math.floor(dot / columns) * rise;
+
+      for (let dot = 0; dot < full; dot++) {
+        const x = xAt(dot);
+        const y = yAt(dot);
         context.moveTo(x + radius, y);
         context.arc(x, y, radius, 0, 2 * Math.PI);
       }
+      if (remainder) remainders.push([xAt(full), yAt(full)]);
     }
     context.fill();
+
+    context.strokeStyle = color;
+    context.lineWidth = .8;
+    context.beginPath();
+    for (const [x, y] of remainders) {
+      context.moveTo(x + radius, y);
+      context.arc(x, y, radius, 0, 2 * Math.PI);
+    }
+    context.stroke();
 
     const medianX = left + (1 + (median - 60) / 5) * binWidth;
     const markerY = baseline - 32;
@@ -81,7 +99,19 @@ function drawAgeDots(canvas, groups) {
 }
 
 const ageDots = document.querySelector('.age-dot-chart');
-if (ageDots) drawAgeDots(ageDots, JSON.parse(document.querySelector('#age-dot-data').textContent));
+if (ageDots) {
+  const groups = JSON.parse(document.querySelector('#age-dot-data').textContent);
+  const toggle = document.querySelector('#age-dot-individual');
+  const key = document.querySelector('#age-dot-key');
+
+  function renderAgeDots() {
+    drawAgeDots(ageDots, groups, toggle.checked ? 1 : 20);
+    key.textContent = toggle.checked ? '每个圆点 = 1 条完赛记录' : '实心圆点 = 20 条 · 空心圆点 = 不足 20 条';
+  }
+
+  toggle.addEventListener('change', renderAgeDots);
+  renderAgeDots();
+}
 
 const seasonChart = document.querySelector('#season-records');
 const seasonStory = document.querySelector('.season-story');

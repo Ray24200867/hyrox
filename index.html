@@ -120,7 +120,7 @@
     <p>比赛采用<strong>“1 公里跑步 + 1 个功能性训练站”</strong>的固定模式，循环 8 次，累计完成 8 公里跑步和 8 个功能站。选手按组别以总完赛时间进行全球排名。</p>
   </div>
 </div><div class="format-scroll"><div class="format-visual"><div class="format-visual-heading"><span id="intro-counter">01 / 08</span><span id="intro-station-name">滑雪机 / SkiErg</span></div><div class="intro-stage-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><img id="intro-race-image" src="assets/intro/solo-stage-1.webp" alt="第一站滑雪机动作，所在轨道亮起绿色" width="840" height="720"><p class="intro-running-note">每站前跑 1 km · 共 8 km + 8 站器械</p><p class="intro-scroll-hint">继续向下滑动，进入下一站</p></div><div class="format-steps"><article class="format-step" data-intro-stage="0"><div class="format-card"><p class="eyebrow">PART 01 / 08 · 先跑 1 公里</p><h3>滑雪机<span>SkiErg</span></h3><p class="format-distance">1,000 米</p><p>選手雙手反覆向下拉動手柄，模擬滑雪動作，完成1,000米。器械設有10個阻力檔位，可自行調節。檔位越高，拉動時越費力，但不代表滑行速度越快。</p></div></article><article class="format-step" data-intro-stage="1"><div class="format-card"><p class="eyebrow">PART 02 / 08 · 先跑 1 公里</p><h3>推雪橇<span>Sled Push</span></h3><p class="format-distance">50 米</p><p>分為四段，每段 12.5 米。整個雪橇必須越過指定線後才能轉向。</p></div></article><article class="format-step" data-intro-stage="2"><div class="format-card"><p class="eyebrow">PART 03 / 08 · 先跑 1 公里</p><h3>拉雪橇<span>Sled Pull</span></h3><p class="format-distance">50 米</p><h4>抓住长绳，把雪橇拉过来。</h4><p>与上一站的“推”相反，这一站利用绳索，把负重雪橇拉向自己。</p></div></article><article class="format-step" data-intro-stage="3"><div class="format-card"><p class="eyebrow">PART 04 / 08 · 先跑 1 公里</p><h3>波比跳远<span>Burpee Broad Jump</span></h3><p class="format-distance">80 米</p><h4>伏地、起身，再向前跳。</h4><p>累计完成 80 米。</p></div></article><article class="format-step" data-intro-stage="4"><div class="format-card"><p class="eyebrow">PART 05 / 08 · 先跑 1 公里</p><h3>划船机<span>Rowing</span></h3><p class="format-distance">1,000 米</p><p>双脚固定在踏板上，配合蹬腿、身体后移与拉动把手，让机器累计记录 1,000 米距离。</p></div></article><article class="format-step" data-intro-stage="5"><div class="format-card"><p class="eyebrow">PART 06 / 08 · 先跑 1 公里</p><h3>农夫行走<span>Farmers Carry</span></h3><p class="format-distance">200 米</p><p>双手分别提起一只壶铃，带着重量沿规定路线行走，累计完成 200 米。</p></div></article><article class="format-step" data-intro-stage="6"><div class="format-card"><p class="eyebrow">PART 07 / 08 · 先跑 1 公里</p><h3>沙袋弓步<span>Sandbag Lunges</span></h3><p class="format-distance">100 米</p><p>沙袋放在肩背部，交替向前迈步并下沉身体，以弓步走的方式沿赛道前进，累计完成 100 米。</p></div></article><article class="format-step" data-intro-stage="7"><div class="format-card"><p class="eyebrow">PART 08 / 08 · 先跑 1 公里</p><h3>墙球<span>Wall Balls</span></h3><p class="format-distance">100 次</p><p>双手持药球下蹲，起身时将球向上抛向墙上的目标，再接回继续。累计完成 100 次。</p></div></article></div></div></section>
-<link rel="stylesheet" href="editorial.css?v=26">
+<link rel="stylesheet" href="editorial.css?v=27">
 <section class="editorial-story" id="together" aria-labelledby="together-heading">
 <header class="editorial-chapter-intro section-pad editorial-reveal" id="together-heading"><div class="format-intro-copy"><h2 data-manuscript="0">二、超57万条官方成绩背后的<span>HYROX大众化浪潮</span></h2></div></header>
 <div class="season-story">
@@ -397,13 +397,17 @@
     <figure class="editorial-chart age-times" aria-labelledby="finish-time-by-age-title">
       <h3 id="finish-time-by-age-title">各年龄组的完赛时间分布</h3>
       <p class="editorial-group-label">第 6 赛季全球单人公开组（Open） · 51,698 条成绩</p>
+      <div class="age-dot-controls">
+        <span id="age-dot-key">实心圆点 = 20 条 · 空心圆点 = 不足 20 条</span>
+        <label><input id="age-dot-individual" type="checkbox"> 逐条显示</label>
+      </div>
       <div class="age-chart-scroll" role="region" tabindex="0" aria-label="各年龄组完赛用时堆叠点图">
-        <canvas class="age-dot-chart" width="980" height="710" role="img" aria-labelledby="finish-time-by-age-title" aria-describedby="age-dot-desc"></canvas>
+        <canvas class="age-dot-chart" width="980" height="710" role="img" aria-labelledby="finish-time-by-age-title" aria-describedby="age-dot-key age-dot-desc"></canvas>
       </div>
       <p class="sr-only" id="age-dot-desc">16–24：3,719 条，中位数 88.67 分钟。25–29：8,635 条，中位数 86.97 分钟。30–34：11,720 条，中位数 86.93 分钟。35–39：10,595 条，中位数 87.93 分钟。40–44：8,044 条，中位数 89.61 分钟。45–49：4,545 条，中位数 92.18 分钟。50–54：2,598 条，中位数 94.13 分钟。55–59：1,163 条，中位数 97.48 分钟。60–64：498 条，中位数 100.40 分钟。65–69：103 条，中位数 107.48 分钟。70–74：29 条，中位数 122.78 分钟。75–79：3 条，中位数 126.78 分钟。80–84：1 条，中位数 128.70 分钟。未列年龄：45 条，中位数 93.48 分钟。</p>
       <script type="application/json" id="age-dot-data">[["16–24","#9ead92",[13,62,205,317,433,452,522,416,352,247,210,141,115,53,50,45,30,15,12,2,11,16],88.67],["25–29","#83dace",[30,158,407,827,1136,1245,1199,972,822,542,399,275,186,134,82,67,43,30,24,15,13,29],86.97],["30–34","#c4f462",[40,247,644,1117,1474,1669,1625,1264,1040,776,523,387,282,181,119,96,72,55,34,21,16,38],86.93],["35–39","#dfa891",[35,177,555,903,1299,1508,1403,1171,1028,687,549,372,263,186,132,96,87,44,30,14,12,44],87.93],["40–44","#90acd0",[8,98,327,635,871,1063,1115,941,769,626,428,323,253,141,133,84,59,42,34,24,15,55],89.61],["45–49","#c7a8d6",[1,21,101,249,466,574,605,558,506,371,306,226,154,107,78,56,50,27,25,16,15,33],92.18],["50–54","#e4c87d",[0,10,52,114,229,279,337,348,274,247,201,134,89,81,55,45,25,19,19,10,8,22],94.13],["55–59","#73b696",[1,0,10,30,87,102,128,150,132,116,82,90,66,44,43,26,15,9,9,9,2,12],97.48],["60–64","#e5a98a",[0,0,0,10,20,38,57,55,65,57,41,33,27,18,14,21,9,12,3,7,4,7],100.4],["65–69","#a0abd2",[0,0,0,0,4,5,10,11,7,8,12,11,7,9,3,4,3,0,1,3,1,4],107.48],["70–74","#a0c1a5",[0,0,0,0,0,0,0,3,0,3,2,0,4,4,5,1,3,3,0,0,0,1],122.78],["75–79","#c6b09a",[0,0,0,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0],126.78],["80–84","#dbb9d4",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0],128.7],["未列年龄","#8c9690",[0,1,5,3,1,3,5,5,2,4,7,4,1,1,1,1,0,0,0,0,1,0],93.48]]</script>
       <p class="age-scroll-hint">横向滑动查看完整时间轴和中位数</p>
-      <figcaption>每个点代表一条完赛记录。横轴每 5 分钟一组，低于 60 分钟和 160 分钟及以上分别合并。每行倒三角标示该组中位数。来源为第 6 赛季全球成绩工作簿，筛选总用时大于零的 Open 组成绩。</figcaption>
+      <figcaption>横轴每 5 分钟一组，低于 60 分钟和 160 分钟及以上分别合并。每行倒三角标示该组中位数。来源为第 6 赛季全球成绩工作簿，筛选总用时大于零的 Open 组成绩。</figcaption>
     </figure>
   </div>
   <div class="editorial-steps"><div class="editorial-intro" aria-hidden="true"></div>
@@ -413,7 +417,7 @@
 <p class="editorial-prose editorial-reveal">热度攀升的同时，受访专家也提醒大众警惕“跟风参赛”带来的身体风险。林思瀚指出，赛事将心肺耐力与下肢推拉、爆发力动作叠加，一旦动作模式不标准或恢复不足，身体便会通过其他关节代偿，进而增加伤病概率。Terry Lam结合执教经验补充，膝关节、脚踝与下背部是新手最易出现劳损的部位，若赛前缺乏基础肌群训练，后半程疲劳导致动作变形时风险尤为突出。</p>
 <p class="editorial-prose editorial-reveal">对于没有严苛关门时间的大众组别而言，如何判断进退同样考验参赛者的自我认知。Jason Lee认为，多数普通参赛者的目标本就是完赛与自我检验，而非争夺职业席位，“听懂身体发出的信号，在状态异常时果断放慢甚至退赛，才是参与这类耐力赛事应有的常识”。</p>
 </section>
-<script type="module" src="editorial.mjs?v=9"></script>
+<script type="module" src="editorial.mjs?v=10"></script>
 </main>
 <footer class="section-pad" id="methods" aria-labelledby="methods-title">
   <div class="methods-content">

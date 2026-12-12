@@ -466,6 +466,17 @@
   background: transparent;
   box-shadow: none;
 }
+.editorial-story .age-dot-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+  margin: .65rem 0;
+  color: var(--ed-muted);
+  font-size: .82rem;
+}
+.editorial-story .age-dot-controls label { color: var(--ed-text); cursor: pointer; }
+.editorial-story .age-dot-controls input { accent-color: var(--ed-accent); }
 .editorial-story .age-dot-chart {
   display: block;
   width: 100%;
