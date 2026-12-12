@@ -54,8 +54,9 @@ function updateSeasons(viewport) {
   const bounds = seasonStory.getBoundingClientRect();
   if (bounds.top > viewport || bounds.bottom < 0) return;
   const progress = progressBetween(-bounds.top, 0, bounds.height - seasonStage.offsetHeight);
-  const growthEnter = 1 - progressBetween(bounds.top, viewport * .15, viewport * .60);
-  const copyEnter = 1 - progressBetween(bounds.top, -viewport * .16, viewport * .06);
+  const chartTop = bounds.top + seasonChart.offsetTop;
+  const growthEnter = 1 - progressBetween(chartTop, viewport * .15, viewport * .60);
+  const copyEnter = 1 - progressBetween(chartTop, -viewport * .16, viewport * .06);
   seasonStage.style.setProperty('--growth-copy', copyEnter);
   seasonStage.style.setProperty('--growth-enter', growthEnter);
   seasonStage.style.setProperty('--growth-opacity', growthEnter * (1 - progressBetween(progress, .26, .39)));
