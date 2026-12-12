@@ -466,7 +466,33 @@
   width: min(100% - clamp(1.5rem, 4vw, 4rem), 76rem);
   margin: clamp(2.5rem, 5vw, 4.5rem) auto;
 }
-.editorial-story .age-dot-chart { min-width: 920px; }
+.editorial-story .age-dot-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: .3rem .75rem;
+  margin: .65rem 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: .76rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.editorial-story .age-dot-legend li {
+  display: flex;
+  align-items: center;
+  gap: .33rem;
+  white-space: nowrap;
+}
+.editorial-story .age-dot-legend li::before {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  flex: 0 0 .55rem;
+  border-radius: 50%;
+  background: var(--dot-color);
+}
+.editorial-story .age-dot-median { color: var(--ed-muted); }
+.editorial-story .age-dot-chart { min-width: 960px; }
 .editorial-story .age-dot-chart canvas {
   display: block;
   width: 100%;

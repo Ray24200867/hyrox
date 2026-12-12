@@ -6,16 +6,47 @@ const categoryTrack = story?.querySelector('.category-global');
 if (categoryTrack) mountCategoryTrack(categoryTrack);
 
 function mountAgeDots(chart, groups) {
-  const width = 980;
-  const left = 66;
-  const right = 866;
+  const width = 1220;
+  const left = 32;
+  const right = 1188;
   const binWidth = (right - left) / groups[0][2].length;
-  const pitch = 4.2;
+  const pitch = 3.8;
   const columns = Math.floor((binWidth - 1) / pitch);
-  const radius = 1.55;
+  const radius = 1.4;
   const ratio = Math.min(window.devicePixelRatio || 1, 2.5);
   const tickMinutes = [60, 80, 100, 120, 140, 160];
   const minuteX = minute => left + (1 + (minute - 60) / 5) * binWidth;
+  const rowsPerCanvas = 100;
+  const totals = Array(groups[0][2].length).fill(0);
+  const bands = new Map();
+  const colorByIndex = groups.map(group => group[1]);
+  const legend = chart.closest('figure').querySelector('.age-dot-legend');
+
+  for (const [index, [label, color, bins, median]] of groups.entries()) {
+    const item = document.createElement('li');
+    item.style.setProperty('--dot-color', color);
+    item.append(document.createTextNode(label));
+    const stat = document.createElement('span');
+    stat.className = 'age-dot-median';
+    stat.textContent = `· ${median.toFixed(2)} 分`;
+    item.append(stat);
+    legend.append(item);
+
+    for (const [bin, count] of bins.entries()) {
+      const startX = left + (bin + .5) * binWidth - (columns - 1) * pitch / 2;
+      const offset = totals[bin];
+      for (let n = 0; n < count; n++) {
+        const position = offset + n;
+        const row = Math.floor(position / columns);
+        const band = Math.floor(row / rowsPerCanvas);
+        if (!bands.has(band)) bands.set(band, new Map());
+        const stacks = bands.get(band);
+        if (!stacks.has(index)) stacks.set(index, []);
+        stacks.get(index).push([startX + (position % columns) * pitch, row % rowsPerCanvas, (position * 1.61 + bin * 2.4) % (2 * Math.PI)]);
+      }
+      totals[bin] += count;
+    }
+  }
 
   function createCanvas(height) {
     const canvas = document.createElement('canvas');
@@ -31,16 +62,11 @@ function mountAgeDots(chart, groups) {
   }
 
   function drawAxis(atTop) {
-    const { context } = createCanvas(atTop ? 32 : 42);
+    const { context } = createCanvas(atTop ? 25 : 44);
     context.fillStyle = '#b4c1b4';
     context.textAlign = 'center';
     for (const minute of tickMinutes) context.fillText(String(minute), minuteX(minute), 12);
-    if (atTop) {
-      context.textAlign = 'right';
-      context.fillText('中位数 · 条数', width - 3, 12);
-    } else {
-      context.fillText('完赛用时（分钟）', (left + right) / 2, 32);
-    }
+    if (!atTop) context.fillText('完赛用时（分钟）', (left + right) / 2, 34);
   }
 
   const animations = new Map();
@@ -48,23 +74,13 @@ function mountAgeDots(chart, groups) {
     for (const entry of entries) animations.get(entry.target)(entry.isIntersecting);
   }) : null;
   drawAxis(true);
+  const totalRows = Math.ceil(Math.max(...totals) / columns);
 
-  for (const [row, [label, color, bins, median]] of groups.entries()) {
-    const rows = Math.ceil(Math.max(...bins) / columns);
-    const height = Math.max(27, (rows - 1) * pitch + 21);
+  for (let band = Math.ceil(totalRows / rowsPerCanvas) - 1; band >= 0; band--) {
+    const rows = Math.min(rowsPerCanvas, totalRows - band * rowsPerCanvas);
+    const height = rows * pitch;
     const { canvas, context } = createCanvas(height);
-    const baseline = height - 6;
-    const dots = [];
-    for (const [bin, count] of bins.entries()) {
-      const start = left + binWidth * (bin + .5) - (columns - 1) * pitch / 2;
-      for (let index = 0; index < count; index++) {
-        dots.push([
-          start + (index % columns) * pitch,
-          baseline - Math.floor(index / columns) * pitch,
-          row * 1.83 + bin * 2.4 + index * 1.61
-        ]);
-      }
-    }
+    const stacks = bands.get(band);
 
     function draw(elapsed = 0, strength = 0) {
       context.clearRect(0, 0, width, height);
@@ -77,35 +93,19 @@ function mountAgeDots(chart, groups) {
       }
       context.stroke();
 
-      context.fillStyle = color;
-      context.textAlign = 'right';
-      context.fillText(label, left - 8, 12);
-      context.fillText(`${median.toFixed(2)} · ${dots.length.toLocaleString('en-US')}`, width - 3, 12);
-
-      const amplitude = .28 * strength;
-      context.beginPath();
-      for (const [cx, cy, phase] of dots) {
-        const x = amplitude ? cx + amplitude * Math.sin(phase + elapsed * .018) : cx;
-        const y = amplitude ? cy + amplitude * Math.cos(phase * 1.23 + elapsed * .021) : cy;
-        context.moveTo(x + radius, y);
-        context.arc(x, y, radius, 0, 2 * Math.PI);
+      const amplitude = .22 * strength;
+      for (const [index, dots] of stacks) {
+        context.fillStyle = colorByIndex[index];
+        context.beginPath();
+        for (const [cx, row, phase] of dots) {
+          const cy = height - (row + .5) * pitch;
+          const x = amplitude ? cx + amplitude * Math.sin(phase + elapsed * .018) : cx;
+          const y = amplitude ? cy + amplitude * Math.cos(phase * 1.23 + elapsed * .021) : cy;
+          context.moveTo(x + radius, y);
+          context.arc(x, y, radius, 0, 2 * Math.PI);
+        }
+        context.fill();
       }
-      context.fill();
-
-      const medianX = minuteX(median);
-      context.strokeStyle = color;
-      context.setLineDash([2, 3]);
-      context.beginPath();
-      context.moveTo(medianX, 7);
-      context.lineTo(medianX, height - 2);
-      context.stroke();
-      context.setLineDash([]);
-      context.beginPath();
-      context.moveTo(medianX - 4, 2);
-      context.lineTo(medianX + 4, 2);
-      context.lineTo(medianX, 8);
-      context.closePath();
-      context.fill();
     }
 
     let frame = 0;
