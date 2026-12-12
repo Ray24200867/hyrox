@@ -1,4 +1,4 @@
-import { mountCategoryTrack } from './category-track.mjs?v=2';
+import { mountCategoryTrack } from './category-track.mjs?v=3';
 
 const story = document.querySelector('.editorial-story');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

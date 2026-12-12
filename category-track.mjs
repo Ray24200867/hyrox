@@ -7,6 +7,13 @@ const startAngle = 0;
 const turn = 2 * Math.PI;
 const runnerTotal = 64;
 const palette = ['#e48876', '#70b7ac', '#d7b778', '#879ec2', '#a4a498'];
+// Tight crops remove the transparent padding in the reusable station artwork.
+const poses = [
+  { file: 'lunge-pose-1.png', crop: [149, 105, 430, 580], height: 25, facing: -1 },
+  { file: 'wall-pose-1.png', crop: [215, 275, 241, 416], height: 22, facing: 1 },
+  { file: 'skierg-pose-1.png', crop: [190, 10, 446, 714], height: 31, facing: 1 },
+  { file: 'burpee-bottom-diagonal.png', crop: [105, 297, 676, 424], height: 14, facing: 1 },
+];
 
 function ring(context, start = startAngle, end = startAngle + turn, depth = 0) {
   context.beginPath();
@@ -84,7 +91,8 @@ function getRunners(sectors) {
       const angle = angleAt(fraction);
       const lane = lanes[(index * 3 + Math.floor(index / 4) + sector.index) % lanes.length];
       const offset = .035 * Math.sin(index * 3.9 + sector.index);
-      runners.push({ ...pointOnTrack(angle, lane + offset), angle, sector });
+      const poseIndex = (index + sector.index) % poses.length;
+      runners.push({ ...pointOnTrack(angle, lane + offset), angle, sector, poseIndex });
     }
   }
   return runners.sort((a, b) => a.y - b.y);
@@ -134,10 +142,10 @@ function drawTrack(context, sectors, focus) {
   }
 }
 
-function drawRunner(context, runner, focus, athlete) {
+function drawRunner(context, runner, focus, pose) {
   const { x, y, angle, sector } = runner;
   const scale = .74 + (y - (center.y - outer.y)) / (2 * outer.y) * .48;
-  const facing = Math.sin(angle) < 0 ? -1 : 1;
+  const facing = Math.sin(angle) < 0 ? pose.facing : -pose.facing;
   const muted = focus !== -1 && focus !== sector.index;
 
   context.save();
@@ -148,8 +156,8 @@ function drawRunner(context, runner, focus, athlete) {
   context.beginPath();
   context.ellipse(0, 1.4, 6.25, 1.8, 0, 0, turn);
   context.fill();
-  // Crop the transparent padding already present around the reusable 724 px sprite.
-  context.drawImage(athlete, 149, 105, 430, 580, -7.5, -25, 18.5, 25);
+  const spriteWidth = pose.height * pose.crop[2] / pose.crop[3];
+  context.drawImage(pose.image, ...pose.crop, -spriteWidth / 2, -pose.height, spriteWidth, pose.height);
   context.restore();
 }
 
@@ -162,9 +170,12 @@ export function mountCategoryTrack(figure) {
   const sectors = getSectors(figure);
   if (!sectors.length) return;
   const runners = getRunners(sectors);
-  const athlete = new Image();
-  athlete.addEventListener('load', draw, { once: true });
-  athlete.src = new URL('./assets/race-progress/lunge-pose-1.png', import.meta.url).href;
+  const sprites = poses.map(pose => {
+    const image = new Image();
+    image.addEventListener('load', draw, { once: true });
+    image.src = new URL('./assets/race-progress/' + pose.file, import.meta.url).href;
+    return { ...pose, image };
+  });
   const ratio = Math.min(window.devicePixelRatio || 1, 3);
   canvas.width = width * ratio;
   canvas.height = height * ratio;
@@ -174,8 +185,9 @@ export function mountCategoryTrack(figure) {
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.clearRect(0, 0, width, height);
     drawTrack(context, sectors, focus);
-    if (athlete.naturalWidth) {
-      for (const runner of runners) drawRunner(context, runner, focus, athlete);
+    for (const runner of runners) {
+      const pose = sprites[runner.poseIndex];
+      if (pose.image.naturalWidth) drawRunner(context, runner, focus, pose);
     }
   }
 
