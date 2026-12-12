@@ -547,8 +547,6 @@
   position: relative;
   background: color-mix(in srgb, var(--age-color) 10%, transparent);
 }
-.editorial-story .age-bar-segment:nth-child(3n + 2) { --age-dot-phase: -.17s; }
-.editorial-story .age-bar-segment:nth-child(3n) { --age-dot-phase: -.33s; }
 .editorial-story :is(.age-bar-segment, .age-column-dots)::before,
 .editorial-story :is(.age-bar-segment, .age-column-dots)::after {
   content: "";
@@ -565,15 +563,18 @@
   --age-dot-origin-x: calc(var(--age-dot-spacing) / 2);
   --age-dot-origin-y: var(--age-dot-spacing);
 }
-.editorial-story.editorial-live .age-dots-in-view :is(.age-bar-segment, .age-column-dots)::before {
-  animation: age-bar-dot-shiver .58s ease-in-out var(--age-dot-phase, 0s) infinite;
+.editorial-story .age-dot-motion { display: none; }
+.editorial-story.editorial-live .age-dots-rendered .age-dot-motion {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
-.editorial-story.editorial-live .age-dots-in-view :is(.age-bar-segment, .age-column-dots)::after {
-  animation: age-bar-dot-shiver .72s ease-in-out calc(var(--age-dot-phase, 0s) - .25s) infinite reverse;
-}
-@keyframes age-bar-dot-shiver {
-  25% { background-position: calc(var(--age-dot-origin-x) + .95px) calc(var(--age-dot-origin-y) - .75px); }
-  75% { background-position: calc(var(--age-dot-origin-x) - .85px) calc(var(--age-dot-origin-y) + .65px); }
+.editorial-story.editorial-live .age-dots-rendered::before,
+.editorial-story.editorial-live .age-dots-rendered::after {
+  visibility: hidden;
 }
 .editorial-story .finish-bin-core .age-column-bar { fill: var(--ed-accent); opacity: .68; }
 .editorial-story .finish-bin-peak :is(.age-column-bar, .age-column-count, .age-column-label) { fill: var(--ed-accent); }
