@@ -20,6 +20,7 @@ function setIntroStage(index,force=false){
  introStage=index;
  const image=$('#intro-race-image');
  image.src=introStageImage(index,motion);
+ image.parentElement.dataset.stage=String(index+1);
  image.alt=`第${index+1}站：${introNames[index]}；对应的轨道亮起绿色。`;
  $('#intro-counter').textContent=String(index+1).padStart(2,'0')+' / 08';
  $('#intro-station-name').textContent=introNames[index];
