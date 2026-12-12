@@ -84,7 +84,7 @@ function getRunners(sectors) {
       const angle = angleAt(fraction);
       const lane = lanes[(index * 3 + Math.floor(index / 4) + sector.index) % lanes.length];
       const offset = .035 * Math.sin(index * 3.9 + sector.index);
-      runners.push({ ...pointOnTrack(angle, lane + offset), angle, index, sector });
+      runners.push({ ...pointOnTrack(angle, lane + offset), angle, sector });
     }
   }
   return runners.sort((a, b) => a.y - b.y);
@@ -134,24 +134,11 @@ function drawTrack(context, sectors, focus) {
   }
 }
 
-function strokeLimb(context, points, color, width) {
-  context.beginPath();
-  context.moveTo(...points[0]);
-  for (const point of points.slice(1)) context.lineTo(...point);
-  context.strokeStyle = color;
-  context.lineWidth = width;
-  context.stroke();
-}
-
-function drawRunner(context, runner, focus) {
-  const { x, y, angle, index, sector } = runner;
+function drawRunner(context, runner, focus, athlete) {
+  const { x, y, angle, sector } = runner;
   const scale = .74 + (y - (center.y - outer.y)) / (2 * outer.y) * .48;
-  const facing = Math.sin(angle) < 0 ? 1 : -1;
+  const facing = Math.sin(angle) < 0 ? -1 : 1;
   const muted = focus !== -1 && focus !== sector.index;
-  const alternate = index % 2 === 0;
-  const darkInk = ['#382922', '#17362f', '#443323', '#273445', '#2d332e'][sector.index];
-  const jersey = ['#ffdcd0', '#daf4e6', '#fff1cb', '#e5edf7', '#f2f1df'][sector.index];
-  const skin = ['#f4c9a0', '#ad7253', '#dd9d70', '#8e5e45'][index % 4];
 
   context.save();
   context.globalAlpha = muted ? .55 : 1;
@@ -159,34 +146,10 @@ function drawRunner(context, runner, focus) {
   context.scale(scale * facing, scale);
   context.fillStyle = '#121d1855';
   context.beginPath();
-  context.ellipse(1.5, 1.4, 6.25, 1.8, 0, 0, turn);
+  context.ellipse(0, 1.4, 6.25, 1.8, 0, 0, turn);
   context.fill();
-
-  context.lineJoin = 'round';
-  context.lineCap = 'round';
-  const hips = [0, -7];
-  const shoulder = [2.8, -14.7];
-  strokeLimb(context, [shoulder, [-1, -10.8], [-5.4, -11.1]], darkInk, 1.65);
-  if (alternate) {
-    strokeLimb(context, [hips, [4.2, -3.1], [8.0, -.5]], darkInk, 2.15);
-    strokeLimb(context, [hips, [-3.4, -3.0], [-8, -2.1]], darkInk, 2.1);
-  } else {
-    strokeLimb(context, [hips, [-3.4, -3.6], [-6.8, -.4]], darkInk, 2.1);
-    strokeLimb(context, [hips, [4.8, -4.9], [4.4, -1.2]], darkInk, 2.15);
-  }
-
-  strokeLimb(context, [shoulder, hips], darkInk, 5.25);
-  strokeLimb(context, [shoulder, [0.2, -8.1]], jersey, 3.45);
-  strokeLimb(context, [shoulder, [6.4, -11.6], [9.8, -13.7]], skin, 1.85);
-
-  context.beginPath();
-  context.arc(4.5, -19.1, 2.75, 0, turn);
-  context.fillStyle = darkInk;
-  context.fill();
-  context.beginPath();
-  context.arc(4.8, -18.4, 2.15, -.6, Math.PI + .35);
-  context.fillStyle = skin;
-  context.fill();
+  // Crop the transparent padding already present around the reusable 724 px sprite.
+  context.drawImage(athlete, 149, 105, 430, 580, -7.5, -25, 18.5, 25);
   context.restore();
 }
 
@@ -199,6 +162,9 @@ export function mountCategoryTrack(figure) {
   const sectors = getSectors(figure);
   if (!sectors.length) return;
   const runners = getRunners(sectors);
+  const athlete = new Image();
+  athlete.addEventListener('load', draw, { once: true });
+  athlete.src = new URL('./assets/race-progress/lunge-pose-1.png', import.meta.url).href;
   const ratio = Math.min(window.devicePixelRatio || 1, 3);
   canvas.width = width * ratio;
   canvas.height = height * ratio;
@@ -208,7 +174,9 @@ export function mountCategoryTrack(figure) {
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.clearRect(0, 0, width, height);
     drawTrack(context, sectors, focus);
-    for (const runner of runners) drawRunner(context, runner, focus);
+    if (athlete.naturalWidth) {
+      for (const runner of runners) drawRunner(context, runner, focus, athlete);
+    }
   }
 
   draw();
