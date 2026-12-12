@@ -1,3 +1,5 @@
+import { mountSeasonEightParticles } from './season-eight-particles.mjs';
+
 const dataRoot = new URL('./assets/season-eight-results/', import.meta.url);
 const pageSize = 160;
 const number = new Intl.NumberFormat('zh-CN');
@@ -65,12 +67,19 @@ export function mountSeasonEightResults(story) {
     return cache.get(name);
   }
 
+  function formatRecord([name, eventId, seconds, gender], age) {
+    const group = gender === 'male' ? '男子 Open' : gender === 'female' ? '女子 Open' : 'Open';
+    const location = events[eventId] || '场次未列';
+    const ageLabel = age === '未列年龄' ? age : age + ' 岁';
+    return [name || '姓名未列', [timeLabel(seconds), location, group, ageLabel].join(' · ')];
+  }
+
   function renderPage() {
     const offset = page * pageSize;
     const fragment = document.createDocumentFragment();
     const slice = results.slice(offset, offset + pageSize);
     for (const [index, result] of slice.entries()) {
-      const [name, eventId, seconds, gender] = result;
+      const [name, , seconds] = result;
       const button = document.createElement('button');
       button.type = 'button';
       button.setAttribute('aria-label', [name || '姓名未列', timeLabel(seconds)].join(' · '));
@@ -82,10 +91,9 @@ export function mountSeasonEightResults(story) {
       function showResult() {
         dots.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
         button.setAttribute('aria-pressed', 'true');
-        detail.querySelector('strong').textContent = name || '姓名未列';
-        const group = gender === 'male' ? '男子 Open' : gender === 'female' ? '女子 Open' : 'Open';
-        const location = events[eventId] || '场次未列';
-        detail.querySelector('span').textContent = [timeLabel(seconds), location, group, age.selectedOptions[0].text].join(' · ');
+        const [athlete, summary] = formatRecord(result, age.value);
+        detail.querySelector('strong').textContent = athlete;
+        detail.querySelector('span').textContent = summary;
         detail.hidden = false;
       }
       button.addEventListener('pointerenter', event => {
@@ -144,11 +152,30 @@ export function mountSeasonEightResults(story) {
     column.addEventListener('click', () => open(group, 'all'));
   }
   for (const opener of story.querySelectorAll('[data-season-eight-results]')) {
-    opener.addEventListener('click', () => open('30–34', opener.dataset.seasonEightResults));
+    opener.addEventListener('click', () => open(opener.dataset.age ?? '30–34', opener.dataset.seasonEightResults));
   }
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('change', showRecords);
   previous.addEventListener('click', () => { page--; renderPage(); });
   next.addEventListener('click', () => { page++; renderPage(); });
   dialog.addEventListener('close', () => { requestNumber++; });
+
+  async function prepareCharts() {
+    const files = [...buckets, 'unavailable'];
+    const [names, ...datasets] = await Promise.all([
+      load('events.json'),
+      ...files.map(bucket => load(bucket + '.json.gz')),
+    ]);
+    events = names;
+    const byBucket = new Map(files.map((bucket, index) => [bucket, datasets[index]]));
+    mountSeasonEightParticles({ counts, distribution, palette, datasets: byBucket, buckets, formatRecord });
+  }
+
+  const loading = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    loading.disconnect();
+    prepareCharts().catch(() => {});
+  }, { rootMargin: '100% 0px' });
+  loading.observe(counts);
+  loading.observe(distribution);
 }

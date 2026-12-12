@@ -473,6 +473,7 @@
 .editorial-story.editorial-live .age-counts:not(.editorial-seen) .age-column-bar { transform: scaleY(0); }
 .editorial-story.editorial-live #age-record-counts[data-active="counts"] .age-count-svg g:not(.age-column-peak) .age-column-bar { opacity: .56; }
 .editorial-story .category-global,
+.editorial-story .age-times,
 .editorial-story #age-record-counts .age-counts,
 .editorial-story #finish-time-range .finish-distribution {
   border-radius: 0;
@@ -815,4 +816,142 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .editorial-story *, .editorial-story *::before, .editorial-story *::after { animation: none !important; transition: none !important; }
+}
+
+.editorial-story .age-times .age-distribution-key { margin-top: 1rem; }
+.editorial-story .record-parking {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .1rem .25rem;
+  color: var(--ed-muted);
+  font-size: .74rem;
+}
+.editorial-story .record-parking i {
+  display: inline-block;
+  width: 3rem;
+  height: .7rem;
+  border: 1px solid var(--ed-line);
+  border-radius: .2rem;
+}
+.editorial-story .record-unknown-time { min-width: 4.2rem; }
+.editorial-story .age-result-particles-ready .age-column-bar {
+  transform: none;
+  transition: none;
+}
+.editorial-story .age-result-particles-ready :is(.age-bar-segment, .age-column-dots) {
+  background: color-mix(in srgb, var(--age-color) 9%, transparent);
+}
+.season-eight-particles {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9;
+  pointer-events: none;
+}
+.season-eight-hover {
+  position: fixed;
+  z-index: 70;
+  max-width: min(18rem, calc(100vw - 16px));
+  pointer-events: none;
+  padding: .45rem .65rem;
+  border: 1px solid #405148;
+  border-radius: .35rem;
+  background: #131b17;
+  color: #edf3e8;
+  font-size: .76rem;
+  line-height: 1.5;
+}
+.season-eight-hover strong, .season-eight-hover span { display: block; }
+
+.hyrox-news-intro {
+  position: relative;
+  isolation: isolate;
+  min-height: min(58rem, calc(100svh - var(--race-header)));
+  padding: clamp(2rem, 4vw, 4rem) clamp(1rem, 3vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(19rem, 1.35fr) minmax(0, 1fr);
+  grid-template-areas: "training copy race" "report copy post";
+  gap: clamp(.85rem, 2.4vw, 2.5rem);
+  align-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #121911;
+}
+.hyrox-news-backdrop {
+  position: absolute;
+  inset: -6%;
+  z-index: -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  opacity: .17;
+  filter: grayscale(1);
+}
+.hyrox-news-backdrop img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.hyrox-news-copy {
+  grid-area: copy;
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.2rem, 3vw, 2.65rem);
+  margin: 0;
+  color: #edf1e9;
+  border: 1px solid #b9ef5c66;
+  background: #0a100bf2;
+  font: 550 clamp(1.05rem, 1.8vw, 1.55rem)/1.9 'Songti SC', 'Noto Serif CJK SC', serif;
+}
+.hyrox-news-copy strong { color: var(--lime); white-space: nowrap; }
+.hyrox-news-clip { min-width: 0; width: 100%; margin: 0; }
+.hyrox-news-training { grid-area: training; }
+.hyrox-news-race { grid-area: race; margin-top: clamp(1rem, 4vw, 4rem); }
+.hyrox-news-report { grid-area: report; }
+.hyrox-news-post { grid-area: post; margin-top: clamp(1rem, 4vw, 4rem); }
+.hyrox-news-media {
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid #dae5d166;
+  background: #202e1e;
+}
+.hyrox-news-media:hover { border-color: var(--lime); }
+.hyrox-news-media img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.hyrox-news-media span {
+  position: relative;
+  align-self: end;
+  justify-self: stretch;
+  padding: .3rem .55rem;
+  background: #0a100bd9;
+  color: #f2f8ed;
+  font-size: clamp(.68rem, 1vw, .85rem);
+}
+.hyrox-news-clip iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--lime); }
+.hyrox-news-clip figcaption { margin-top: .4rem; color: #d6e5d0; font-size: .69rem; line-height: 1.45; }
+.hyrox-news-clip figcaption a { text-decoration: underline; text-underline-offset: .15em; }
+.hyrox-news-intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--lime);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hyrox-news-intro.hyrox-news-entered::after { animation: hyrox-news-flash .6s ease-out both; }
+  .hyrox-news-intro.hyrox-news-entered .hyrox-news-clip { animation: hyrox-news-reveal .55s ease-out both; }
+  .hyrox-news-intro.hyrox-news-entered .hyrox-news-race { animation-delay: .06s; }
+  .hyrox-news-intro.hyrox-news-entered .hyrox-news-report { animation-delay: .10s; }
+  .hyrox-news-intro.hyrox-news-entered .hyrox-news-post { animation-delay: .15s; }
+}
+@keyframes hyrox-news-flash { 0% { opacity: 0; } 18% { opacity: .30; } }
+@keyframes hyrox-news-reveal { from { opacity: 0; transform: translateY(.8rem); } }
+@media (max-width: 780px) {
+  .hyrox-news-intro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "copy copy" "training race" "report post";
+  }
+  .hyrox-news-clip { margin: 0; }
 }
