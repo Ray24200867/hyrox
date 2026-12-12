@@ -86,11 +86,6 @@
   grid-area: 1 / 1;
   transition: opacity .2s ease;
 }
-.editorial-story.editorial-live #finish-time-by-age:not([data-active="age"]) .age-times,
-.editorial-story.editorial-live #finish-time-by-age[data-active="age"] .age-counts {
-  visibility: hidden;
-  opacity: 0;
-}
 .editorial-story .editorial-chart h3 {
   font-size: clamp(1.18rem, 2.2vw, 1.75rem);
   line-height: 1.35;
@@ -460,17 +455,25 @@
   transition: transform .55s cubic-bezier(.18,.75,.25,1), opacity .35s ease;
 }
 .editorial-story.editorial-live .age-counts:not(.editorial-seen) .age-column-bar { transform: scaleY(0); }
-.editorial-story.editorial-live #finish-time-by-age[data-active="counts"] .age-count-svg g:not(.age-column-peak) .age-column-bar { opacity: .56; }
+.editorial-story.editorial-live #age-record-counts[data-active="counts"] .age-count-svg g:not(.age-column-peak) .age-column-bar { opacity: .56; }
 .editorial-story #finish-time-range .finish-distribution {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
 }
-.editorial-story .age-dot-chart {
+.editorial-story #finish-time-by-age {
+  position: static;
+  width: min(100% - clamp(1.5rem, 4vw, 4rem), 76rem);
+  margin: clamp(2.5rem, 5vw, 4.5rem) auto;
+}
+.editorial-story .age-dot-chart { min-width: 920px; }
+.editorial-story .age-dot-chart canvas {
   display: block;
   width: 100%;
-  min-width: 36rem;
   height: auto;
+}
+@media (max-width: 1020px) {
+  .editorial-story #finish-time-by-age .age-scroll-hint { display: block; }
 }
 .editorial-story .finish-bin-core .age-column-bar { fill: var(--ed-accent); opacity: .68; }
 .editorial-story .finish-bin-peak :is(.age-column-bar, .age-column-count, .age-column-label) { fill: var(--ed-accent); }
@@ -633,22 +636,20 @@
 @media (max-height: 640px) {
   .editorial-story.editorial-live :is(.editorial-chart, .editorial-chart-pair) { position: relative; top: auto; }
   .editorial-story.editorial-live .editorial-scene .editorial-intro { min-height: 3rem; }
-  .editorial-story.editorial-live :is(#season-records, #finish-time-by-age, #doubles-record-share) {
+  .editorial-story.editorial-live :is(#season-records, #age-record-counts, #doubles-record-share) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
   }
-  .editorial-story.editorial-live :is(#season-records, #finish-time-by-age, #doubles-record-share) :is(.editorial-chart-pair, .editorial-steps) { display: contents; }
-  .editorial-story.editorial-live :is(#season-records, #finish-time-by-age, #doubles-record-share) .editorial-intro { display: none; }
-  .editorial-story.editorial-live :is(#season-records, #finish-time-by-age, #doubles-record-share) .editorial-chart-pair > .editorial-chart {
+  .editorial-story.editorial-live :is(#season-records, #age-record-counts, #doubles-record-share) :is(.editorial-chart-pair, .editorial-steps) { display: contents; }
+  .editorial-story.editorial-live :is(#season-records, #age-record-counts, #doubles-record-share) .editorial-intro { display: none; }
+  .editorial-story.editorial-live :is(#season-records, #age-record-counts, #doubles-record-share) .editorial-chart-pair > .editorial-chart {
     grid-area: auto;
     visibility: visible;
     opacity: 1;
   }
-  .editorial-story.editorial-live :is(#season-records [data-focus="growth"], #finish-time-by-age [data-focus="counts"]) { order: 1; }
-  .editorial-story.editorial-live #finish-time-by-age .age-times { order: 2; }
-  .editorial-story.editorial-live #finish-time-by-age [data-focus="age"] { order: 3; }
+  .editorial-story.editorial-live :is(#season-records [data-focus="growth"], #age-record-counts [data-focus="counts"]) { order: 1; }
   .editorial-story.editorial-live #doubles-record-share :is([data-focus="doubles"], [data-focus="open"], [data-focus="total"]) { order: 1; }
-  .editorial-story.editorial-live :is(#season-records, #finish-time-by-age, #doubles-record-share) .editorial-step { min-height: 0; }
+  .editorial-story.editorial-live :is(#season-records, #age-record-counts, #doubles-record-share) .editorial-step { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .editorial-story *, .editorial-story *::before, .editorial-story *::after { animation: none !important; transition: none !important; }
