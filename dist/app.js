@@ -2,6 +2,7 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let introStage=-1;
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+const compactLayout=matchMedia('(max-width: 780px), (max-width: 1024px) and (pointer: coarse)');
 let motion=!motionPreference.matches;
 function syncMotion(){
  motion=!motionPreference.matches;
@@ -29,9 +30,20 @@ function setIntroStage(index,force=false){
 }
 function updateIntro(){
  const steps=$$('.format-step');if(!steps.length)return;
- let nearest=steps.reduce((best,el)=>{let b=el.getBoundingClientRect();const dist=Math.abs(b.top+b.height/2-innerHeight*.63);return !best||dist<best.dist?{el,dist}:best},null);
- steps.forEach(el=>el.classList.toggle('active',el===nearest.el));
- setIntroStage(+nearest.el.dataset.introStage);
+ let current;
+ if(compactLayout.matches){
+   const chartBottom=$('.format-visual').getBoundingClientRect().bottom;
+   const readingLine=Math.min(innerHeight*.65,Math.max(innerHeight*.35,chartBottom+32));
+   current=steps.find(step=>step.getBoundingClientRect().bottom>readingLine)??steps.at(-1);
+ }else{
+   current=steps.reduce((best,el)=>{
+     const bounds=el.getBoundingClientRect();
+     const dist=Math.abs(bounds.top+bounds.height/2-innerHeight*.63);
+     return !best||dist<best.dist?{el,dist}:best;
+   },null).el;
+ }
+ steps.forEach(el=>el.classList.toggle('active',el===current));
+ setIntroStage(+current.dataset.introStage);
 }
 // Natural scrolling: reveal each character by the position of its passage.
 $$('.scroll-reveal').forEach(el=>{const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(n=>{if(!n.textContent.trim())return;let f=document.createDocumentFragment();[...n.textContent].forEach(c=>{let s=document.createElement('span');s.className='reveal-char';s.textContent=c;f.append(s)});n.replaceWith(f)});el.setAttribute('aria-label',el.textContent)});
@@ -50,6 +62,14 @@ function scrollPhase(progress,start,end){
 }
 
 function updateOpening(viewportHeight){
+ if(compactLayout.matches){
+   const media=openingVideo.parentElement.getBoundingClientRect();
+   setOpeningVideoPhase(media.top<viewportHeight*.85&&media.bottom>60);
+   openingRaceCard.inert=false;
+   openingTrendClip.setAttribute('width',568);
+   openingTrend.classList.add('trend-inspectable');
+   return;
+ }
  const coverBounds=coverScene.getBoundingClientRect();
  const headerHeight=$('.race-progress').offsetHeight;
  const runway=Math.max(1,coverBounds.height-coverHero.offsetHeight);
@@ -64,10 +84,7 @@ function updateOpening(viewportHeight){
  const openingBounds=openingScene.getBoundingClientRect();
  const p=scrollPhase(-openingBounds.top,0,Math.max(1,openingBounds.height-viewportHeight));
  const videoPhase=p>=.006&&p<.483;
- if(videoPhase!==openingVideoPhase){
-   openingVideoPhase=videoPhase;
-   syncOpeningVideo();
- }
+ setOpeningVideoPhase(videoPhase);
  const entryX=scrollPhase(p,.004,.025);
  const entryY=scrollPhase(p,.023,.084);
  const trend=scrollPhase(p,.492,.648);
@@ -101,6 +118,11 @@ reveals.forEach(({el,chars})=>{const b=el.getBoundingClientRect();const progress
 }
 const openingVideo=$('#opening-video');
 let openingInView=false,openingVideoPhase=false;
+function setOpeningVideoPhase(active){
+ if(openingVideoPhase===active)return;
+ openingVideoPhase=active;
+ syncOpeningVideo();
+}
 function syncOpeningVideo(){
  if(motion&&openingInView&&openingVideoPhase&&!document.hidden){
    openingVideo.play().catch(()=>{});
@@ -117,6 +139,7 @@ document.addEventListener('visibilitychange',syncOpeningVideo);
 motionPreference.addEventListener('change',()=>{syncMotion();syncOpeningVideo();schedule()});
 addEventListener('scroll',schedule,{passive:true});
 addEventListener('resize',schedule);
+compactLayout.addEventListener('change',schedule);
 schedule();
 
 // Reading pulls the sled from the left towards the same athlete on the right.

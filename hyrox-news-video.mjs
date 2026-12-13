@@ -92,15 +92,17 @@ export function mountNewsVideos(intro) {
   const button = intro.querySelector('.hyrox-news-playback');
   if (!button || !clips.length) return;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = matchMedia('(max-width: 780px), (max-width: 1024px) and (pointer: coarse)');
   const required = clips.find(clip => clip.link.dataset.provider === 'youtube');
   let active;
   let visible = false;
   let optedIn = false;
   let paused = false;
-  button.hidden = false;
+  updateButton();
 
   function updateButton() {
-    button.textContent = active ? '暂停四段影片' : '静音播放四段影片';
+    button.hidden = compact.matches && !active;
+    button.textContent = compact.matches ? '停止播放' : active ? '暂停四段影片' : '静音播放四段影片';
     button.setAttribute('aria-pressed', String(Boolean(active)));
   }
 
@@ -118,12 +120,12 @@ export function mountNewsVideos(intro) {
     updateButton();
   }
 
-  async function start() {
+  async function start(selection = clips) {
     if (active) return;
     const playback = { items: [], stopped: false };
     active = playback;
     updateButton();
-    const all = Promise.allSettled(clips.map(clip => mountClip(clip, playback)));
+    const all = Promise.allSettled(selection.map(clip => mountClip(clip, playback)));
     const timeout = new Promise(resolve => { playback.timer = setTimeout(resolve, startupTimeout); });
     await Promise.race([all, timeout]);
     clearTimeout(playback.timer);
@@ -145,6 +147,10 @@ export function mountNewsVideos(intro) {
   }
 
   function sync() {
+    if (compact.matches) {
+      if (!visible || document.hidden) stop();
+      return;
+    }
     const canPlay = visible && required?.visible && !document.hidden;
     if (!canPlay || paused || (reducedMotion.matches && !optedIn)) {
       stop();
@@ -163,11 +169,29 @@ export function mountNewsVideos(intro) {
   observer.observe(intro);
   if (required) observer.observe(required.figure);
 
+  for (const clip of clips) {
+    clip.link.addEventListener('click', event => {
+      if (!compact.matches || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      stop();
+      start([clip]);
+    });
+  }
+
   button.addEventListener('click', () => {
+    if (compact.matches) {
+      stop();
+      return;
+    }
     paused = Boolean(active);
     optedIn = !paused;
     if (paused) stop();
     else if (visible && !document.hidden) start();
+  });
+  compact.addEventListener('change', () => {
+    stop();
+    updateButton();
+    sync();
   });
   document.addEventListener('visibilitychange', sync);
   reducedMotion.addEventListener('change', sync);

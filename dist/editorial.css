@@ -170,6 +170,7 @@
   height: auto;
   overflow: visible;
 }
+.editorial-story .season-picker { display: none; }
 .editorial-story .season-grid { stroke: var(--ed-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .editorial-story .season-axis {
   fill: var(--ed-muted);

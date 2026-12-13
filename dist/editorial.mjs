@@ -1,4 +1,4 @@
-import { mountNewsVideos } from './hyrox-news-video.mjs?v=2';
+import { mountNewsVideos } from './hyrox-news-video.mjs?v=3';
 import { mountCategoryTrack } from './category-track.mjs?v=8';
 import { mountSeasonEightResults } from './season-eight-results.mjs?v=4';
 
@@ -28,7 +28,7 @@ const seasonStage = seasonStory?.querySelector('.season-stage');
 const seasonEvents = seasonStory?.querySelector('.season-events-section');
 const seasonNineAnchor = seasonStory?.querySelector('.season-nine-anchor');
 const seasonColumns = Array.from(seasonStory?.querySelectorAll('.season-event') ?? []);
-const pinSeasons = window.matchMedia('(min-width: 781px) and (min-height: 660px)');
+const pinSeasons = window.matchMedia('(min-width: 781px) and (min-height: 660px) and (pointer: fine)');
 
 seasonEvents?.style.setProperty('--event-count', seasonColumns.length);
 for (const [index, column] of seasonColumns.entries()) {
@@ -68,14 +68,24 @@ function updateSeasons(viewport) {
 
 if (seasonChart) {
   const points = Array.from(seasonChart.querySelectorAll('.season-point'));
+  const picker = document.createElement('div');
+  picker.className = 'season-picker';
+  const options = picker.appendChild(document.createElement('select'));
+  options.setAttribute('aria-label', '选择赛季');
+  const readout = picker.appendChild(document.createElement('output'));
+  readout.setAttribute('aria-live', 'polite');
+  seasonOverview.querySelector('svg').after(picker);
 
   function selectSeason(point) {
     for (const candidate of points) {
       candidate.setAttribute('aria-pressed', String(candidate === point));
     }
+    options.selectedIndex = points.indexOf(point);
+    readout.value = point.getAttribute('aria-label');
   }
 
   for (const [index, point] of points.entries()) {
+    options.add(new Option(`第 ${index + 1} 赛季`, String(index)));
     point.addEventListener('pointerenter', () => selectSeason(point));
     point.addEventListener('focus', () => selectSeason(point));
     point.addEventListener('click', () => selectSeason(point));
@@ -90,6 +100,8 @@ if (seasonChart) {
       }
     });
   }
+  options.addEventListener('change', () => selectSeason(points[options.selectedIndex]));
+  selectSeason(points.find(point => point.getAttribute('aria-pressed') === 'true') ?? points[0]);
 }
 
 if (story && 'IntersectionObserver' in window) {
